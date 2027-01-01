@@ -16,6 +16,8 @@ def to_gregorian(calendar, year, month, day):
 
     :raise ValueError: if the date does not exist
     """
+    if not 1 <= year <= 9999:
+        raise ValueError("The year must be between 1 and 9999.")
     if calendar == 'ethiopian':
         longest = 30 if month <= 12 else 6 if year % 4 == 3 else 5
         if not (1 <= month <= 13 and 1 <= day <= longest):

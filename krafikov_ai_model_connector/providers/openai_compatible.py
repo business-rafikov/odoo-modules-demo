@@ -87,10 +87,15 @@ class OpenAICompatibleProvider(Provider):
     def _convert_response(self, data):
         choice = data['choices'][0]
         message = choice['message']
+        usage = data.get('usage') or {}
+        tokens = {
+            'input_tokens': int(usage.get('prompt_tokens') or 0),
+            'output_tokens': int(usage.get('completion_tokens') or 0),
+        }
         if message.get('refusal') or choice.get('finish_reason') == 'content_filter':
-            raise AIRefusalError("The AI model declined to read this document.")
+            raise AIRefusalError("The AI model declined to read this document.", **tokens)
         if choice.get('finish_reason') == 'length':
-            raise AIResponseError("The answer of the AI model is incomplete (output limit reached).")
+            raise AIResponseError("The answer of the AI model is incomplete (output limit reached).", **tokens)
         calls = []
         for index, call in enumerate(message.get('tool_calls') or []):
             arguments = call['function'].get('arguments') or '{}'
@@ -102,14 +107,12 @@ class OpenAICompatibleProvider(Provider):
                     pass
             call['id'] = call.get('id') or f'call_{index}'
             calls.append(ToolCall(call['id'], call['function']['name'], arguments))
-        usage = data.get('usage') or {}
         raw = {'role': 'assistant', 'content': message.get('content') or ''}
         if calls:
             raw['tool_calls'] = message['tool_calls']
         return Answer(
             text=message.get('content') or '',
             tool_calls=calls,
-            input_tokens=usage.get('prompt_tokens') or 0,
-            output_tokens=usage.get('completion_tokens') or 0,
+            **tokens,
             raw=raw,
         )

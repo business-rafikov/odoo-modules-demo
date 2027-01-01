@@ -40,12 +40,13 @@ Check with your data protection officer before you use an external service. The 
 | Payment twice | One open payout per bill, comparison with paid bills three times, no repeated request after a lost answer, no other payment while one is under way |
 | NOWPayments reports another address, coin or amount | The payout stops before the code can be entered |
 | The server is taken over | The secret of the second factor is not stored in Odoo. The limits at NOWPayments remain |
-| A copy of the database pays | Neutralized copies lose the credentials and simulate |
+| A copy of the database pays | [Neutralized copies](installation.md#stablecoin-payouts) cannot pay |
 
 The balance at NOWPayments is held by that company, not by you. Keep only what you need for the next payouts there.
 
 ## What is not protected
 
+- After a bill is posted, Odoo's own rules apply. Compare the bank account again when you pay by bank.
 - Bills that a person enters by hand, and electronic invoices, are checked only on request, unless the setting of the bill checks says otherwise.
 - Payouts without the bill checks: bills then follow Odoo's normal posting, without an approval of the bill. The payout itself always needs its approver.
 - Unless all new bills are checked, a user with invoicing rights can delete a checked draft and enter it again by hand. The approval is a control against mistakes of the AI and against fraud from outside. It does not replace the separation of duties among your own staff.

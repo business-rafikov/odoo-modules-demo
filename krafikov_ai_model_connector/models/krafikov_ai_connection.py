@@ -199,7 +199,11 @@ class KrafikovAiConnection(models.Model):
         company = company or self.env.company
         provider = self._get_provider(limits)
         company._krafikov_check_ai_budget()
-        answer = provider.complete(system, messages, tools, deadline=deadline)
+        try:
+            answer = provider.complete(system, messages, tools, deadline=deadline)
+        except AIError as error:
+            self._record_usage(company, error.input_tokens, error.output_tokens)
+            raise
         self._record_usage(company, answer.input_tokens, answer.output_tokens)
         return answer
 

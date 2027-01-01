@@ -18,6 +18,6 @@ class TestCalendars(BaseCase):
             (('minguo', 115, 12, 31), date(2026, 12, 31)),
         ]:
             self.assertEqual(to_gregorian(*arguments), expected)
-        for arguments in [('ethiopian', 2016, 13, 6), ('ethiopian', 2016, 14, 1), ('hijri', 1447, 13, 1), ('x', 1, 1, 1)]:
+        for arguments in [('ethiopian', 2016, 13, 6), ('ethiopian', 2016, 14, 1), ('hijri', 1447, 13, 1), ('x', 1, 1, 1), ('minguo', 10 ** 30, 1, 1)]:
             with self.assertRaises(ValueError):
                 to_gregorian(*arguments)

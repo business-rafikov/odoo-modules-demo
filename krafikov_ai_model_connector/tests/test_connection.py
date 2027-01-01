@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo.tools import file_open
 
 from odoo.addons.krafikov_ai_model_connector.providers import (
     AIConfigurationError,
@@ -74,6 +75,16 @@ class TestConnection(TransactionCase):
         self.haiku.active = False
         with self.assertRaises(AIConfigurationError):
             self.haiku._complete('system', [Message(role='user', text='hello')])
+
+    def test_neutralize(self):
+        """A copy of the database sends no invoice to an AI."""
+        self.haiku.api_key = 'secret'
+        self.env.flush_all()
+        with file_open('krafikov_ai_model_connector/data/neutralize.sql') as script:
+            self.env.cr.execute(script.read())
+        self.env.invalidate_all()
+        self.assertFalse(self.haiku.active)
+        self.assertFalse(self.env['ir.config_parameter'].search([('key', '=like', 'krafikov_ai_model_connector.api_key.%')]))
 
     def test_connection_test_shows_errors(self):
         self.haiku.api_key_variable = False

@@ -1,4 +1,5 @@
 import io
+import math
 import threading
 import time
 import unicodedata
@@ -21,7 +22,15 @@ PDFIUM_LOCK = threading.Lock()
 
 
 class AIError(Exception):
-    """Base of all errors of this module. The message is safe to show to users."""
+    """Base of all errors of this module. The message is safe to show to users.
+
+    An answer that cannot be used was paid for too, so the error carries its tokens.
+    """
+
+    def __init__(self, message, input_tokens=0, output_tokens=0):
+        super().__init__(message)
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
 
 
 class AITemporaryError(AIError):
@@ -185,6 +194,19 @@ class Provider:
             Document(f'{document.name} page {number}', 'image/jpeg', image)
             for number, image in enumerate(images, start=1)
         ]
+
+
+def clean_value(value):
+    """Make a value from a model fit for the database, which refuses null characters, half characters and NaN."""
+    if isinstance(value, str):
+        return value.replace('\x00', '').encode(errors='replace').decode()
+    if isinstance(value, dict):
+        return {clean_value(key): clean_value(entry) for key, entry in value.items()}
+    if isinstance(value, list):
+        return [clean_value(entry) for entry in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    return value
 
 
 def is_readable(text):

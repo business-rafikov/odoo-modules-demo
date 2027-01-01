@@ -10,6 +10,7 @@ from odoo.tools import mute_logger
 
 from odoo.addons.krafikov_ai_model_connector.providers import (
     AIBudgetError,
+    AIRefusalError,
     AIResponseError,
     Limits,
     Message,
@@ -111,6 +112,19 @@ class TestBudget(TransactionCase):
         self.assertEqual(self._used(), (200, 200, 200))
         with self.assertRaises(AIBudgetError):
             self.connection._complete('system', question, company=self.company)
+
+    def test_useless_answers_count(self):
+        refusal = {'error': 'refusal', 'input_tokens': 90, 'output_tokens': 10}
+        for ask in (
+            lambda: self._run(refusal),
+            lambda: self.connection._complete('system', [Message(role='user', text='hi')], company=self.company),
+        ):
+            try:
+                ask()
+            except AIRefusalError as error:
+                failure = error
+            self.assertEqual(failure.input_tokens, 90)
+        self.assertEqual(self._used(), (200, 200, 200))
 
     def test_companies_are_separate(self):
         self._set_budgets(hour=100)

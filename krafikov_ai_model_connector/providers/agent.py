@@ -1,7 +1,14 @@
 import time
 from dataclasses import dataclass, field
 
-from .base import AIResponseError, AITemporaryError, Message, ToolResult
+from .base import (
+    AIError,
+    AIResponseError,
+    AITemporaryError,
+    Message,
+    ToolResult,
+    clean_value,
+)
 
 MAX_RESULT_LENGTH = 20_000
 
@@ -40,7 +47,12 @@ def run_agent(provider, system, message, tools, call_tool, limits, report=None):
             raise AIResponseError(f"The AI model used more than the limit of {limits.max_tokens} tokens.")
         if time.monotonic() >= deadline:
             raise AITemporaryError(f"The AI model did not finish within {limits.time_limit} seconds.")
-        answer = provider.complete(system, messages, tools, deadline=deadline)
+        try:
+            answer = provider.complete(system, messages, tools, deadline=deadline)
+        except AIError as error:
+            report.input_tokens += error.input_tokens
+            report.output_tokens += error.output_tokens
+            raise
         report.turns += 1
         report.input_tokens += answer.input_tokens
         report.output_tokens += answer.output_tokens
@@ -53,13 +65,14 @@ def run_agent(provider, system, message, tools, call_tool, limits, report=None):
             continue
         results = []
         for call in answer.tool_calls:
+            arguments = clean_value(call.arguments)
             if call.name not in names:
                 content, is_error, finished = "There is no such tool.", True, False
-            elif not isinstance(call.arguments, dict):
+            elif not isinstance(arguments, dict):
                 content, is_error, finished = "The arguments must be a valid JSON object.", True, False
             else:
-                content, is_error, finished = call_tool(call.name, call.arguments)
-            report.calls.append({'tool': str(call.name)[:100], 'arguments': call.arguments, 'error': is_error})
+                content, is_error, finished = call_tool(call.name, arguments)
+            report.calls.append({'tool': clean_value(str(call.name))[:100], 'arguments': arguments, 'error': is_error})
             if finished:
                 return report
             results.append(ToolResult(call.id, content[:MAX_RESULT_LENGTH], is_error))

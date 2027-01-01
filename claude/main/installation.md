@@ -86,7 +86,7 @@ The page shows what has been used. *Settings > AI Connector > AI Usage* lists ev
 
 ## Vendor wallets
 
-*Settings > Vendor Wallets*: *Separate Wallet Verifier* is on by default. The person who entered a wallet then cannot verify it.
+*Settings > Vendor Wallets*: *Separate Wallet Verifier* is on by default. The person who entered or last changed a wallet then cannot verify it. For a vendor shared by several companies, the strictest setting counts.
 
 ## Stablecoin payouts
 
@@ -116,7 +116,7 @@ The module starts in simulation: all steps work, nothing is sent, and bills stay
 
 Check with your advisers whether and how you may pay in stablecoins, and how to account for them.
 
-Copies of the database for tests must be made with Odoo's *neutralize* option. It deletes the credentials and switches to simulation.
+Copies of the database for tests must be made with Odoo's *neutralize* option. It deletes the credentials and switches payouts to simulation. It also deletes the AI keys and archives all real AI connections, so a copy sends no invoice to an AI.
 
 ## Access rights
 

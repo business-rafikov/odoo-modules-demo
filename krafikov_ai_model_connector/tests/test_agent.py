@@ -53,6 +53,11 @@ class TestAgent(TransactionCase):
         self.assertEqual(self.calls, [('finish', {})])
         self.assertEqual([call['error'] for call in report.calls], [True, True, False])
 
+    def test_values_that_the_database_refuses(self):
+        report = self._run(self._call('look', {'a\x00': ['\x00b\ud800', float('nan'), 1]}), self._call('finish'))
+        self.assertEqual(self.calls[0], ('look', {'a': ['b?', 'nan', 1]}))
+        self.assertEqual(report.calls[0]['arguments'], self.calls[0][1])
+
     def test_one_reminder(self):
         self._run({'text': 'thinking'}, self._call('finish'))
         with self.assertRaisesRegex(AIResponseError, "without a result"):

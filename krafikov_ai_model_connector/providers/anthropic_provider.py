@@ -83,12 +83,18 @@ class AnthropicProvider(Provider):
         return {'role': 'user', 'content': content}
 
     def _convert_response(self, response):
+        usage = response.usage
+        tokens = {
+            'input_tokens': (
+                usage.input_tokens + (usage.cache_creation_input_tokens or 0) + (usage.cache_read_input_tokens or 0)
+            ),
+            'output_tokens': usage.output_tokens,
+        }
         if response.stop_reason == 'refusal':
-            raise AIRefusalError("The AI model declined to read this document.")
+            raise AIRefusalError("The AI model declined to read this document.", **tokens)
         if response.stop_reason not in ('end_turn', 'tool_use', 'stop_sequence'):
             # Tool calls of an answer that was cut off can be incomplete and must not run.
-            raise AIResponseError(f"The answer of the AI model is incomplete ({response.stop_reason}).")
-        usage = response.usage
+            raise AIResponseError(f"The answer of the AI model is incomplete ({response.stop_reason}).", **tokens)
         return Answer(
             text=''.join(block.text for block in response.content if block.type == 'text'),
             tool_calls=[
@@ -96,9 +102,6 @@ class AnthropicProvider(Provider):
                 for block in response.content
                 if block.type == 'tool_use'
             ] if response.stop_reason == 'tool_use' else [],
-            input_tokens=(
-                usage.input_tokens + (usage.cache_creation_input_tokens or 0) + (usage.cache_read_input_tokens or 0)
-            ),
-            output_tokens=usage.output_tokens,
+            **tokens,
             raw=response.content,
         )

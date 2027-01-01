@@ -31,7 +31,9 @@ class ScriptedProvider(Provider):
             raise AIResponseError("The script has no answer for this document.")
         step = steps[position]
         if step.get('error'):
-            raise ERRORS.get(step['error'], AIResponseError)(f"Scripted error: {step['error']}")
+            raise ERRORS.get(step['error'], AIResponseError)(
+                f"Scripted error: {step['error']}", step.get('input_tokens', 0), step.get('output_tokens', 0),
+            )
         return Answer(
             text=step.get('text', ''),
             tool_calls=[
