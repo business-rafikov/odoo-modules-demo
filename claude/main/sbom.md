@@ -9,6 +9,7 @@ The versions are those of the installation in which the tests ran (Python 3.12).
 | Module | Version | Licence |
 |---|---|---|
 | `krafikov_account_bill_agent` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
+| `krafikov_account_bill_agent_nowpayments` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_account_bill_agent_purchase` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_ai_model_connector` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 
@@ -63,3 +64,4 @@ The libraries under LGPL are used unmodified and are not distributed with the mo
 |---|---|
 | Anthropic API | Only if an administrator selects an external Claude connection and enters a key |
 | Any server with the OpenAI-compatible format, including local ones | Only if an administrator enters its address |
+| NOWPayments API | Only if the payout module is installed and an administrator tests the connection or switches it to live |

@@ -1,6 +1,6 @@
 # Installation and configuration
 
-> The modules were never tested in real life, and no testing with real AI was performed. Use a test database.
+> The modules were never tested in real life, and no testing with real AI or real payments was performed. Use a test database.
 
 ## Requirements
 
@@ -20,7 +20,7 @@
 2. Add this repository to the `addons_path` of Odoo and restart it.
 3. In *Apps*, choose *Update Apps List* and install **Krafikov Bill Agent**. Odoo adds the connector, and the purchase add-on if Purchase is installed.
 
-A database with demo data shows three ready examples, which need no AI.
+A database with demo data shows four ready examples, which need no AI.
 
 ## AI connection
 
@@ -49,7 +49,7 @@ There is no monthly budget. Set a spending limit at the AI provider. *Vendors > 
 
 ## Bill agent
 
-*Settings > Invoicing > Vendor Bills*, per company:
+*Settings > Bill Agent*, per company:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -57,6 +57,37 @@ There is no monthly budget. Set a spending limit at the AI provider. *Vendors > 
 | Default approver | empty | Gets the tasks; if empty, the first user with the right |
 | Separate Bill Approver | off | The person who uploaded a bill cannot approve it |
 | Check Electronic Invoices | off | Checks and approval also for imported electronic invoices, without AI |
+| Automatic Flags | see [anomalies](anomalies.md#flags) | Yellow and red flags according to severity, number of anomalies and amount |
+
+## Stablecoin payouts
+
+> **No real payment was ever made with this module.** It was tested only with a simulation and a simulated server. Before you use it, pay a very small amount to a wallet of your own.
+
+Install **Krafikov Bill Agent - Stablecoin Payouts with NOWPayments** in *Apps*. It starts in simulation: all steps work, nothing is sent, and bills stay unpaid.
+
+*Settings > Stablecoin Payouts* describes every step. For live payouts:
+
+| Where | What |
+|---|---|
+| NOWPayments | An account only for this purpose, with Custody activated and a balance in the stablecoins you pay with |
+| NOWPayments | The public IP address of your Odoo server on the whitelist |
+| NOWPayments | Each verified wallet of a vendor on the whitelist |
+| NOWPayments | Two-step authentication with an app. Leave it on for payouts |
+| Odoo, *Accounting journals* | A journal of the type *Bank* for the balance at NOWPayments |
+| Odoo, settings page | API key, email and password, or the environment variables `KRAFIKOV_NOWPAYMENTS_API_KEY`, `KRAFIKOV_NOWPAYMENTS_EMAIL` and `KRAFIKOV_NOWPAYMENTS_PASSWORD` |
+| Odoo, settings page | *Test Connection*, then the mode *Live* |
+
+| Setting | Default |
+|---|---|
+| Separate payout approver | on |
+| Limit per payout / within 24 hours | 1,000 / 5,000 in the currency of the company |
+| Allowed deviation of the rate | 2% |
+| Validity of a quote | 30 minutes |
+| Coins | USDT on Tron, Ethereum, BNB Smart Chain, Polygon, Solana; USDC on Ethereum, Polygon, Solana. Others can be added with their NOWPayments code |
+
+Check with your advisers whether and how you may pay in stablecoins, and how to account for them.
+
+Copies of the database for tests must be made with Odoo's *neutralize* option. It deletes the credentials and switches to simulation.
 
 ## Access rights
 
@@ -64,4 +95,5 @@ There is no monthly budget. Set a spending limit at the AI provider. *Vendors > 
 |---|---|
 | Invoicing | Upload, correct, read again, see anomalies |
 | Bill Approver (*Settings > Users*, section Bill Agent) | Also approve, reject and accept anomalies. The administrator has it from the start |
+| Payout Approver (section Stablecoin Payouts) | Also approve payouts, accept their anomalies and enter the code. The administrator has it from the start |
 | Read-only accounting | See everything, change nothing |

@@ -22,6 +22,7 @@ Upload or email
 | `krafikov_ai_model_connector` | `base_setup` | Connections to AI models, usage limits, the loop of an agent. Knows nothing about invoices |
 | `krafikov_account_bill_agent` | connector, `account` | Reading, checks, approval, interface |
 | `krafikov_account_bill_agent_purchase` | bill agent, `purchase` | Comparison with purchase orders. Installs itself when Purchase is present |
+| `krafikov_account_bill_agent_nowpayments` | bill agent | Payouts in stablecoins. Installed only on purpose |
 
 ## Who recognises the document?
 
@@ -40,7 +41,10 @@ The AI model itself. There is no separate OCR program.
 | `krafikov.ai.connection` | Provider, model, address, key, abilities |
 | `krafikov.bill.agent.run` | One reading of a document: state, proposal, steps, tokens, attempts, message |
 | `krafikov.bill.agent.anomaly` | One finding: type, severity, explanation, evidence, state, reason, person |
-| `account.move` | Approval state, approver, time, fingerprint, latest run, highest severity |
+| `krafikov.partner.wallet` | Wallet of a vendor: network, address, memo, who verified it and how |
+| `account.move` | Approval state, approver, time, fingerprint, latest run, highest severity, flag |
+| `krafikov.stablecoin.payout` | One payment of one bill: address, coin, amounts, state, people, references |
+| `krafikov.stablecoin.payout.anomaly` | One finding before a payout |
 
 Earlier runs of a bill stay as history. Only the latest one counts for the approval.
 
@@ -66,3 +70,24 @@ Earlier runs of a bill stay as history. Only the latest one counts for the appro
 - The approve button sends the fingerprint of what was on the screen. A change made by somebody else in the meantime is refused.
 - Checks run again at the moment of approval. A new anomaly stops it.
 - The approval fields cannot be written by any user, only by the buttons.
+
+## Stablecoin payouts
+
+```
+posted bill + verified wallet
+   -> waiting for approval     quote, checks
+   -> approve                  other person, limits, checks again
+   -> being requested          stored in the database before the request leaves
+        -> refused             back to waiting for approval
+        -> no clear answer     unclear: searched at NOWPayments, never requested again
+   -> waiting for the code     answer compared with the approval
+   -> code entered             checks again, state at NOWPayments compared again
+   -> being sent               status asked every five minutes
+   -> sent                     hash stored, payment of the bill entered
+```
+
+- "Failed" is not final at NOWPayments, so it blocks a new payout. Only "finished" and "rejected" are final.
+- The simulation replaces the client of NOWPayments and uses no network. Its payouts do not count as earlier payments for live ones.
+- Payouts are written only by their own methods. Users have no write access, and payouts cannot be deleted.
+- Approvals of one company wait for each other, so that two duplicates cannot pass at the same moment.
+- The module uses `requests`, which Odoo already contains, and adds no library.

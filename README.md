@@ -1,21 +1,50 @@
 # AI bill agent for Odoo
 
-**Supplier invoices read by AI, checked by rules, approved by people.** For Odoo 20.0, free Community edition.
+**Supplier invoices read by AI, checked by rules, approved by people, and paid by bank or in stablecoins.** For Odoo 20.0, free Community edition.
 
-> **Warning: these modules have never been tested in real life, and no testing with real AI models has been performed.** Automated tests use simulated AI answers only. Do not use them with real accounting data without your own testing.
+> **Warning: these modules have never been tested in real life, no testing with real AI models has been performed, and no real payment has ever been made.** Automated tests use simulated AI answers and simulated payments only. Do not use them with real accounting data or real money without your own testing.
 
-![A bill with a changed bank account](claude/main/images/bill.png)
+![A bill with a changed bank account and a red flag](claude/main/images/bill.png)
 
 ## The problem
 
-Typing supplier invoices into the accounts is slow, and mistakes are expensive: an invoice paid twice, a wrong amount, or money sent to a fraudster who changed the bank account on a copied invoice.
+Typing supplier invoices into the accounts is slow, and mistakes are expensive: an invoice paid twice, a wrong amount, or money sent to a fraudster who changed the bank account on a copied invoice. With stablecoins there is no bank to call: once sent, the money is generally gone.
 
 ## What the agent does
 
 1. **Reads** the invoice that was uploaded or emailed, as PDF, photo or scan.
 2. **Drafts** the bill with vendor, dates, lines, taxes and accounts, based on earlier bills of the same vendor.
-3. **Warns** about duplicates, changed bank accounts, wrong totals, unknown vendors, unusual amounts and differences from the purchase order. Each warning shows what was expected and what was found.
+3. **Warns** about duplicates, changed bank accounts and wallet addresses, wrong totals, unknown vendors, unusual amounts and differences from the purchase order. Each warning shows what was expected and what was found. Yellow and red flags show what to look at first, by rules you set for severity, number of anomalies and amount.
 4. **Waits.** Nothing is posted until a person has approved exactly what they see.
+
+## Invoices in nine languages, as PDF or picture
+
+| | |
+|---|---|
+| **Languages** | English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil, Vietnamese |
+| **Documents** | PDF files, scans, and photos (JPG, PNG), uploaded or sent by email |
+
+No separate text recognition software is needed, and your staff do not have to type foreign scripts. Local digits are read, and Ethiopian and Hijri dates are converted. How well real AI models read each language has not been measured yet.
+
+## Stablecoin payments that cannot be undone
+
+Paying suppliers in USDT or USDC is fast and works across borders. But a transfer generally cannot be reversed, and a wallet address says nothing about its owner. One forged invoice or one double payment is a final loss. So the checks come **before** the money leaves:
+
+| Check before every payout | What it prevents |
+|---|---|
+| The wallet is new, or changed since the last payment | Paying a fraudster who "has a new wallet" |
+| The wallet on the invoice differs from the one saved for the supplier | Forged or manipulated invoices, including addresses that look almost the same |
+| The bill looks like one that was already paid, by bank or in stablecoins | Paying twice |
+
+![A stablecoin payout that was stopped because of its wallet](claude/main/images/payout.png)
+
+- **Each finding stops the payout** until an approver has written down why it is acceptable.
+- **Money only goes to wallets your staff have verified**, never to an address the AI read from an invoice.
+- **Two people and a code:** one prepares, another approves and enters the security code of the payment provider.
+- **Limits per payout and per day** that nobody can override while paying.
+- **Simulation first:** the module starts without sending anything.
+
+Payments run through [NOWPayments](https://nowpayments.io), where you need an account. **This function was never tested with real payments.** See the [user guide](claude/main/user-guide.md#pay-in-stablecoins) and [what is and is not protected](claude/main/security-and-privacy.md#stablecoin-payouts).
 
 ## Why it is different
 
@@ -24,8 +53,8 @@ Typing supplier invoices into the accounts is slow, and mistakes are expensive: 
 | **People decide** | The AI can only read and propose. Any change after an approval cancels it |
 | **Rules check the AI** | Totals, duplicates and bank accounts are verified by calculation, not by the AI |
 | **Your choice of AI** | An external service such as Claude, or a local model that keeps invoices on your own server. Never changed silently |
-| **Many languages** | Made for English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil and Vietnamese invoices, with local digits and calendars |
 | **Costs under control** | Limits on answers, tokens, time and size on one settings page |
+| **Your rules** | Own settings pages for the AI, for flags and approval, and for payouts |
 | **No Enterprise licence** | Works with the free Community edition |
 
 ## The modules
@@ -35,13 +64,15 @@ Typing supplier invoices into the accounts is slow, and mistakes are expensive: 
 | `krafikov_account_bill_agent` | The agent, the checks and the approval. Install this one |
 | `krafikov_ai_model_connector` | Connection to AI models. Installed automatically, and reusable by other modules |
 | `krafikov_account_bill_agent_purchase` | Comparison with purchase orders. Installed automatically if you use Purchase |
+| `krafikov_account_bill_agent_nowpayments` | Payment in stablecoins. Optional, install it only if you need it |
 
 ## Good to know
 
 - An external AI service receives the whole invoice and some data about your vendors. See [security and privacy](claude/main/security-and-privacy.md).
 - The usage fee of the AI service is yours. It has not been measured yet.
 - The agent can be wrong, and a bill without warnings can still contain a mistake. Its output is not accounting, tax or legal advice.
-- Bills entered by hand and payments are not checked.
+- Bills entered by hand and payments by bank are not checked.
+- Rules and taxes for payments in stablecoins differ between countries. Ask your advisers first.
 
 ## Documentation
 
@@ -68,7 +99,7 @@ Typing supplier invoices into the accounts is slow, and mistakes are expensive: 
 
 ### Decisions
 
-[Overview](claude/decisions/README.md): [product and modules](claude/decisions/product-and-modules.md), [AI connector](claude/decisions/ai-connector.md), [anomalies and approval](claude/decisions/anomalies-and-approval.md), [languages](claude/decisions/languages.md), [origin of code and libraries](claude/decisions/code-origin-and-licences.md), [way of working](claude/decisions/way-of-working.md)
+[Overview](claude/decisions/README.md): [product and modules](claude/decisions/product-and-modules.md), [AI connector](claude/decisions/ai-connector.md), [anomalies and approval](claude/decisions/anomalies-and-approval.md), [stablecoin payouts](claude/decisions/stablecoin-payouts.md), [languages](claude/decisions/languages.md), [origin of code and libraries](claude/decisions/code-origin-and-licences.md), [way of working](claude/decisions/way-of-working.md)
 
 ## Licence
 

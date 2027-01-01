@@ -166,7 +166,7 @@ Approval comes before AI on purpose: the safety rule is in place before anything
 - **Accuracy:** smaller and local models may misread more, especially scans. Nothing has been measured.
 - **Privacy:** external providers receive the invoice. With a local model it stays on the company's own servers.
 - **Hosting:** needs a server where Python packages can be installed.
-- **Out of scope for version 1:** automatic payment, multi-level approval, customer invoices, provider interfaces beyond the two listed.
+- **Out of scope for version 1:** automatic payment (later added for stablecoins at the owner's request, always with a person's approval, see [decision](../decisions/stablecoin-payouts.md)), multi-level approval, customer invoices, provider interfaces beyond the two listed.
 - **Needed from the owner:** an Anthropic API key, for phase 8; it is never committed to the repository. Work is committed directly to `main`, in several small commits per phase.
 
 ## Required README warning

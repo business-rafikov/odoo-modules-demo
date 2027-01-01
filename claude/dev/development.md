@@ -2,7 +2,7 @@
 
 ## Rules
 
-`CLAUDE.md` in the root holds all rules. The most important ones: own code only, libraries only with a licence that fits closed-source software, the `krafikov_` prefix, work in `main`, no real AI before the owner's approval.
+`CLAUDE.md` in the root holds all rules. The most important ones: own code only, libraries only with a licence that fits closed-source software, the `krafikov_` prefix, work in `main`, no real AI before the owner's approval, no real payments.
 
 ## Extension points
 
@@ -11,6 +11,8 @@
 | A check | `krafikov.bill.agent.rules._get_checks()`, and the selection `code` of the anomaly |
 | A tool of the agent | `krafikov.bill.agent.run._get_tools()` |
 | A value that the approval must cover | `account.move._krafikov_get_fingerprint_values()` and the `depends` of `_compute_krafikov_fingerprint` |
+| A check before a payout | `krafikov.stablecoin.payout.rules._get_checks()`, and the selection `code` of the payout anomaly |
+| A network for wallets | `NETWORKS` in `krafikov_account_bill_agent/lib/wallets.py` |
 | An AI provider | A subclass of `Provider` in the connector, and the selection `provider` |
 | Another use of the connector | `connection._run_agent(...)` or `connection._complete(...)`, with the limits of `company._krafikov_get_ai_limits()` |
 

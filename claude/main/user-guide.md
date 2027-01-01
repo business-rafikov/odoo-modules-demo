@@ -26,9 +26,37 @@ After a rejection, correct the bill and choose *Ask for Approval Again*.
 
 **Any change after the approval cancels it.** Internal notes and messages do not count as a change.
 
+## Wallets of vendors
+
+1. *Vendors > Vendor Wallets*, or the page *Invoicing* of the vendor: enter network and address.
+2. Ask the vendor for the address in another way than the invoice, for example on a phone number you already have.
+3. A bill approver chooses *Verify*, enters the address as received and writes how it was confirmed.
+
+A verified wallet cannot be changed. For a new address, add a new wallet and archive the old one. An invoice with any other wallet is blocked.
+
+## Pay in stablecoins
+
+> No real payment was ever made with this module. Transfers of stablecoins generally cannot be taken back.
+
+![A payout that was stopped](images/payout.png)
+
+1. On a posted bill, choose *Pay in Stablecoin*, then wallet and coin. Nothing is sent yet.
+2. Another person, a *Payout Approver*, compares the **whole** address and reads the [anomalies](anomalies.md#before-a-stablecoin-payout). The first payment to a wallet always needs a reason.
+3. They choose *Approve*. Odoo requests the payout at NOWPayments, which waits for a code.
+4. They choose *Enter Code* and type the code of NOWPayments. **Now the money leaves.**
+5. Odoo asks for the status every few minutes. When the money was sent, it stores the transaction hash and enters the payment of the bill. Book the network fee by hand.
+
+| You see | Do this |
+|---|---|
+| Unclear | The answer of NOWPayments got lost. Do not pay in another way. Odoo searches for the payout. If it is not found after two hours, a payout approver can cancel it |
+| Failed, may still be sent | Do not pay again. Ask the support of NOWPayments |
+| Rejected by NOWPayments | Nothing was sent. You can prepare a new payout |
+| "The code was not accepted" | Try again, at most five times. Without a code, NOWPayments rejects the payout after an hour |
+| "The quote is too old" | *Update Quote*, and check the amount |
+
 ## Find bills
 
-The list has a column for the highest severity and for the approval, and the filters *Waiting for Approval*, *With Anomalies* and *Agent Failed*. *Vendors > Bill Anomalies* lists all findings, for example everything that was accepted by an approver.
+The list has a column for the [flag](anomalies.md#flags) and for the approval, and the filters *Waiting for Approval*, *With Anomalies*, *Red Flag*, *Yellow Flag* and *Agent Failed*. The column for the highest severity can be switched on. *Vendors > Bill Anomalies* lists all findings, for example everything that was accepted by an approver.
 
 ## When something goes wrong
 
