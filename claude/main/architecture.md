@@ -6,6 +6,8 @@
 
 The part with the model is described in [AI](ai.md). Without the agent, the flow begins at "checks", for the bills chosen in the [settings](installation.md#bill-checks).
 
+An answer of the AI can take a minute, so an upload only puts the document into a queue and wakes the scheduled job *Bill Agent: read waiting documents*. The job also runs every hour. It takes the oldest documents first, puts those back whose reading was interrupted, and sets a later time if the AI service is down or the budget is used up. It never approves or posts a bill.
+
 ## Modules
 
 ![The modules and what each needs](images/modules.svg)
@@ -16,11 +18,11 @@ The part with the model is described in [AI](ai.md). Without the agent, the flow
 | `krafikov_common` | `base` | What several modules need: the basis of all anomalies, comparison of names and numbers, digits of other scripts, conversion of calendars. Has no data and no interface. Installed together with the modules that need it |
 | `krafikov_account_vendor_wallet` | `account`, common functions | Wallets and their verification, formats of addresses |
 | `krafikov_account_bill` | `account`, common functions | What several modules need to know about bills: search for bills with the same number or file, and which wallets were read on the document. Has no data and no interface |
-| `krafikov_account_bill_check` | common functions, functions for bills, vendor wallets | Checks, anomalies, flags, approval, interface. Knows nothing about AI |
-| `krafikov_account_bill_agent` | common functions, connector, bill checks | Reading of documents. Hands its result to the checks |
-| `krafikov_account_bill_nowpayments` | common functions, functions for bills, vendor wallets | Payouts in stablecoins. Needs no AI and no agent. Installed only on purpose |
+| `krafikov_account_bill_check` | `account`, common functions, functions for bills, vendor wallets | Checks, anomalies, flags, approval, interface. Knows nothing about AI |
+| `krafikov_account_bill_agent` | `account`, common functions, connector, vendor wallets, bill checks | Reading of documents. Hands its result to the checks |
+| `krafikov_account_bill_nowpayments` | `account`, common functions, functions for bills, vendor wallets | Payouts in stablecoins. Needs no AI and no agent. Installed only on purpose |
 | `krafikov_account_bill_check_purchase_link` | common functions, bill checks, `purchase` | One more check: comparison with purchase orders. Installs itself |
-| `krafikov_account_bill_agent_purchase_link` | bill agent, the one above | The agent looks up purchase orders. Installs itself |
+| `krafikov_account_bill_agent_purchase_link` | `purchase`, connector, bill agent, the one above | The agent looks up purchase orders. Installs itself |
 
 If the bill agent is uninstalled, the bills it read keep their anomalies and still need their approval. Documents it had not read yet are marked as failed.
 

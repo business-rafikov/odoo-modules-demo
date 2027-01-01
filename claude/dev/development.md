@@ -23,7 +23,7 @@ The connecting modules for Purchase are good examples.
 ## Keep the modules independent
 
 - A general function that several modules can use belongs into `krafikov_common/lib/`, and one that needs *Invoicing* into `krafikov_account_bill`. Compare names and numbers only with its `matching.py` ([behaviour](../main/anomalies.md#how-names-and-numbers-are-compared)), and convert dates with `calendars.py`.
-- A module may use another one only if the manifest names it. What two modules can only do together belongs into a connecting module with `auto_install`.
+- A module may use another one only if its own manifest names it, which `tools/check_dependencies.py` checks. What two modules can only do together belongs into a connecting module with `auto_install`.
 - Each module is tested alone, and once together with all others. The tests of a module must not import from modules it does not depend on.
 - Before adding a dependency, record the reason in [product and modules](../decisions/product-and-modules.md#independence-of-the-modules).
 
@@ -39,6 +39,10 @@ python tools/check_originality.py ODOO_FOLDER
 
 ```bash
 python tools/check_licences.py
+```
+
+```bash
+python tools/check_dependencies.py
 ```
 
 After a change of the requirements or a version, also write the [SBOM](../main/sbom.md) again:

@@ -6,7 +6,7 @@
     'author': 'Kamil Rafikov',
     'website': 'https://github.com/business-rafikov/odoo-modules-demo',
     'license': 'Other proprietary',
-    'depends': ['krafikov_common', 'krafikov_ai_model_connector', 'krafikov_account_bill_check'],
+    'depends': ['account', 'krafikov_common', 'krafikov_ai_model_connector', 'krafikov_account_vendor_wallet', 'krafikov_account_bill_check'],
     'data': [
         'data/ir_cron_data.xml',
         'views/account_move_views.xml',
