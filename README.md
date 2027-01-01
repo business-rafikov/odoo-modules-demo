@@ -34,11 +34,11 @@ Each finding shows what was expected and what was found. Serious ones stop the b
 |---|---|
 | **Languages** | English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil, Vietnamese |
 | **Documents** | PDF files, scans, and photos (JPG, PNG), uploaded or sent by email |
-| **Calendars** | 1. Gregorian<br>2. **Ethiopian**, 13 months, 7 or 8 years behind the Gregorian one<br>3. Hijri (Islamic), arithmetic version<br>4. Minguo (Republic of China calendar, used in Taiwan) |
+| **Calendars** | 1. Gregorian<br>2. Ethiopian, 13 months, 7 or 8 years behind the Gregorian one<br>3. Hijri (Islamic), arithmetic version<br>4. Minguo (Republic of China calendar, used in Taiwan) |
 
 No separate text recognition software is needed, and your staff do not have to type foreign scripts. Local digits are read.
 
-**Ethiopian, Hijri and Minguo dates are converted to Gregorian ones for you.** The AI reads the date, and fixed rules do the conversion: 1 Meskerem 2019 becomes 11 September 2026. Each converted date is marked with the original, so that the approver can compare it. Hijri dates can differ by a day from the official calendar, which follows the moon.
+Ethiopian, Hijri and Minguo dates are converted to Gregorian ones for you. The AI reads the date, and fixed rules do the conversion: 1 Meskerem 2019 becomes 11 September 2026. Each converted date is marked with the original, so that the approver can compare it. Hijri dates can differ by a day from the official calendar, which follows the moon.
 
 **First test with real AI:** Claude Haiku 5.5 read 95% of the fields correctly in 23 invented documents. PDF files were read better than images, and images in the Myanmar script were not reliable. Two wrong invoice numbers went unnoticed, so the person who approves must still compare the bill with the document. Hijri and Minguo dates were not tested with real AI. See the [results](claude/dev/testing.md#results-of-2027-01-01).
 
