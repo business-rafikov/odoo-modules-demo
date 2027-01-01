@@ -46,8 +46,6 @@ A verified wallet cannot be changed. For a new address, add a new wallet and arc
 
 > No real payment was ever made with this module. Transfers of stablecoins generally cannot be taken back.
 
-![A payout that was stopped](images/payout.png)
-
 1. On a posted bill, choose *Pay in Stablecoin*, then wallet and coin. Enter the wallet printed on the invoice, copied from the invoice and not from Odoo. If the bill agent read one, it is shown there and nothing has to be entered. Nothing is sent yet.
 2. Another person, a *Payout Approver*, compares the **whole** address and reads the [anomalies](anomalies.md#before-a-stablecoin-payout). The first payment to a wallet always needs a reason.
 3. They choose *Approve*. Odoo requests the payout at NOWPayments, which waits for a code.

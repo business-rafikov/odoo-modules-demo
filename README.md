@@ -1,21 +1,32 @@
-# AI bill agent for Odoo
+# AI supplier invoices and stablecoin payments for Odoo
 
-**Supplier invoices read by AI, checked by rules, approved by people, and paid by bank or in stablecoins.** For Odoo 20.0, free Community edition.
+**From the invoice to the payment: AI reads supplier invoices, rules look for errors and fraud, people approve, and the money leaves by bank or in stablecoins.** For Odoo 20.0, free Community edition.
 
-> **Warning: these modules have never been tested in real life, no testing with real AI models has been performed, and no real payment has ever been made.** Automated tests use simulated AI answers and simulated payments only. Do not use them with real accounting data or real money without your own testing.
-
-![A bill with a changed bank account and a red flag](claude/main/images/bill.png)
+> **Warning: this product has never been tested in real life, no testing with real AI models has been performed, and no real payment has ever been made.** Automated tests use simulated AI answers and simulated payments only. Do not use it with real accounting data or real money without your own testing.
 
 ## The problem
 
-Typing supplier invoices into the accounts is slow, and mistakes are expensive: an invoice paid twice, a wrong amount, or money sent to a fraudster who changed the bank account on a copied invoice. With stablecoins there is no bank to call: once sent, the money is generally gone.
+Typing supplier invoices is slow, and a wrong or forged invoice costs money. A bank can sometimes stop or recall a transfer. **A stablecoin transfer generally cannot be reversed**, and a wallet address says nothing about its owner. An error that nobody noticed on the invoice then becomes a final loss.
 
-## What the agent does
+| What goes wrong | How the product protects you |
+|---|---|
+| **Forged payment details:** a copied invoice with another bank account or wallet, sometimes an address that looks almost the same | Compares them with those known for the vendor, and blocks the bill. Before a payout, the wallet on the invoice must match the saved one |
+| **"We have a new wallet":** a fraudster asks for payment to another address | Stops the payout if the wallet is new, or changed since the last payment |
+| **Paid twice:** the same invoice arrives again, or was already paid in another way | Finds duplicate bills. Before a payout, also looks for payments already made, by bank or in stablecoins |
+| **Wrong amounts:** totals that do not add up, unusual amounts, differences from the purchase order | Calculates again, and compares with earlier bills and orders |
+| **Unknown vendor, or a VAT number that does not fit** | Warns before the bill is approved |
+| **Typing errors and foreign scripts** | AI fills in the bill from a PDF or picture in nine languages. A person checks it next to the original |
 
-1. **Reads** the invoice that was uploaded or emailed, as PDF, photo or scan.
-2. **Drafts** the bill with vendor, dates, lines, taxes and accounts, based on earlier bills of the same vendor.
-3. **Warns** about duplicates, changed bank accounts and wallet addresses, wrong totals, unknown vendors, unusual amounts and differences from the purchase order. Each warning shows what was expected and what was found. Yellow and red flags show what to look at first, by rules you set for severity, number of anomalies and amount.
-4. **Waits.** Nothing is posted until a person has approved exactly what they see.
+Each finding shows what was expected and what was found. Serious ones stop the bill or the payout until an approver has written down why they are acceptable.
+
+## How it works
+
+1. **Read.** An invoice arrives by upload or email, as PDF, photo or scan. AI reads it and drafts the bill with vendor, dates, lines, taxes and accounts, based on earlier bills of the same vendor.
+2. **Check.** Rules look for the problems above. Yellow and red flags show what to look at first, by limits you set for severity, number of anomalies and amount.
+3. **Approve.** No bill read by AI is posted until a person has approved exactly what they see.
+4. **Pay.** By bank, with Odoo's normal process, or in stablecoins. Stablecoin payouts are checked again three times: when prepared, when approved, and just before the money leaves.
+
+![A stablecoin payout, stopped because the wallet is new and differs from the one on the invoice](claude/main/images/payout.png)
 
 ## Invoices in nine languages, as PDF or picture
 
@@ -26,23 +37,14 @@ Typing supplier invoices into the accounts is slow, and mistakes are expensive: 
 
 No separate text recognition software is needed, and your staff do not have to type foreign scripts. Local digits are read, and Ethiopian and Hijri dates are converted. How well real AI models read each language has not been measured yet.
 
-## Stablecoin payments that cannot be undone
+## Stablecoin payments under control
 
-Paying suppliers in USDT or USDC is fast and works across borders. But a transfer generally cannot be reversed, and a wallet address says nothing about its owner. One forged invoice or one double payment is a final loss. So the checks come **before** the money leaves:
+Paying suppliers in USDT or USDC is fast and works across borders. Because nobody can take a payment back, the protection comes **before** the money leaves:
 
-| Check before every payout | What it prevents |
-|---|---|
-| The wallet is new, or changed since the last payment | Paying a fraudster who "has a new wallet" |
-| The wallet on the invoice differs from the one saved for the supplier | Forged or manipulated invoices, including addresses that look almost the same |
-| The bill looks like one that was already paid, by bank or in stablecoins | Paying twice |
-
-![A stablecoin payout that was stopped because of its wallet](claude/main/images/payout.png)
-
-- **Each finding stops the payout** until an approver has written down why it is acceptable.
 - **Money only goes to wallets your staff have verified**, never to an address taken from an invoice.
 - **Two people and a code:** one prepares, another approves and enters the security code of the payment provider.
 - **Limits per payout and per day** that nobody can override while paying.
-- **Simulation first:** the module starts without sending anything.
+- **Simulation first:** payouts start in a mode that sends nothing.
 
 Payments run through [NOWPayments](https://nowpayments.io), where you need an account. **This function was never tested with real payments.** See the [user guide](claude/main/user-guide.md#pay-in-stablecoins) and [what is and is not protected](claude/main/security-and-privacy.md#stablecoin-payouts).
 
@@ -55,12 +57,12 @@ Payments run through [NOWPayments](https://nowpayments.io), where you need an ac
 | **Your choice of AI** | An external service such as Claude, or a local model that keeps invoices on your own server. Never changed silently |
 | **Costs under control** | Limits on answers, tokens, time and size on one settings page |
 | **Your rules** | Own settings pages for the AI, for flags and approval, for wallets and for payouts |
-| **Independent parts** | Checks, payouts and AI can each be used without the others |
+| **Independent parts** | Checks, payouts and AI can each be [used without the others](#use-only-what-you-need) |
 | **No Enterprise licence** | Works with the free Community edition |
 
 ## Use only what you need
 
-Each part works on its own. Parts that are installed together connect by themselves.
+The product consists of modules that can be installed separately. Each works on its own, and those installed together connect by themselves. For everything described above, install the first and the third.
 
 | You want | Install | AI needed |
 |---|---|---|
