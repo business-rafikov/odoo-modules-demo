@@ -19,7 +19,7 @@ Everything they depend on is MIT, BSD, Apache-2.0, PSF or MPL-2.0. Checked on 20
 
 ## Libraries that are part of every Odoo installation
 
-Our code also calls `requests` (Apache-2.0), `Pillow` (HPND), `PyPDF2` (BSD), `reportlab` (BSD), `markupsafe` (BSD) and `python-stdnum` (LGPL-2.1 or later). The LGPL allows closed-source software to use an unmodified, separately installed library. Odoo itself is used on the same terms (LGPL-3.0).
+Our code also calls some of these. They are listed with their licences in the [SBOM](../main/sbom.md#platform). The LGPL allows closed-source software to use an unmodified, separately installed library. Odoo itself is used on the same terms (LGPL-3.0).
 
 ## Development only
 

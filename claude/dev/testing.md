@@ -1,6 +1,6 @@
 # Testing
 
-## State on 2027-01-01
+## State
 
 | | |
 |---|---|

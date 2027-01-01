@@ -22,20 +22,8 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 ## Modules
 
-- **Make all modules independent as much as possible.** Each one must install, work and be tested without the others, except for what its row names. What two modules do only together goes into a small connecting module that installs itself. The names of connecting modules end in `_link`.
-- Modules in the repository root:
-
-  | Module | Needs | For |
-  |---|---|---|
-  | `krafikov_ai_model_connector` | nothing | Our own AI connector, reusable, not specific to invoices |
-  | `krafikov_account_vendor_wallet` | Invoicing | Register of verified wallets, and the basis of all checks |
-  | `krafikov_account_bill_check` | vendor wallets | Anomalies, flags, approval. No AI |
-  | `krafikov_account_bill_agent` | AI connector, bill checks | Reads supplier invoices with AI |
-  | `krafikov_account_bill_nowpayments` | vendor wallets | Pays bills in stablecoins via NOWPayments. Installed only on purpose. No AI, no bill agent |
-  | `krafikov_account_bill_check_purchase_link` | bill checks, Purchase | Connecting module: comparison with purchase orders |
-  | `krafikov_account_bill_agent_purchase_link` | bill agent, the module above | Connecting module: the agent looks up purchase orders |
-  | `krafikov_account_bill_agent_nowpayments_link` | bill agent, payouts | Connecting module: compares the wallet that the AI read before a payout |
-
+- **Make all modules independent as much as possible.** Each one must install, work and be tested without the others, except for what the list of modules names. What two modules do only together goes into a small connecting module that installs itself. The names of connecting modules end in `_link`.
+- The modules, what each needs and what it is for are listed in `claude/main/architecture.md`. Payouts need no AI and no bill agent, and are installed only on purpose.
 - Author prefix: module names start with `krafikov_`, own models with `krafikov.`, and fields, methods and context keys added to Odoo's models with `krafikov_`.
 - Use only features of the Community edition, and check that they exist there. Do not rebuild what Odoo already has built in.
 - No bill read by the agent is posted without a person's approval. An approver may override serious (blocking) anomalies, with a written reason.
@@ -74,6 +62,6 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 - When phases 1-7 are complete, create a Software Bill of Materials (SBOM), and keep it current afterwards.
 - Keep `README.md` in the root business-oriented, with a full index of the documentation in `claude/`.
 - `README.md` presents all modules as a single product in its first part: the title "AI-assisted supplier invoice checking and stablecoin payments for Odoo" (chosen by the user), and one list of problems that covers wrong invoices and irreversible payments. A later part explains that the modules can be installed separately.
-- Show each image only once in the documentation.
+- Put every fact into a single place of the documentation and link to it from elsewhere. Show each image only once. What the AI does and its tools are described in `claude/main/ai.md`.
 - `README.md` must highlight the anomaly detection for irreversible stablecoin payments, for a business audience, and the support of PDF and image invoices in the nine languages.
 - `README.md` must warn that the modules were never tested in real life, that no AI testing was performed, and that no real payments were tested. Update the part about AI only after the final AI test.

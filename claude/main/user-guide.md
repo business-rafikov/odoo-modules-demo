@@ -11,13 +11,13 @@ This page describes all modules together. Without the bill agent, skip the next 
 
 The bill appears at once. The panel at the top says that the agent is reading and updates by itself.
 
-Invoices can be in English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil, Vietnamese and other languages. Names and descriptions stay in the language of the document. Ethiopian and Hijri dates are converted, and the panel tells you so.
+Names and descriptions stay in the [language](../decisions/languages.md) of the document. If a date was converted from another calendar, the panel tells you so.
 
 ## Check a bill without the agent
 
 Enter the bill, save it and choose *Check*. From then on, it needs an approval. An administrator can switch on that all new bills are checked.
 
-Duplicates, the selected bank account, unusual amounts and dates are checked. Printed totals, VAT numbers and wallets can only be compared when the agent has read the document.
+Some checks [need the agent](anomalies.md), because they compare the bill with the document.
 
 ## Check and approve
 

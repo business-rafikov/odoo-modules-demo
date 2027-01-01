@@ -72,14 +72,14 @@ The product consists of modules that can be installed separately. Each works on 
 | Only a register of verified vendor wallets | `krafikov_account_vendor_wallet` | No |
 | Only a connection to AI models for your own modules | `krafikov_ai_model_connector` | Yes |
 
-Odoo adds what is missing, for example the wallet register for payouts. Three small connecting modules, whose names end in `_link`, install themselves: `krafikov_account_bill_check_purchase_link` and `krafikov_account_bill_agent_purchase_link` if you use Purchase, and `krafikov_account_bill_agent_nowpayments_link` if you use both the agent and payouts.
+Odoo adds what is missing, for example the wallet register for payouts. Modules whose names end in `_link` [connect two others](claude/main/architecture.md#modules) and install themselves.
 
-Without the agent, nobody reads the invoice for you: the person who prepares a payout enters the wallet printed on it, and the checks of printed totals are not available.
+Without the agent, nobody reads the invoice for you, so [some checks](claude/main/anomalies.md) are not available.
 
 ## Good to know
 
 - An external AI service receives the whole invoice and some data about your vendors. See [security and privacy](claude/main/security-and-privacy.md).
-- The usage fee of the AI service is yours. It has not been measured yet.
+- The usage fee of the AI service is yours. It has [not been measured](claude/main/ai.md#cost-and-quality) yet.
 - The agent can be wrong, and a bill without warnings can still contain a mistake. Its output is not accounting, tax or legal advice.
 - Bills entered by hand are checked when somebody asks for it, or always if you switch that on. Payments by bank are not checked.
 - Rules and taxes for payments in stablecoins differ between countries. Ask your advisers first.
@@ -91,6 +91,7 @@ Without the agent, nobody reads the invoice for you: the person who prepares a p
 | Page | For |
 |---|---|
 | [User guide](claude/main/user-guide.md) | People who upload and approve bills |
+| [AI](claude/main/ai.md) | What the AI does and does not do, its tools and models |
 | [Anomaly reference](claude/main/anomalies.md) | What each warning means |
 | [Installation and configuration](claude/main/installation.md) | Administrators |
 | [Security and privacy](claude/main/security-and-privacy.md) | Administrators, auditors, data protection |
@@ -104,7 +105,7 @@ Without the agent, nobody reads the invoice for you: the person who prepares a p
 | [Status](claude/dev/status.md) | What is done and what comes next |
 | [Development](claude/dev/development.md) | Extension points, checks before a commit |
 | [Testing](claude/dev/testing.md) | What was and was not tested |
-| [Implementation plan](claude/dev/implementation-plan.md) | The approved plan |
+| [Implementation plan](claude/dev/implementation-plan.md) | Phases and standards |
 | [Feasibility](claude/dev/feasibility.md) | Market and technical check |
 
 ### Decisions

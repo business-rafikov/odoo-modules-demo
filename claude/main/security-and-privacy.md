@@ -18,13 +18,13 @@ Check with your data protection officer before you use an external service. The 
 | A checked bill is posted without approval | Every route is blocked without a valid approval: button, mass action, API, scheduled posting, recurring bills, credit notes made from a bill, automatic posting, code with administrator rights |
 | A bill is changed after the approval | The stored fingerprint no longer matches |
 | A user forges an approval | Approval fields cannot be written by users; checks and anomalies are read-only for everybody |
-| Instructions hidden in an invoice | The AI can only read and propose. Its proposal is validated, checked and approved like any other |
-| The AI invents or finds foreign records | Only IDs found by its own searches are accepted, which use the user's rights and company |
+| Instructions hidden in an invoice | The AI has [no tool that changes anything](ai.md#tools), and its proposal is checked and approved like any other |
+| The AI invents or finds foreign records | [Only records found by its own searches](ai.md#tools) are accepted |
 | A forged bank account | The AI cannot create or trust accounts. A different account blocks the bill, and is not written to it |
 | The vendor sees internal remarks | Anomalies and notes are internal; the portal has no access |
 | The key is stolen | Readable only by administrators, never logged, removed from error messages, or kept outside the database in an environment variable |
 | The document goes to a wrong server | Only administrators set the address; redirects are refused; never a silent change of the connection |
-| Run-away cost | Limits on answers, tokens, time, attempts, size and pages |
+| Run-away cost | [Usage limits](installation.md#usage-limits) |
 
 ## Stablecoin payouts
 

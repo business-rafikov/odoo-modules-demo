@@ -2,7 +2,7 @@
 
 ## Rules
 
-`CLAUDE.md` in the root holds all rules. The most important ones: own code only, libraries only with a licence that fits closed-source software, the `krafikov_` prefix, work in `main`, no real AI before the owner's approval, no real payments.
+All rules are in [`CLAUDE.md`](../../CLAUDE.md).
 
 ## Extension points
 

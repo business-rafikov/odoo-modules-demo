@@ -20,14 +20,12 @@ Checked on 2027-01-01 against Odoo Community `20.0`, commit `170e4dae`.
 | AI framework | **No** | No AI or extraction module in the 20.0 source; must be built |
 | Claude SDK next to Odoo's dependencies | Yes | `anthropic` 2.25.0 on Python 3.12; `pip check` is clean. It installs a newer `idna` than Odoo pins (3.22 against 3.6) |
 
-The test environment left out `python-ldap` and used `psycopg2-binary`. Neither affects this module.
-
 ### Findings that shape the design
 
 1. **Odoo can post a machine-filled bill by itself.** With a vendor set to auto-post, a bill filled by our test reader was posted at once with no person involved. The approval check therefore has to sit in the model (`_post()`, plus direct writes of `state`), and not only on a button.
 2. **Odoo does not stop a bill that carries an untrusted vendor bank account.** It posted in our test without a warning. A changed bank account is a common sign of payment fraud, so we need our own check.
-3. **Security files changed in 20.0.** `ir.model.access.csv` and `ir.rule` are replaced by one `ir.access` model and `ir.access.csv`. Examples written for 19.0 or earlier do not apply.
-4. **The upload must set the document type.** Without `default_move_type='in_invoice'` Odoo creates a plain journal entry and not a bill.
+
+More is in the [notes on Odoo 20.0](development.md#notes-on-odoo-200).
 
 ## Does Odoo already have this?
 
@@ -52,7 +50,7 @@ Yes, but none was confirmed to fit: Odoo 20.0 Community, Claude and local models
 | [`much_bring_your_own_ai`](https://apps.odoo.com/apps/modules/20.0/much_bring_your_own_ai) | Requires Enterprise | Yes | OPL-1 | Not for Community |
 | [`socratesapps_ai_base`](https://apps.odoo.com/apps/modules/20.0/socratesapps_ai_base) | Yes, per listing | Local models not confirmed | LGPL-3, per listing | Price, quality and code not confirmed |
 
-The first two were checked in their source code on 2027-01-01, the others only through search results. **Decision:** write a small connector of our own, as a separate module so that it can be replaced later.
+The first two were checked in their source code on 2027-01-01, the others only through search results. The result is the [decision](../decisions/ai-connector.md) to write our own.
 
 ## Is it useful for a business?
 
@@ -67,7 +65,6 @@ Yes, for companies that still receive PDF or scanned bills and run Community.
 ## Not verified
 
 - `odoo.com` cannot be reached from the build environment. Edition and pricing statements rely on the source code and on search summaries.
-- No live AI call was made, because no API key is available. Reading accuracy is unproven until the final, postponed evaluation step.
 
 ## Sources
 

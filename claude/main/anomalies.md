@@ -39,7 +39,7 @@ The flag changes when anomalies are solved or accepted. It never changes what bl
 
 ## Before a stablecoin payout
 
-> No real payment was ever made with this module. All tests used a simulation.
+> No real payment was ever made with this module.
 
 A transfer of stablecoins is final. These checks run when a payout is prepared, when it is approved and once more before the money is released.
 
@@ -51,7 +51,7 @@ A transfer of stablecoins is final. These checks run when a payout is prepared, 
 | No wallet on the invoice | `WALLET_NOT_PRINTED` | The agent read none and nobody entered one. Compare by hand | Warning |
 | Possibly paid already | `DUPLICATE_PAID` | A bill with the same number or file, or the same vendor, amount and date, was paid by bank or in stablecoins, or this bill already had a payout | Blocking |
 | Wallet of several vendors | `WALLET_SHARED` | The same address is saved for another vendor | Blocking |
-| Unusual exchange rate | `RATE_UNUSUAL` | The quote differs by more than 2% from the rate in Odoo | Blocking |
+| Unusual exchange rate | `RATE_UNUSUAL` | The quote differs from the rate in Odoo by more than the [allowed deviation](installation.md#stablecoin-payouts) | Blocking |
 
 ## States
 

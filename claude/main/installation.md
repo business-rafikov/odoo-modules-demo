@@ -1,13 +1,13 @@
 # Installation and configuration
 
-> The modules were never tested in real life, and no testing with real AI or real payments was performed. Use a test database.
+> The modules were never tested in real life, with real AI or with real payments. Use a test database. See [testing](../dev/testing.md).
 
 ## Requirements
 
 - Odoo 20.0 Community with a chart of accounts, Python 3.12 or newer, PostgreSQL 16 or newer.
 - A server on which Python packages can be installed. Odoo Online does not allow this.
 - At least one background worker (`--max-cron-threads` of 1 or more, which is the default).
-- With several workers, `--limit-time-real-cron` must be higher than the time limit of one task (100 seconds by default).
+- With several workers, `--limit-time-real-cron` must be higher than the time limit of one task (see [usage limits](#usage-limits)).
 
 ## Installation
 
@@ -18,14 +18,7 @@
    ```
 
 2. Add this repository to the `addons_path` of Odoo and restart it.
-3. In *Apps*, choose *Update Apps List* and install what you need. Odoo adds what belongs to it.
-
-   | To use | Install |
-   |---|---|
-   | The AI agent with checks and approval | **Krafikov Bill Agent** |
-   | Checks, flags and approval without AI | **Krafikov Bill Checks** |
-   | Payouts in stablecoins, without AI | **Krafikov Stablecoin Payouts with NOWPayments** |
-   | Only the register of wallets | **Krafikov Vendor Wallets** |
+3. In *Apps*, choose *Update Apps List*, search for "Krafikov" and install [what you need](../../README.md#use-only-what-you-need).
 
 The bill agent in a database with demo data shows four ready examples, which need no AI.
 
@@ -39,7 +32,7 @@ The bill agent in a database with demo data shows four ready examples, which nee
 | A local model (Ollama, vLLM, LM Studio) | *Manage AI connections*, new connection, provider *OpenAI-compatible*, address such as `http://localhost:11434/v1`, name of the model. Switch off *Reads PDF* or *Reads Images* if the model cannot do it. Tool calls are required |
 | The demo without AI | Select the scripted connection |
 
-Then select the connection on the settings page. Each company can have its own. Odoo never changes to another connection by itself.
+Then select the connection on the settings page. Each company can have its own.
 
 ## Usage limits
 
@@ -81,9 +74,9 @@ There is no monthly budget. Set a spending limit at the AI provider. *Vendors > 
 
 ## Stablecoin payouts
 
-> **No real payment was ever made with this module.** It was tested only with a simulation and a simulated server. Before you use it, pay a very small amount to a wallet of your own.
+> **No real payment was ever made with this module.** Before you use it, pay a very small amount to a wallet of your own.
 
-Install **Krafikov Stablecoin Payouts with NOWPayments** in *Apps*. It needs neither the bill agent nor AI. It starts in simulation: all steps work, nothing is sent, and bills stay unpaid.
+The module starts in simulation: all steps work, nothing is sent, and bills stay unpaid.
 
 *Settings > Stablecoin Payouts* describes every step. For live payouts:
 

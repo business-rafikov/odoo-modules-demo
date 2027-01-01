@@ -15,13 +15,11 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 1. Approval of phases 1-7 and of the additions.
 2. Then an Anthropic API key, entered through the secure form, never in chat or in the repository.
 
-Real AI has not been called. See [testing](testing.md) for what was and was not tested.
+What was and was not tested is in [testing](testing.md).
 
 ## Known limits
 
-- No monthly token budget; only limits per document.
-- Hand-entered bills are checked only on request, unless switched on. Bank payments are not checked.
-- Without the bill agent, nothing is read from the document, so printed totals and VAT numbers are not compared.
-- Payouts: one bill each; network fees are booked by hand; only the networks listed in the [installation](../main/installation.md#stablecoin-payouts) have coins ready; QR codes are not read.
-- Official Hijri dates can differ by one day from the calculation.
-- The interface is in English only. Invoices can be in any language.
+- There is no monthly budget for AI, only [limits per document](../main/installation.md#usage-limits).
+- A payout pays one bill.
+- The interface is in English only.
+- What is not covered: [checks](../main/anomalies.md#what-the-checks-cannot-find) and [protection](../main/security-and-privacy.md#what-is-not-protected).
