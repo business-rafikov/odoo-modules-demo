@@ -12,6 +12,7 @@
 | Business-oriented `README.md` with an index of `/claude` and a warning that nothing was tested in real life or with real AI | owner | |
 | The first part of `README.md` presents all modules as a single product, with one list of problems from wrong invoices and irreversible payments. A later part explains the separate installation | owner | |
 | Each image is shown only once in the documentation | owner | |
+| Everything for demo data is in the folder `demo/` of its module | owner | Separate from the code that customers use |
 | Public official standards for every technology used | owner | Listed in the [plan](../dev/implementation-plan.md#standards) |
 
 ## Independence of the modules

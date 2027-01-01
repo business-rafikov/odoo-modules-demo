@@ -11,7 +11,6 @@ from odoo.addons.krafikov_account_bill_agent.lib.calendars import (
     CALENDARS,
     to_gregorian,
 )
-from odoo.addons.krafikov_account_bill_agent.lib.demo import create_demo
 from odoo.addons.krafikov_account_bill_agent.lib.prompt import (
     SYSTEM_PROMPT,
     USER_PROMPT,
@@ -574,7 +573,3 @@ class KrafikovBillCheck(models.Model):
             uncertain('invoice_number', self.env._("No document number was found, so duplicates are harder to detect."))
         findings += [{'code': 'AI_OBSERVATION', 'severity': 'info', 'message': note} for note in proposal['observations'] if note]
         return findings
-
-    @api.model
-    def _create_demo(self):
-        create_demo(self.env)

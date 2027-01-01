@@ -1,6 +1,6 @@
 import json
 
-from odoo.addons.krafikov_account_bill_agent.lib.sample_invoices import make_invoice_pdf
+from odoo.addons.krafikov_account_bill_agent.demo.sample_invoices import make_invoice_pdf
 from odoo.addons.krafikov_account_bill_check.tests.common import BillCheckCommon
 
 

@@ -26,6 +26,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 - **Make all modules independent as much as possible.** Each one must install, work and be tested without the others, except for what the list of modules names. What two modules do only together goes into a small connecting module that installs itself. The names of connecting modules end in `_link`.
 - The modules, what each needs and what it is for are listed in `claude/main/architecture.md`. Payouts need no AI and no bill agent, and are installed only on purpose.
 - Author prefix: module names start with `krafikov_`, own models with `krafikov.`, and fields, methods and context keys added to Odoo's models with `krafikov_`.
+- Everything that only serves demo data is in the folder `demo/` of its module, also Python code. Nothing outside `demo/` and `tests/` may use it.
 - Use only features of the Community edition, and check that they exist there. Do not rebuild what Odoo already has built in.
 - No bill read by the agent is posted without a person's approval. An approver may override serious (blocking) anomalies, with a written reason.
 
