@@ -6,17 +6,17 @@ from stdnum.eu import vat as eu_vat
 
 from odoo import api, fields, models
 
-from odoo.addons.krafikov_account_vendor_wallet.lib.matching import (
-    normalize_code,
-    same_name,
-    same_vat,
-)
 from odoo.addons.krafikov_account_vendor_wallet.lib.wallets import (
     NETWORKS,
     address_key,
     get_format,
     looks_alike,
     parse_network,
+)
+from odoo.addons.krafikov_common.lib.matching import (
+    normalize_code,
+    same_name,
+    same_vat,
 )
 
 MIN_HISTORY = 3

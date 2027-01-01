@@ -22,6 +22,7 @@ The connecting modules for Purchase are good examples.
 
 ## Keep the modules independent
 
+- A general function that several modules can use belongs into `krafikov_common/lib/`.
 - A module may use another one only if the manifest names it. What two modules can only do together belongs into a connecting module with `auto_install`.
 - Each module is tested alone, and once together with all others. The tests of a module must not import from modules it does not depend on.
 - Before adding a dependency, record the reason in [product and modules](../decisions/product-and-modules.md#independence-of-the-modules).

@@ -24,6 +24,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 ## Modules
 
 - **Make all modules independent as much as possible.** Each one must install, work and be tested without the others, except for what the list of modules names. What two modules do only together goes into a small connecting module that installs itself. The names of connecting modules end in `_link`.
+- General functions that several modules can use go into `krafikov_common`, which Odoo installs together with them. Keep it without data, interface and dependencies other than `base`.
 - The modules, what each needs and what it is for are listed in `claude/main/architecture.md`. Payouts need no AI and no bill agent, and are installed only on purpose.
 - Author prefix: module names start with `krafikov_`, own models with `krafikov.`, and fields, methods and context keys added to Odoo's models with `krafikov_`.
 - Everything that only serves demo data is in the folder `demo/` of its module, also Python code. Nothing outside `demo/` and `tests/` may use it.
@@ -50,7 +51,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 - The connector has budgets of tokens per hour, day and month. Every use of AI must go through it, so that it counts.
 - Default model: the basic Haiku model (`claude-haiku-5-5`), for testing.
 - **Do not call real AI** until the user has given final approval of phases 1-7. The test with the real Haiku model is the last step. Until then, use the scripted provider and simulated servers.
-- Supplier invoices (PDF and images) must be supported in English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil and Vietnamese.
+- Supplier invoices (PDF and images) must be supported in English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil and Vietnamese. Add nothing to the code for other scripts.
 - Never put an API key in chat, code, logs or the repository.
 
 ## Code and documentation

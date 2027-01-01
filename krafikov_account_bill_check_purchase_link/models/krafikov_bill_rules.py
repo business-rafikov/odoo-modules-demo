@@ -1,6 +1,6 @@
 from odoo import api, models
 
-from odoo.addons.krafikov_account_vendor_wallet.lib.matching import normalize_code
+from odoo.addons.krafikov_common.lib.matching import normalize_code
 
 
 class KrafikovBillRules(models.AbstractModel):

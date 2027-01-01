@@ -1,6 +1,6 @@
 """Conversion of dates from other calendars. Plain Python, without database access.
 
-Language models are not reliable at this arithmetic, so the agent calls it as a tool.
+Language models are not reliable at this arithmetic, so programs must do it.
 """
 from datetime import date
 

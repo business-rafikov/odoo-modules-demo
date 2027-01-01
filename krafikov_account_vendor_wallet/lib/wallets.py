@@ -6,7 +6,7 @@ The checks follow the public specifications: EIP-55 for Ethereum and its relativ
 import hashlib
 import re
 
-from .matching import normalize_code
+from odoo.addons.krafikov_common.lib.matching import normalize_code
 
 # Networks and the format of their addresses.
 NETWORKS = {

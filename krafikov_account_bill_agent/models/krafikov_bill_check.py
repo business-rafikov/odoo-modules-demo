@@ -7,10 +7,6 @@ from odoo import Command, api, fields, models, modules
 from odoo.exceptions import AccessError, LockError, UserError, ValidationError
 from odoo.fields import Domain
 
-from odoo.addons.krafikov_account_bill_agent.lib.calendars import (
-    CALENDARS,
-    to_gregorian,
-)
 from odoo.addons.krafikov_account_bill_agent.lib.prompt import (
     SYSTEM_PROMPT,
     USER_PROMPT,
@@ -19,13 +15,6 @@ from odoo.addons.krafikov_account_bill_agent.lib.proposal import (
     SUBMIT_SCHEMA,
     ProposalError,
     clean_proposal,
-)
-from odoo.addons.krafikov_account_vendor_wallet.lib.matching import (
-    normalize_code,
-    normalize_name,
-    same_name,
-    same_vat,
-    to_ascii_digits,
 )
 from odoo.addons.krafikov_ai_model_connector.providers import (
     AgentReport,
@@ -36,6 +25,17 @@ from odoo.addons.krafikov_ai_model_connector.providers import (
     Document,
     Message,
     Tool,
+)
+from odoo.addons.krafikov_common.lib.calendars import (
+    CALENDARS,
+    to_gregorian,
+)
+from odoo.addons.krafikov_common.lib.matching import (
+    normalize_code,
+    normalize_name,
+    same_name,
+    same_vat,
+    to_ascii_digits,
 )
 
 _logger = logging.getLogger(__name__)

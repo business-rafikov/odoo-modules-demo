@@ -9,6 +9,7 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 | Stablecoin payouts, wallet anomalies, flags and settings pages (added on 2027-01-01) | Done, **without any real payment** |
 | Independent modules: checks without AI, payouts without the agent (2027-01-01) | Done |
 | Hourly, daily and monthly AI budgets (2027-01-01) | Done |
+| General functions in `krafikov_common` (2027-01-01) | Done |
 | 8: test with real AI | **Waits for the owner** |
 
 ## Waiting for the owner

@@ -13,11 +13,12 @@ The part with the model is described in [AI](ai.md). Without the agent, the flow
 | Module | Depends on | Purpose |
 |---|---|---|
 | `krafikov_ai_model_connector` | `base_setup` | Connections to AI models, usage limits, the loop of an agent. Knows nothing about invoices |
-| `krafikov_account_vendor_wallet` | `account` | Wallets and their verification, formats of addresses, comparison of names and numbers, basis of anomalies, search for duplicates |
-| `krafikov_account_bill_check` | vendor wallets | Checks, anomalies, flags, approval, interface. Knows nothing about AI |
-| `krafikov_account_bill_agent` | connector, bill checks | Reading of documents. Hands its result to the checks |
+| `krafikov_common` | `base` | Functions that several modules need: comparison of names and numbers, digits of other scripts, conversion of calendars. Has no data and no interface. Installed together with the modules that need it |
+| `krafikov_account_vendor_wallet` | `account`, common functions | Wallets and their verification, formats of addresses, basis of anomalies, search for duplicates |
+| `krafikov_account_bill_check` | common functions, vendor wallets | Checks, anomalies, flags, approval, interface. Knows nothing about AI |
+| `krafikov_account_bill_agent` | common functions, connector, bill checks | Reading of documents. Hands its result to the checks |
 | `krafikov_account_bill_nowpayments` | vendor wallets | Payouts in stablecoins. Needs no AI and no agent. Installed only on purpose |
-| `krafikov_account_bill_check_purchase_link` | bill checks, `purchase` | One more check: comparison with purchase orders. Installs itself |
+| `krafikov_account_bill_check_purchase_link` | common functions, bill checks, `purchase` | One more check: comparison with purchase orders. Installs itself |
 | `krafikov_account_bill_agent_purchase_link` | bill agent, the one above | The agent looks up purchase orders. Installs itself |
 | `krafikov_account_bill_agent_nowpayments_link` | bill agent, payouts | The wallet that the agent read counts before a payout. Installs itself |
 

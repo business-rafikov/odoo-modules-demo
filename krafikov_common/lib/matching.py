@@ -31,7 +31,7 @@ LEGAL_PHRASES = [unicodedata.normalize('NFKC', phrase) for phrase in (
     'общество с ограниченнои ответственностью', 'акционерное общество',
 )]
 # In these scripts a mark above or below a letter is an accent. In others, such as Tamil and Myanmar, it is a vowel.
-ACCENT_SCRIPTS = ('LATIN', 'GREEK', 'CYRILLIC', 'ARABIC')
+ACCENT_SCRIPTS = ('LATIN', 'CYRILLIC', 'ARABIC')
 SAME_LETTERS = str.maketrans({'đ': 'd', 'ø': 'o', 'ł': 'l', 'ı': 'i', 'ى': 'ي', 'ة': 'ه', 'ـ': ''})
 NAME_SIMILARITY = 0.8
 # In a shorter name, one letter can be all that distinguishes two companies.

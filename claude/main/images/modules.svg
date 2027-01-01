@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title id="title">Modules and what they need</title>
-  <desc id="desc">The bill agent needs the AI connector and the bill checks. Bill checks and stablecoin payouts need the vendor wallets. Three connecting modules join two others each.</desc>
+  <desc id="desc">The bill agent needs the AI connector and the bill checks. Bill checks and stablecoin payouts need the vendor wallets. Vendor wallets need the common functions. Three connecting modules join two others each.</desc>
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#495057"/></marker></defs>
   <rect width="1000" height="690" rx="10" fill="#FFFFFF"/>
   <rect x="365" y="30" width="270" height="62" rx="8" fill="#F0EBFA" stroke="#7350B0" stroke-width="1.5"/>
@@ -33,11 +33,15 @@
   <rect x="365" y="550" width="270" height="62" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
   <text x="500" y="577" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Invoicing</text>
   <text x="500" y="597" text-anchor="middle" font-size="13.5" fill="#495057">app of Odoo</text>
+  <rect x="705" y="550" width="270" height="62" rx="8" fill="#E3F4F1" stroke="#1F8A78" stroke-width="1.5"/>
+  <text x="840" y="577" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Common functions</text>
+  <text x="840" y="597" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#495057">common</text>
   <path d="M500.0 160V94" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M500.0 222V288" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M500.0 352V418" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M500.0 482V548" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <path d="M840.0 352V451H637" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M840.0 352V441H637" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M635 465H840.0V548" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M295 191H363" fill="none" stroke="#495057" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
   <path d="M160.0 222V288" fill="none" stroke="#495057" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
   <path d="M295 321H363" fill="none" stroke="#495057" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>

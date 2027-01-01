@@ -6,8 +6,8 @@ string or 0, which every model and every JSON Schema dialect can express.
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
-from odoo.addons.krafikov_account_vendor_wallet.lib.matching import to_ascii_digits
 from odoo.addons.krafikov_account_vendor_wallet.lib.wallets import clean_address
+from odoo.addons.krafikov_common.lib.matching import to_ascii_digits
 
 MAX_LINES = 200
 MAX_NOTES = 10

@@ -6,6 +6,6 @@
     'author': 'Kamil Rafikov',
     'website': 'https://github.com/business-rafikov/odoo-modules-demo',
     'license': 'Other proprietary',
-    'depends': ['krafikov_account_bill_check', 'purchase'],
+    'depends': ['krafikov_common', 'krafikov_account_bill_check', 'purchase'],
     'auto_install': True,
 }

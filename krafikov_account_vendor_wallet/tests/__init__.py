@@ -1,1 +1,1 @@
-from . import test_matching, test_wallets
+from . import test_wallets

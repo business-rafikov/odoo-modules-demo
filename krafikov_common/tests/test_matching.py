@@ -1,6 +1,6 @@
 from odoo.tests import BaseCase, tagged
 
-from odoo.addons.krafikov_account_vendor_wallet.lib.matching import (
+from odoo.addons.krafikov_common.lib.matching import (
     normalize_code,
     same_name,
     same_vat,
