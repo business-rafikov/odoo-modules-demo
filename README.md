@@ -24,7 +24,7 @@ Each finding shows what was expected and what was found. Serious ones stop the b
 1. **Read.** An invoice arrives by upload or email, as PDF, photo or scan. AI reads it and drafts the bill with vendor, dates, lines, taxes and accounts, based on earlier bills of the same vendor.
 2. **Check.** Rules look for the problems above. Yellow and red flags show what to look at first, by limits you set for severity, number of anomalies and amount.
 3. **Approve.** No bill read by AI is posted until a person has approved exactly what they see.
-4. **Pay.** By bank, with Odoo's normal process, or in stablecoins. Stablecoin payouts are checked again three times: when prepared, when approved, and just before the money leaves.
+4. **Pay.** By bank, with Odoo's normal process, or in stablecoins. For stablecoins, Odoo automatically checks each payout three times by fixed rules, without AI: when one person prepares it, when a second person approves it, and just before the money leaves.
 
 ![A stablecoin payout, stopped because the wallet is new and differs from the one on the invoice](claude/main/images/payout.png)
 
