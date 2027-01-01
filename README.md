@@ -2,7 +2,7 @@
 
 **From the invoice to the payment: AI reads supplier invoices, rules look for errors and fraud, people approve, and the money leaves by bank or in stablecoins.** For Odoo 20.0, free Community edition.
 
-> **Warning: this product has never been tested in real life, and no real payment has ever been made. Real AI was tested only once, with one model and 23 invented documents.** All other tests use simulated AI answers and simulated payments. Do not use it with real accounting data or real money without your own testing.
+> **Warning: this product has never been tested in real life, and no real payment has ever been made. Real AI was tested only twice, with one model and the same 23 invented documents.** All other tests use simulated AI answers and simulated payments. Do not use it with real accounting data or real money without your own testing.
 
 ## The problem
 
@@ -40,7 +40,7 @@ No separate text recognition software is needed, and your staff do not have to t
 
 Ethiopian, Hijri and Minguo dates are converted to Gregorian ones for you. The AI reads the date, and fixed rules do the conversion: 1 Meskerem 2019 becomes 11 September 2026. Each converted date is marked with the original, so that the approver can compare it. Hijri dates can differ by a day from the official calendar, which follows the moon.
 
-**First test with real AI:** Claude Haiku 5.5 read 95% of the fields correctly in 23 invented documents. PDF files were read better than images, and images in the Myanmar script were not reliable. Two wrong invoice numbers went unnoticed, so the person who approves must still compare the bill with the document. Hijri and Minguo dates were not tested with real AI. See the [results](claude/dev/testing.md#results-of-2027-01-01).
+**Test with real AI:** in the second of two runs, Claude Haiku 5.5 read 97% of the fields correctly in 23 invented documents. Every wrong number or name was marked as uncertain. PDF files were read better than images, and small images in the Myanmar script were not reliable. The person who approves must still compare the bill with the document. Real scans and photos, and Hijri and Minguo dates, were not tested with real AI. See the [results](claude/dev/testing.md#results-of-2027-01-01).
 
 ## Stablecoin payments under control
 
@@ -84,7 +84,7 @@ Without the agent, nobody reads the invoice for you, so [some checks](claude/mai
 ## Good to know
 
 - An external AI service receives the whole invoice and some data about your vendors. See [security and privacy](claude/main/security-and-privacy.md).
-- The usage fee of the AI service is yours. See the [first measurement](claude/main/ai.md#cost-and-quality).
+- The usage fee of the AI service is yours. See the [measurement](claude/main/ai.md#cost-and-quality).
 - The agent can be wrong, and a bill without warnings can still contain a mistake. Its output is not accounting, tax or legal advice.
 - Bills entered by hand are checked when somebody asks for it, or always if you switch that on. Payments by bank are not checked.
 - Rules and taxes for payments in stablecoins differ between countries. Ask your advisers first.

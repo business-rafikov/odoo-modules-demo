@@ -15,7 +15,7 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 
 ## Waiting for the owner
 
-Starting the [test with real AI](testing.md#phase-8-test-with-real-ai) once more, to measure the improvements made after the first run.
+Nothing. All phases are done. A useful next step would be a test with harder samples: [what was not tested](testing.md#results-of-2027-01-01).
 
 What was and was not tested is in [testing](testing.md).
 

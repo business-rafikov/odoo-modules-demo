@@ -1,6 +1,6 @@
 # Installation and configuration
 
-> The modules were never tested in real life or with real payments, and only once with real AI. Use a test database. See [testing](../dev/testing.md).
+> The modules were never tested in real life or with real payments, and only twice with real AI and invented documents. Use a test database. See [testing](../dev/testing.md).
 
 ## Requirements
 
