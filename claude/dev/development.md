@@ -11,7 +11,7 @@ All rules are in [`CLAUDE.md`](../../CLAUDE.md).
 | A check | `krafikov.bill.rules._get_checks()`, and the selection `code` of the anomaly |
 | A tool of the agent | `krafikov.bill.check._get_tools()` |
 | Another reader of documents | `account.move._krafikov_create_check()` with a `proposal`, as in `krafikov_account_bill_agent` |
-| A source of the wallet on the invoice | `krafikov.stablecoin.payout.rules._get_printed_wallets()` |
+| Wallets read on the document of a bill | `account.move._krafikov_get_read_wallets()` in `krafikov_account_bill`. All wallets that are read must come from there, so that the payouts compare them |
 | A value that the approval must cover | `account.move._krafikov_get_fingerprint_values()` and the `depends` of `_compute_krafikov_fingerprint` |
 | A check before a payout | `krafikov.stablecoin.payout.rules._get_checks()`, and the selection `code` of the payout anomaly |
 | A network for wallets | `NETWORKS` in `krafikov_account_vendor_wallet/lib/wallets.py` |

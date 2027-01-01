@@ -23,7 +23,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 ## Modules
 
-- **Make all modules independent as much as possible.** Each one must install, work and be tested without the others, except for what the list of modules names. What two modules do only together goes into a small connecting module that installs itself. The names of connecting modules end in `_link`.
+- **Make all modules independent as much as possible.** Each one must install, work and be tested without the others, except for what the list of modules names. What two modules do only together goes into a small connecting module that installs itself. The names of connecting modules end in `_link`. Do not create one where an extendable method in `krafikov_account_bill` is enough.
 - General functions that several modules can use, and the general part of anomalies, go into `krafikov_common`, which Odoo installs together with them. Keep it without data, interface and dependencies other than `base`. Shared functions about bills, which need *Invoicing*, go into `krafikov_account_bill`.
 - The modules, what each needs and what it is for are listed in `claude/main/architecture.md`. Payouts need no AI and no bill agent, and are installed only on purpose.
 - Author prefix: module names start with `krafikov_`, own models with `krafikov.`, and fields, methods and context keys added to Odoo's models with `krafikov_`.

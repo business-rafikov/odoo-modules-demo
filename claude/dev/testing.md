@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Automated tests | 219 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
+| Automated tests | 220 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | **Never called** |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
@@ -36,9 +36,9 @@ The tests use a simulation and a local server that we wrote from the [public ref
 | agent `test_agent`, `test_access` | Invented IDs, wrong tool calls, hidden instructions, retries, interruptions, other companies |
 | agent `test_languages`, `test_lib` | Nine languages, answers of the AI that do not fit |
 | payouts `test_client` | Requests to NOWPayments, certain and uncertain failures, no secrets in messages |
-| payouts `test_checks` | Every check before a payout, triggered and not triggered |
+| payouts `test_checks`, `test_read_wallets` | Every check before a payout, triggered and not triggered |
 | payouts `test_flow`, `test_views` | Rights, limits, lost answers, wrong codes, changed answers, payment of the bill, settings |
-| connecting modules | Links to orders and all differences; the wallet read by the agent before a payout |
+| connecting modules | Links to orders and all differences |
 
 ## Run them
 
@@ -47,7 +47,7 @@ odoo-bin -d test --addons-path odoo/addons,odoo-modules-demo -i krafikov_account
   --test-tags /krafikov_ai_model_connector,/krafikov_account_bill_agent --stop-after-init
 ```
 
-Every module has a tag with its own name. To test the connecting modules, install both sides, for example `krafikov_account_bill_agent,krafikov_account_bill_nowpayments,purchase`. The browser test needs Chrome or Chromium, and is skipped without it. All tests run on the development machine. Nothing runs on GitHub.
+Every module has a tag with its own name. To test the connecting modules, install both sides, for example `krafikov_account_bill_agent,purchase`. The browser test needs Chrome or Chromium, and is skipped without it. All tests run on the development machine. Nothing runs on GitHub.
 
 ## Phase 8: test with real AI
 

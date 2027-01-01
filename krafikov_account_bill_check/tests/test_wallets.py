@@ -34,6 +34,13 @@ class TestWallets(BillCheckCommon):
         found = [(a.code, a.severity) for a in self.anomalies(bill) if a.code.startswith('WALLET')]
         self.assertEqual(sorted(found), sorted(expected))
 
+    def test_wallets_for_other_modules(self):
+        """Payouts compare these with the wallet they pay to."""
+        bill = self.read(memo='77').with_user(self.clerk)
+        wallet, = bill._krafikov_get_read_wallets()
+        self.assertEqual((wallet['address'], wallet['network'], wallet['memo']), (self.address, 'TRC-20', '77'))
+        self.assertEqual(self.posted_bill()._krafikov_get_read_wallets(), [])
+
     def test_verified_wallet_is_fine(self):
         self.wallet()
         self.assertWallet(self.read())

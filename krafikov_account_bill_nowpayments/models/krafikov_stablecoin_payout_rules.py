@@ -79,11 +79,10 @@ class KrafikovStablecoinPayoutRules(models.AbstractModel):
 
         Every source must name the saved wallet, so that one source cannot hide what another one found.
         """
-        if not payout.printed_address:
-            return []
-        return [[{
+        entered = [{
             'address': payout.printed_address, 'network': payout.printed_network or '', 'memo': payout.printed_memo or '',
-        }]]
+        }] if payout.printed_address else []
+        return [entered, payout.move_id._krafikov_get_read_wallets()]
 
     def _check_printed_wallet(self, payout):
         """The wallet on the invoice differs from the saved one that will be paid."""

@@ -19,7 +19,9 @@
                     <field name="coin_id" options="{'no_create': True, 'no_open': True}"/>
                 </group>
                 <group name="printed" string="Wallet Printed on the Invoice">
-                    <field name="printed_address" placeholder="Copy it from the invoice, not from Odoo"/>
+                    <!-- What was read is always compared. Nobody has to type it again. -->
+                    <field name="read_wallets" class="text-break" invisible="not read_wallets"/>
+                    <field name="printed_address" placeholder="Copy it from the invoice, not from Odoo" invisible="read_wallets"/>
                     <field name="printed_network" invisible="not printed_address"/>
                     <field name="printed_memo" invisible="not printed_address"/>
                 </group>

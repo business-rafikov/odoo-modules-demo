@@ -1,1 +1,1 @@
-from . import krafikov_finding_rules
+from . import account_move, krafikov_finding_rules

@@ -320,6 +320,11 @@ class AccountMove(models.Model):
             **values,
         })
 
+    def _krafikov_get_read_wallets(self):
+        """Add what the document says, as handed over by the module that read it."""
+        proposal = self.sudo().krafikov_check_id.proposal or {}
+        return [*super()._krafikov_get_read_wallets(), *(proposal.get('vendor_wallets') or [])]
+
     def _krafikov_can_start_checks(self):
         """Tell whether this is a draft bill that needs no approval yet."""
         self.ensure_one()

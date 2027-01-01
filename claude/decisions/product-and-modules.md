@@ -34,7 +34,8 @@ Other choices:
 - A function that several modules can use goes into `krafikov_common`. What belongs to one subject, such as the formats of wallet addresses, stays in the module of that subject.
 - The general part of anomalies is in `krafikov_common` too (owner). It was in the vendor wallets, which find no anomalies. Shared functions about bills, such as the search for duplicates, are in `krafikov_account_bill` (owner), because they need *Invoicing* and have nothing to do with wallets.
 - The payout module was renamed to `krafikov_account_bill_nowpayments`.
-- The names of connecting modules end in `_link` (owner). It means: installs itself, nothing to do. Otherwise, the connection of agent and payouts looks like a second payout module.
+- The names of connecting modules end in `_link` (owner). It means: installs itself, nothing to do.
+- A connecting module is only for code that needs both sides, such as Odoo's Purchase app. Where one module only needs to ask another something, `krafikov_account_bill` has a method with an empty answer, and the module that knows the answer extends it. That replaced the connecting module of agent and payouts (owner).
 - The right to verify wallets is separate (*Wallet Verifier*). Bill approvers and payout approvers have it too.
 - By default, the person who entered a wallet cannot verify it. This is a setting of the vendor wallets.
 

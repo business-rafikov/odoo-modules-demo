@@ -23,6 +23,7 @@ class KrafikovStablecoinPayoutPrepare(models.TransientModel):
         compute='_compute_coin_id', store=True, readonly=False, domain="[('network', '=', network)]",
     )
 
+    read_wallets = fields.Text(string="Read on the Invoice", compute='_compute_read_wallets')
     printed_address = fields.Char(
         string="Wallet on the Invoice",
         help="Copy the address from the invoice itself. Odoo compares it with the verified wallet. Without it, the "
@@ -32,6 +33,14 @@ class KrafikovStablecoinPayoutPrepare(models.TransientModel):
         selection=[(code, label) for code, (label, _format) in NETWORKS.items()], string="Network on the Invoice",
     )
     printed_memo = fields.Char(string="Memo on the Invoice")
+
+    @api.depends('move_id')
+    def _compute_read_wallets(self):
+        for wizard in self:
+            wizard.read_wallets = '\n'.join(
+                ' '.join(filter(None, [wallet['address'], wallet['network'], wallet['memo']]))
+                for wallet in wizard.move_id._krafikov_get_read_wallets()
+            )
 
     @api.depends('move_id')
     def _compute_wallet_id(self):

@@ -35,6 +35,9 @@ class TestDuplicates(AccountTestInvoicingCommon):
         self._bill('3', b'other content')
         self.assertEqual(self._find(bill), same)
 
+    def test_nothing_is_read_without_other_modules(self):
+        self.assertEqual(self._bill('1')._krafikov_get_read_wallets(), [])
+
     def test_description(self):
         bill = self._bill('INV-100', invoice_date='2026-12-01')
         text = self.env['krafikov.finding.rules']._describe_bill(bill)

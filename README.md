@@ -72,7 +72,7 @@ The product consists of modules that can be installed separately. Each works on 
 | Only a register of verified vendor wallets | `krafikov_account_vendor_wallet` | No |
 | Only a connection to AI models for your own modules | `krafikov_ai_model_connector` | Yes |
 
-Odoo adds what is missing, for example the wallet register for payouts. Modules whose names end in `_link` [connect two others](claude/main/architecture.md#modules) and install themselves.
+Odoo adds what is missing, for example the wallet register for payouts. Modules whose names end in `_link` [connect others with Odoo's Purchase app](claude/main/architecture.md#modules) and install themselves.
 
 Without the agent, nobody reads the invoice for you, so [some checks](claude/main/anomalies.md) are not available.
 

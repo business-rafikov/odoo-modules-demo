@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:02821691-05e6-45ec-b09a-9fb9d2cfaf46",
+  "serialNumber": "urn:uuid:30576d75-ab02-4a64-a9b0-f8f2e5ef2f84",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T11:36:43Z",
+    "timestamp": "2027-01-01T11:43:58Z",
     "component": {
       "type": "application",
       "bom-ref": "krafikov-odoo-modules",
@@ -40,26 +40,6 @@
       "name": "krafikov_account_bill_agent",
       "version": "20.0.1.0.0",
       "description": "AI agent that reads supplier invoices and drafts the bills, which are then checked and approved by a person",
-      "licenses": [
-        {
-          "license": {
-            "name": "Proprietary, see LICENSE"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "krafikov:origin",
-          "value": "own code"
-        }
-      ]
-    },
-    {
-      "type": "application",
-      "bom-ref": "krafikov_account_bill_agent_nowpayments_link",
-      "name": "krafikov_account_bill_agent_nowpayments_link",
-      "version": "20.0.1.0.0",
-      "description": "Before a payout, compare the wallet that the AI agent read on the invoice with the saved one",
       "licenses": [
         {
           "license": {
@@ -753,7 +733,6 @@
       "dependsOn": [
         "krafikov_account_bill",
         "krafikov_account_bill_agent",
-        "krafikov_account_bill_agent_nowpayments_link",
         "krafikov_account_bill_agent_purchase_link",
         "krafikov_account_bill_check",
         "krafikov_account_bill_check_purchase_link",
@@ -776,14 +755,6 @@
         "krafikov_common",
         "krafikov_ai_model_connector",
         "krafikov_account_bill_check",
-        "pkg:github/odoo/odoo@20.0"
-      ]
-    },
-    {
-      "ref": "krafikov_account_bill_agent_nowpayments_link",
-      "dependsOn": [
-        "krafikov_account_bill_agent",
-        "krafikov_account_bill_nowpayments",
         "pkg:github/odoo/odoo@20.0"
       ]
     },
