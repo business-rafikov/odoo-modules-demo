@@ -11,6 +11,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 - Perform all work in the `main` branch, in multiple separate commits. Do not create branches or pull requests, even if the session tooling sets one up.
 - **Do not run anything on GitHub** (no workflows or Actions). Run all tests and checks here before each push.
+- Run legal, quality and security checks in a loop: fix what a round finds and repeat, until a complete round finds nothing.
 - Save all instructions given by the user in chat to this file.
 - Record everything agreed with the user in `claude/decisions/`, and keep `claude/dev/status.md` current.
 - The plan was approved and implementation started on 2027-01-01. Follow the phases of the plan; before a larger change of direction, present a plan and wait for approval.

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Automated tests | 220 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
+| Automated tests | 227 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | **Never called** |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
@@ -12,6 +12,12 @@
 | Tried by hand in a browser | List, bill, dialog and the settings pages with demo data, a payout in simulation up to the dialog for accepting an anomaly; one upload through the real background job |
 
 The tests replace the AI with prepared answers or with simulated servers on the same computer. They show that the modules handle right, wrong and hostile answers. They do **not** show how well a model reads an invoice.
+
+## Legal, quality and security checks
+
+Done in rounds: after all findings of a round are fixed, everything is checked again, until a complete round finds nothing. A round consists of all tests, the [checks before a commit](development.md#before-each-commit), `ruff` with the configuration of Odoo, `pip-audit` (known vulnerabilities), `bandit` (insecure code), `vulture` (dead code), a search for secrets in the history, and reading the code and documents.
+
+On 2027-01-01, the first round found and fixed: anomalies that stayed a warning when they became serious, changes hidden in the call that posts a bill, two ways around the separate wallet verifier, tokens of unusable AI answers that were not counted, values from a model that the database refuses, copies of a database that kept their AI connection, and dependencies missing in manifests. The second round found nothing. `bandit` still names two harmless lines in the demo data. The libraries that Odoo itself brings are not covered by `pip-audit`; the operator keeps them current together with Odoo. These checks are no independent audit and no legal advice.
 
 ## Stablecoin payouts: what this means
 

@@ -5,6 +5,7 @@
 | All work directly in `main`, in multiple commits. No separate branches, and so no pull requests. Confirmed again on 2027-01-01, after the session tooling had created a branch | owner |
 | A detailed plan first; implementation only after the owner's approval. Approval given on 2027-01-01 ("Start implementation of the project") | owner |
 | Nothing runs on GitHub. All tests and checks run on the development machine before a push | owner |
+| Legal, quality and security checks are repeated in [rounds](../dev/testing.md#legal-quality-and-security-checks) until one finds nothing | owner |
 | Every instruction given in chat is saved in `CLAUDE.md` | owner |
 | Everything agreed is recorded in `claude/decisions/`, rich documentation in `claude/` | owner |
 | Documentation in standard folders: `claude/main/` for all main parts, `claude/dev/` for development, `claude/decisions/`. No numeric prefixes in file names | owner |

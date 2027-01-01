@@ -10,6 +10,7 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 | Independent modules: checks without AI, payouts without the agent (2027-01-01) | Done |
 | Hourly, daily and monthly AI budgets (2027-01-01) | Done |
 | General functions in `krafikov_common` (2027-01-01) | Done |
+| Legal, quality and security checks in rounds (2027-01-01) | [Done](testing.md#legal-quality-and-security-checks) |
 | 8: test with real AI | **Waits for the owner** |
 
 ## Waiting for the owner
