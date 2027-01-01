@@ -329,6 +329,14 @@ class AccountMove(models.Model):
         proposal = self.sudo().krafikov_check_id.proposal or {}
         return [*super()._krafikov_get_read_wallets(), *(proposal.get('vendor_wallets') or [])]
 
+    def _krafikov_count_anomalies(self):
+        """Add those of the latest check. Mere information does not count."""
+        counts = super()._krafikov_count_anomalies()
+        anomalies = self.sudo().krafikov_check_id.anomaly_ids
+        counts['open'] += len(anomalies.filtered(lambda a: a.state == 'open' and a.severity != 'info'))
+        counts['accepted'] += len(anomalies.filtered(lambda a: a.state == 'overridden'))
+        return counts
+
     def _krafikov_can_start_checks(self):
         """Tell whether this is a draft bill that needs no approval yet."""
         self.ensure_one()

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Automated tests | 227 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
+| Automated tests | 229 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | **Never called** |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |

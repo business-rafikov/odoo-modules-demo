@@ -76,6 +76,8 @@ A transfer of stablecoins is final. These checks run when a payout is prepared, 
 | Wallet of several vendors | `WALLET_SHARED` | The same address is saved for another vendor | Blocking |
 | Unusual exchange rate | `RATE_UNUSUAL` | The quote differs from the rate in Odoo by more than the [allowed deviation](installation.md#stablecoin-payouts) | Blocking |
 
+If the bill checks are installed, the payout also says how many anomalies of the **bill** are open or were accepted, with a link to the bill. This only informs the payout approver and blocks nothing, because a bill approver has already decided about them.
+
 ## States
 
 | State | Meaning |

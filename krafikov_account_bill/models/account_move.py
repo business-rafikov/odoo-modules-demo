@@ -13,3 +13,13 @@ class AccountMove(models.Model):
         """
         self.ensure_one()
         return []
+
+    def _krafikov_count_anomalies(self):
+        """Tell how many anomalies the bill has, without saying which.
+
+        Nothing is checked here. Modules that check bills extend this method.
+
+        :return: dict with the numbers ``open``, those nobody solved, and ``accepted``, those accepted with a reason
+        """
+        self.ensure_one()
+        return {'open': 0, 'accepted': 0}

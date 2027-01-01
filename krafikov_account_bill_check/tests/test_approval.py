@@ -179,6 +179,17 @@ class TestApproval(BillCheckCommon):
         bill.action_post()
         self.assertEqual(bill.state, 'posted')
 
+    def test_number_of_anomalies_for_other_modules(self):
+        self.assertEqual(self.posted_bill()._krafikov_count_anomalies(), {'open': 0, 'accepted': 0})
+        bill = self.read_bill(total='999.00', vendor_vat='BE0000000000')
+        run = bill.sudo().krafikov_check_id
+        self.env['krafikov.bill.anomaly'].sudo()._create_finding(
+            run, {'code': 'DUPLICATE', 'severity': 'info', 'message': "Only information"},
+        )
+        self.assertEqual(bill.with_user(self.clerk)._krafikov_count_anomalies(), {'open': 2, 'accepted': 0})
+        bill._krafikov_get_blocking_anomalies().with_user(self.approver)._override("Called")
+        self.assertEqual(bill._krafikov_count_anomalies(), {'open': 1, 'accepted': 1})
+
     def test_new_anomaly_at_the_moment_of_approval(self):
         bill = self.read_bill()
         self.posted_bill(ref='INV-100', invoice_date=bill.invoice_date)

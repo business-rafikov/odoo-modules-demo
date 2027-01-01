@@ -97,6 +97,8 @@ class KrafikovStablecoinPayout(models.Model):
 
     anomaly_ids = fields.One2many('krafikov.stablecoin.payout.anomaly', 'payout_id', string="Anomalies", readonly=True)
     blocking_count = fields.Integer(compute='_compute_blocking_count')
+    bill_open_count = fields.Integer(compute='_compute_bill_anomalies')
+    bill_accepted_count = fields.Integer(compute='_compute_bill_anomalies')
     fingerprint = fields.Char(compute='_compute_fingerprint')
 
     prepared_by_id = fields.Many2one('res.users', readonly=True)
@@ -158,6 +160,14 @@ class KrafikovStablecoinPayout(models.Model):
     def _compute_blocking_count(self):
         for payout in self:
             payout.blocking_count = len(payout._get_blocking_anomalies())
+
+    @api.depends('move_id')
+    def _compute_bill_anomalies(self):
+        """Only inform the approver. What the anomalies are is the business of the bill."""
+        for payout in self:
+            counts = payout.sudo().move_id._krafikov_count_anomalies()
+            payout.bill_open_count = counts['open']
+            payout.bill_accepted_count = counts['accepted']
 
     @api.depends('address', 'memo', 'coin_code', 'coin_amount', 'bill_amount', 'move_id', 'state')
     def _compute_fingerprint(self):

@@ -19,4 +19,5 @@
 | One payout pays what is left of one bill | developer | Keeps every payout traceable to one document |
 | A request whose answer got lost is never repeated. Odoo searches for it at NOWPayments, and a person decides | developer | NOWPayments warns of double payments |
 | A scheduled job asks for the status. The webhook of NOWPayments is not used | owner, proposed by the developer | It could not replace the job, and would need a public address. [Comparison](../main/architecture.md#how-odoo-learns-the-status) |
+| A payout shows how many anomalies its bill has, but not which. This is a notice and does not block | owner, details proposed by the developer | The payout approver may be another person. The modules stay independent |
 | The network fee is shown, but booked by hand | developer | Its treatment depends on the accounting of the company |

@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, tagged
 
@@ -24,6 +26,19 @@ class TestPayoutViews(PayoutCommon):
         self.assertEqual(bill.action_krafikov_open_payouts()['res_id'], payout.id)
         for user in (self.clerk, self.payer):
             Form(payout.with_user(user))
+
+    def test_anomalies_of_the_bill_only_inform(self):
+        payout = self.prepare(self.next_bill())
+        self.assertEqual((payout.bill_open_count, payout.bill_accepted_count), (0, 0))
+        self.startPatcher(patch.object(
+            self.registry['account.move'], '_krafikov_count_anomalies', lambda move: {'open': 2, 'accepted': 1},
+        ))
+        payout.invalidate_recordset()
+        with Form(payout.with_user(self.payer)) as form:
+            self.assertEqual((form.bill_open_count, form.bill_accepted_count), (2, 1))
+        self.accept(payout)
+        self.approve_payout(payout)
+        self.assertEqual(payout.state, 'code')
 
     def test_several_wallets_need_a_choice(self):
         self.make_wallet('second')
