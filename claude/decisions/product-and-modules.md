@@ -24,6 +24,7 @@ Decided on 2027-01-01. Before, everything depended on the bill agent, also the p
 | All modules except the AI connector need *Invoicing* of Odoo | They work on vendor bills |
 | All modules for vendor bills need `krafikov_common`, directly or through the vendor wallets | General functions stand in one place instead of several copies (owner). It has no data and needs nothing but Odoo |
 | Bill checks and payouts need the vendor wallets | One register of verified wallets. Two registers could contradict each other, which is exactly what the checks look for |
+| Bill checks and payouts need `krafikov_account_bill` | Both look for duplicates in the same way |
 | The bill agent needs the AI connector | It cannot read without a model |
 | The bill agent needs the bill checks | No bill read by AI is posted without the approval of a person |
 
@@ -31,7 +32,7 @@ Other choices:
 
 - What two modules can only do together is in a connecting module, which installs itself when both are there and disappears with either of them.
 - A function that several modules can use goes into `krafikov_common`. What belongs to one subject, such as the formats of wallet addresses, stays in the module of that subject.
-- The general part of anomalies is in `krafikov_common` too (owner). It was in the vendor wallets, which find no anomalies. The search for duplicate bills stays there, because it needs *Invoicing*.
+- The general part of anomalies is in `krafikov_common` too (owner). It was in the vendor wallets, which find no anomalies. Shared functions about bills, such as the search for duplicates, are in `krafikov_account_bill` (owner), because they need *Invoicing* and have nothing to do with wallets.
 - The payout module was renamed to `krafikov_account_bill_nowpayments`.
 - The names of connecting modules end in `_link` (owner). It means: installs itself, nothing to do. Otherwise, the connection of agent and payouts looks like a second payout module.
 - The right to verify wallets is separate (*Wallet Verifier*). Bill approvers and payout approvers have it too.

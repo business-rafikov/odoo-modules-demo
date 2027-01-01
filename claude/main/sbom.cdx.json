@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:14062e91-e4f1-4e31-a22c-1e74d1fd74c2",
+  "serialNumber": "urn:uuid:02821691-05e6-45ec-b09a-9fb9d2cfaf46",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T11:26:14Z",
+    "timestamp": "2027-01-01T11:36:43Z",
     "component": {
       "type": "application",
       "bom-ref": "krafikov-odoo-modules",
@@ -14,6 +14,26 @@
     }
   },
   "components": [
+    {
+      "type": "application",
+      "bom-ref": "krafikov_account_bill",
+      "name": "krafikov_account_bill",
+      "version": "20.0.1.0.0",
+      "description": "Functions about vendor bills shared by the Krafikov modules, such as the search for duplicates",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
     {
       "type": "application",
       "bom-ref": "krafikov_account_bill_agent",
@@ -731,6 +751,7 @@
     {
       "ref": "krafikov-odoo-modules",
       "dependsOn": [
+        "krafikov_account_bill",
         "krafikov_account_bill_agent",
         "krafikov_account_bill_agent_nowpayments_link",
         "krafikov_account_bill_agent_purchase_link",
@@ -740,6 +761,13 @@
         "krafikov_account_vendor_wallet",
         "krafikov_ai_model_connector",
         "krafikov_common"
+      ]
+    },
+    {
+      "ref": "krafikov_account_bill",
+      "dependsOn": [
+        "krafikov_common",
+        "pkg:github/odoo/odoo@20.0"
       ]
     },
     {
@@ -771,6 +799,7 @@
       "ref": "krafikov_account_bill_check",
       "dependsOn": [
         "krafikov_common",
+        "krafikov_account_bill",
         "krafikov_account_vendor_wallet",
         "pkg:github/odoo/odoo@20.0"
       ]
@@ -787,6 +816,7 @@
       "ref": "krafikov_account_bill_nowpayments",
       "dependsOn": [
         "krafikov_common",
+        "krafikov_account_bill",
         "krafikov_account_vendor_wallet",
         "pkg:github/odoo/odoo@20.0"
       ]

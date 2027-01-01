@@ -8,6 +8,7 @@ The versions are those of the installation in which the tests ran (Python 3.12).
 
 | Module | Version | Licence |
 |---|---|---|
+| `krafikov_account_bill` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_account_bill_agent` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_account_bill_agent_nowpayments_link` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_account_bill_agent_purchase_link` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
