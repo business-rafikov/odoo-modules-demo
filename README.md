@@ -1,4 +1,4 @@
-# AI-checked supplier invoices and stablecoin payments for Odoo
+# AI-assisted supplier invoices and stablecoin payments for Odoo
 
 **From the invoice to the payment: AI reads supplier invoices, rules look for errors and fraud, people approve, and the money leaves by bank or in stablecoins.** For Odoo 20.0, free Community edition.
 

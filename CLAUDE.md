@@ -73,7 +73,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
   - `claude/decisions/`: all decisions.
 - When phases 1-7 are complete, create a Software Bill of Materials (SBOM), and keep it current afterwards.
 - Keep `README.md` in the root business-oriented, with a full index of the documentation in `claude/`.
-- `README.md` presents all modules as a single product in its first part: the title "AI-checked supplier invoices and stablecoin payments for Odoo" (chosen by the user), and one list of problems that covers wrong invoices and irreversible payments. A later part explains that the modules can be installed separately.
+- `README.md` presents all modules as a single product in its first part: the title "AI-assisted supplier invoices and stablecoin payments for Odoo" (chosen by the user), and one list of problems that covers wrong invoices and irreversible payments. A later part explains that the modules can be installed separately.
 - Show each image only once in the documentation.
 - `README.md` must highlight the anomaly detection for irreversible stablecoin payments, for a business audience, and the support of PDF and image invoices in the nine languages.
 - `README.md` must warn that the modules were never tested in real life, that no AI testing was performed, and that no real payments were tested. Update the part about AI only after the final AI test.
