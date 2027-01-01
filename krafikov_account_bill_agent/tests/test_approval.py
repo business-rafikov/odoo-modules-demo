@@ -223,6 +223,14 @@ class TestApproval(BillAgentCommon):
         copy.invoice_date = self.today
         self.assertBlocked(copy.action_post)
 
+    def test_reversal_needs_its_own_approval(self):
+        bill = self.read_bill()
+        self.approve(bill)
+        bill.action_post()
+        credit_note = bill._reverse_moves([{'invoice_date': self.today}])
+        self.assertEqual((credit_note.move_type, credit_note.krafikov_approval_state), ('in_refund', 'to_approve'))
+        self.assertBlocked(credit_note.action_post)
+
     def test_ordinary_bills_are_not_affected(self):
         bill = self.posted_bill()
         self.assertEqual(bill.state, 'posted')

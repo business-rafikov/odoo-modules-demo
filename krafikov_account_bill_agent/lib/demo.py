@@ -70,4 +70,5 @@ def create_demo(env):
         bill = env['account.move'].create({'move_type': 'in_invoice', 'journal_id': journal.id})
         attachment.write({'res_model': 'account.move', 'res_id': bill.id})
         bill.message_post(attachment_ids=attachment.ids)
+        bill.import_source_attachment_id = attachment
         bill._krafikov_queue_agent(attachment, connection_id=connection.id)._process()
