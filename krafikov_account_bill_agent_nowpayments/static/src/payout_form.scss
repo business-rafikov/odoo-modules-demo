@@ -1,0 +1,5 @@
+// The anomalies of a payout use the whole width of the form.
+.o_krafikov_payout_anomalies .o_kanban_record {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+}

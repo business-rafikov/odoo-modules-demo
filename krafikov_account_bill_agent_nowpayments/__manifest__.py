@@ -19,5 +19,10 @@
         'views/account_move_views.xml',
         'views/res_config_settings_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'krafikov_account_bill_agent_nowpayments/static/src/**/*',
+        ],
+    },
     'uninstall_hook': 'uninstall_hook',
 }

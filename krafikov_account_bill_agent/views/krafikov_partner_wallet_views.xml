@@ -14,7 +14,7 @@
                 <field name="verified_by_id" optional="show"/>
                 <field name="verified_on" optional="hide"/>
                 <field name="verification_note" optional="show"/>
-                <button name="action_verify" type="object" string="Verify" icon="fa-check"
+                <button name="action_verify" type="object" string="Verify" icon="check"
                         groups="krafikov_account_bill_agent.group_bill_approver"
                         invisible="verified or not active or not id"/>
             </list>
@@ -66,7 +66,7 @@
                         <field name="memo" readonly="verified" optional="show"/>
                         <field name="verified"/>
                         <field name="verified_by_id" optional="show"/>
-                        <button name="action_verify" type="object" string="Verify" icon="fa-check"
+                        <button name="action_verify" type="object" string="Verify" icon="check"
                                 groups="krafikov_account_bill_agent.group_bill_approver"
                                 invisible="verified or not id"/>
                     </list>
