@@ -31,6 +31,29 @@
                             </div>
                         </setting>
                     </block>
+                    <block title="Budgets" name="krafikov_ai_budgets">
+                        <setting id="krafikov_ai_budget" string="Tokens of All Tasks" company_dependent="1"
+                                 help="When a budget is used up, no new task begins until the next hour, day or month. Waiting documents are kept and read then. A task that has begun is finished, so the budget can be exceeded a little. 0 means no limit. Input and output tokens count together.">
+                            <div class="row mt8">
+                                <label for="krafikov_ai_hour_budget" string="Tokens per hour" class="col-lg-5 o_light_label"/>
+                                <field name="krafikov_ai_hour_budget" class="col-lg-3"/>
+                                <span class="col-lg-4 text-muted">used: <field name="krafikov_ai_hour_used" class="oe_inline"/></span>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_ai_day_budget" string="Tokens per day" class="col-lg-5 o_light_label"/>
+                                <field name="krafikov_ai_day_budget" class="col-lg-3"/>
+                                <span class="col-lg-4 text-muted">used: <field name="krafikov_ai_day_used" class="oe_inline"/></span>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_ai_month_budget" string="Tokens per month" class="col-lg-5 o_light_label"/>
+                                <field name="krafikov_ai_month_budget" class="col-lg-3"/>
+                                <span class="col-lg-4 text-muted">used: <field name="krafikov_ai_month_used" class="oe_inline"/></span>
+                            </div>
+                            <div>
+                                <button name="%(krafikov_ai_usage_action)d" type="action" class="btn-link px-0" string="Show AI usage"/>
+                            </div>
+                        </setting>
+                    </block>
                     <block title="Usage Limits" name="krafikov_ai_limits">
                         <setting id="krafikov_ai_task_limits" string="One Task" company_dependent="1"
                                  help="A task is one document that the AI works on, usually in several answers. It stops when any limit is reached.">
@@ -86,5 +109,6 @@
               groups="base.group_system" sequence="50">
         <menuitem id="krafikov_ai_settings_menu" action="res_config_settings_action" name="Limits and Model" sequence="10"/>
         <menuitem id="krafikov_ai_connection_menu" action="krafikov_ai_connection_action" sequence="20"/>
+        <menuitem id="krafikov_ai_usage_menu" action="krafikov_ai_usage_action" sequence="30"/>
     </menuitem>
 </odoo>

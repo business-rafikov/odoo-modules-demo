@@ -8,6 +8,7 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 | 7: documentation, README, SBOM | Done |
 | Stablecoin payouts, wallet anomalies, flags and settings pages (added on 2027-01-01) | Done, **without any real payment** |
 | Independent modules: checks without AI, payouts without the agent (2027-01-01) | Done |
+| Hourly, daily and monthly AI budgets (2027-01-01) | Done |
 | 8: test with real AI | **Waits for the owner** |
 
 ## Waiting for the owner
@@ -19,7 +20,6 @@ What was and was not tested is in [testing](testing.md).
 
 ## Known limits
 
-- There is no monthly budget for AI, only [limits per document](../main/installation.md#usage-limits).
 - A payout pays one bill.
 - The interface is in English only.
 - What is not covered: [checks](../main/anomalies.md#what-the-checks-cannot-find) and [protection](../main/security-and-privacy.md#what-is-not-protected).

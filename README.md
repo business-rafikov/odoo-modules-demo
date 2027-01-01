@@ -55,7 +55,7 @@ Payments run through [NOWPayments](https://nowpayments.io), where you need an ac
 | **People decide** | The AI can only read and propose. Any change after an approval cancels it |
 | **Rules check the AI** | Totals, duplicates and bank accounts are verified by calculation, not by the AI |
 | **Your choice of AI** | An external service such as Claude, or a local model that keeps invoices on your own server. Never changed silently |
-| **Costs under control** | Limits on answers, tokens, time and size on one settings page |
+| **Costs under control** | Budgets per hour, day and month, and limits for each document, on one settings page |
 | **Your rules** | Own settings pages for the AI, for flags and approval, for wallets and for payouts |
 | **Independent parts** | Checks, payouts and AI can each be [used without the others](#use-only-what-you-need) |
 | **No Enterprise licence** | Works with the free Community edition |

@@ -43,6 +43,7 @@
         <field name="inherit_id" ref="krafikov_account_bill_check.krafikov_bill_check_view_search"/>
         <field name="arch" type="xml">
             <filter name="group_by_month" position="before">
+                <filter name="waiting_for_budget" string="Waiting for AI Budget" domain="[('waiting_for_budget', '=', True), ('state', '=', 'queued')]"/>
                 <filter name="group_by_model" string="AI Model" context="{'group_by': 'model_name'}"/>
             </filter>
         </field>

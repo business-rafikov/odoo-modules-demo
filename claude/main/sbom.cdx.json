@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a026531e-f406-42bb-8b8e-92bf15eb9b14",
+  "serialNumber": "urn:uuid:03983985-866f-4737-bd4b-5d470c24d285",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T10:13:15Z",
+    "timestamp": "2027-01-01T11:04:22Z",
     "component": {
       "type": "application",
       "bom-ref": "krafikov-odoo-modules",

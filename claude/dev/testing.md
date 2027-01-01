@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Automated tests | 201 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector, which knows no other module, passed again with everything installed together |
+| Automated tests | 215 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector, which knows no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | **Never called** |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
@@ -22,6 +22,7 @@ The tests use a simulation and a local server that we wrote from the [public ref
 | File | Covers |
 |---|---|
 | connector `test_providers` | Both request formats, errors, limits, scans, scripts with unreliable PDF text |
+| connector and agent `test_budget` | Hour, day and month in time zones, waiting and continuing, failed tasks count |
 | connector `test_agent`, `test_connection` | Loop, limits, key handling, settings |
 | wallets `test_wallets`, `test_matching` | Checksums with published examples, who can verify, names and numbers in many scripts |
 | checks `test_rules` | Every check, triggered and not triggered |
@@ -44,7 +45,7 @@ odoo-bin -d test --addons-path odoo/addons,odoo-modules-demo -i krafikov_account
   --test-tags /krafikov_ai_model_connector,/krafikov_account_bill_agent --stop-after-init
 ```
 
-Every module has a tag with its own name. To test the connecting modules, install both sides, for example `krafikov_account_bill_agent,krafikov_account_bill_nowpayments,purchase`. The browser test needs Chrome or Chromium, and is skipped without it. GitHub runs everything on each push (`.github/workflows/tests.yml`).
+Every module has a tag with its own name. To test the connecting modules, install both sides, for example `krafikov_account_bill_agent,krafikov_account_bill_nowpayments,purchase`. The browser test needs Chrome or Chromium, and is skipped without it. All tests run on the development machine. Nothing runs on GitHub.
 
 ## Phase 8: test with real AI
 

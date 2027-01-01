@@ -30,6 +30,7 @@ from odoo.addons.krafikov_account_vendor_wallet.lib.matching import (
 )
 from odoo.addons.krafikov_ai_model_connector.providers import (
     AgentReport,
+    AIBudgetError,
     AIConfigurationError,
     AIError,
     AITemporaryError,
@@ -76,6 +77,7 @@ class KrafikovBillCheck(models.Model):
     output_tokens = fields.Integer()
     attempts = fields.Integer()
     next_attempt = fields.Datetime()
+    waiting_for_budget = fields.Boolean()
     started_on = fields.Datetime()
 
     @api.depends('tool_log')
@@ -138,8 +140,16 @@ class KrafikovBillCheck(models.Model):
         self.ensure_one()
         company = self.company_id.sudo()
         limits = company._krafikov_get_ai_limits()
+        # An answer that was already paid is applied in any case.
+        if not self.proposal:
+            try:
+                company._krafikov_check_ai_budget()
+            except AIBudgetError as error:
+                self._wait_for_budget(error)
+                return
         self.write({
             'state': 'running',
+            'waiting_for_budget': False,
             'started_on': fields.Datetime.now(),
             'next_attempt': False,
             'user_id': self._get_responsible_user().id,
@@ -152,6 +162,11 @@ class KrafikovBillCheck(models.Model):
             report = AgentReport()
             try:
                 proposal = self._ask_agent(limits, report)
+            except AIBudgetError as error:
+                # Another task used the rest of the budget in the meantime. This was no attempt.
+                self.attempts -= 1
+                self._wait_for_budget(error)
+                return
             except AITemporaryError as error:
                 self._store_report(report)
                 if self.attempts < limits.max_attempts:
@@ -171,6 +186,8 @@ class KrafikovBillCheck(models.Model):
                 _logger.exception("Bill agent run %s failed", self.id)
                 if not modules.module.current_test and self.pool.ready:
                     self.env.cr.rollback()
+                    # The rollback has also removed the record of the connector.
+                    self.sudo().connection_id._record_usage(company, report.input_tokens, report.output_tokens)
                 self._store_report(report)
                 self._fail(self.env._("An unexpected error occurred. Details are in the server log."))
                 return
@@ -196,6 +213,31 @@ class KrafikovBillCheck(models.Model):
         at = fields.Datetime.now() + timedelta(minutes=minutes)
         self.write({'state': 'queued', 'next_attempt': at, 'note': note})
         self._trigger_worker(at)
+
+    def _wait_for_budget(self, error):
+        """Let all documents of the company that the AI has not read yet wait for the next period."""
+        self.ensure_one()
+        others = self.search([
+            ('state', '=', 'queued'), ('company_id', '=', self.company_id.id), ('id', '!=', self.id),
+        ]).filtered(lambda run: not run.proposal)
+        runs = self | others.try_lock_for_update()
+        runs.write({
+            'state': 'queued',
+            'next_attempt': error.retry_at,
+            'waiting_for_budget': True,
+            'note': str(error),
+        })
+        self._trigger_worker(error.retry_at)
+        self.company_id._krafikov_notify_ai_budget(error)
+
+    @api.model
+    def _wake_up_waiting_for_budget(self, companies):
+        runs = self.search([
+            ('waiting_for_budget', '=', True), ('state', '=', 'queued'), ('company_id', 'in', companies.ids),
+        ])
+        if runs:
+            runs.write({'next_attempt': False, 'waiting_for_budget': False, 'note': False})
+            self._trigger_worker()
 
     def _fail(self, note):
         """Leave the bill as a normal draft, which a person can fill in."""
@@ -269,7 +311,10 @@ class KrafikovBillCheck(models.Model):
                 return f"Error: {error}", True, False
             return json.dumps(result, ensure_ascii=False, default=str), False, session.proposal is not None
 
-        connection._run_agent(system, message, [tool for tool, _handler in tools.values()], call_tool, limits, report)
+        connection._run_agent(
+            system, message, [tool for tool, _handler in tools.values()], call_tool, limits, report,
+            company=company,
+        )
         return session.proposal
 
     @api.model

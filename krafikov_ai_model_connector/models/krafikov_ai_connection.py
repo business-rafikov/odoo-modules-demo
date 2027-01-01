@@ -8,6 +8,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 from odoo.addons.krafikov_ai_model_connector.providers import (
+    AgentReport,
     AIConfigurationError,
     AIError,
     AnthropicProvider,
@@ -171,7 +172,19 @@ class KrafikovAiConnection(models.Model):
             'script': json.loads(connection.script or '{}') if connection.provider == 'scripted' else {},
         })
 
-    def _complete(self, system, messages, tools=(), deadline=None, limits=None):
+    def _record_usage(self, company, input_tokens, output_tokens):
+        """Count tokens towards the budgets of a company."""
+        self.ensure_one()
+        if input_tokens or output_tokens:
+            self.env['krafikov.ai.usage'].sudo().create({
+                'company_id': company.id,
+                'connection_id': self.id,
+                'model': self.sudo().model or self.sudo().name,
+                'input_tokens': input_tokens,
+                'output_tokens': output_tokens,
+            })
+
+    def _complete(self, system, messages, tools=(), deadline=None, limits=None, company=None):
         """Ask the model for its next answer.
 
         :param str system: instructions for the model
@@ -179,14 +192,34 @@ class KrafikovAiConnection(models.Model):
         :param tools: sequence of :class:`Tool` the model may call
         :param float deadline: moment on the ``time.monotonic()`` clock after which no answer is useful
         :param Limits limits: limits for documents
+        :param company: company whose budgets apply, by default the current one
         :rtype: Answer
         :raise AIError: one of its subclasses, which says whether trying again can help
         """
-        return self._get_provider(limits).complete(system, messages, tools, deadline=deadline)
+        company = company or self.env.company
+        provider = self._get_provider(limits)
+        company._krafikov_check_ai_budget()
+        answer = provider.complete(system, messages, tools, deadline=deadline)
+        self._record_usage(company, answer.input_tokens, answer.output_tokens)
+        return answer
 
-    def _run_agent(self, system, message, tools, call_tool, limits, report=None):
-        """Let the model call tools until the task is finished. See :func:`run_agent`."""
-        return run_agent(self._get_provider(limits), system, message, tools, call_tool, limits, report)
+    def _run_agent(self, system, message, tools, call_tool, limits, report=None, company=None):
+        """Let the model call tools until the task is finished. See :func:`run_agent`.
+
+        The budgets of the company are checked once, before the task begins, so that a task that was paid for in
+        part is not thrown away. What was used is counted also if the task fails. A caller that rolls the
+        transaction back afterwards has to call :meth:`_record_usage` again.
+
+        :param company: company whose budgets apply, by default the current one
+        """
+        company = company or self.env.company
+        report = report or AgentReport()
+        provider = self._get_provider(limits)
+        company._krafikov_check_ai_budget()
+        try:
+            return run_agent(provider, system, message, tools, call_tool, limits, report)
+        finally:
+            self._record_usage(company, report.input_tokens, report.output_tokens)
 
     def action_test_connection(self):
         """Send one short question. With an external provider, this is a paid call."""

@@ -71,5 +71,6 @@ The list has a column for the [flag](anomalies.md#flags) and for the approval, a
 | The agent could not read the document | Fill in the bill by hand, or choose *Reload Data* at the top to read it again. It still needs an approval |
 | "The bill has changed since you opened it" | Reload the page and check again |
 | "A new anomaly was found" | Another bill changed the picture, for example one with the same number. Check it, then approve again |
+| "The AI budget of this day is used up" | Wait, or ask the administrator for a [higher budget](installation.md#budgets). In a hurry, fill in the bill by hand |
 | The vendor is missing | Select it, or create it. The agent never creates vendors |
 | The panel says "reading" for a long time | After a temporary failure the agent waits some minutes before it tries again. Otherwise ask the administrator to check the scheduled job *Bill Agent: read waiting documents* |

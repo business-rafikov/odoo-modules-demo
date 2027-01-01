@@ -31,6 +31,9 @@ export class BillCheckPanel extends Component {
 
     get title() {
         const panel = this.panel;
+        if (panel.check_state === "queued" && panel.note) {
+            return _t("The document is waiting to be read. This page updates by itself.");
+        }
         if (this.isReading) {
             return _t("The document is being read. This page updates by itself.");
         }

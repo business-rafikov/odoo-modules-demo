@@ -12,6 +12,7 @@
         'security/ir.access.csv',
         'data/krafikov_ai_connection_data.xml',
         'views/krafikov_ai_connection_views.xml',
+        'views/krafikov_ai_usage_views.xml',
         'views/res_config_settings_views.xml',
     ],
     'post_init_hook': 'post_init_hook',

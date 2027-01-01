@@ -28,6 +28,7 @@ If the bill agent is uninstalled, the bills it read keep their anomalies and sti
 | Object | Contents |
 |---|---|
 | `krafikov.ai.connection` | Provider, model, address, key, abilities |
+| `krafikov.ai.usage` | Tokens of one task. The budgets are compared with their sum. Deleted after 400 days |
 | `krafikov.bill.check` | One check of a bill: state, what was read from the document, message. The agent adds steps, tokens and attempts |
 | `krafikov.bill.anomaly` | One finding: type, severity, explanation, evidence, state, reason, person |
 | `krafikov.partner.wallet` | Wallet of a vendor: network, address, memo, who verified it and how |

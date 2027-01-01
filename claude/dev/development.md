@@ -16,7 +16,7 @@ All rules are in [`CLAUDE.md`](../../CLAUDE.md).
 | A check before a payout | `krafikov.stablecoin.payout.rules._get_checks()`, and the selection `code` of the payout anomaly |
 | A network for wallets | `NETWORKS` in `krafikov_account_vendor_wallet/lib/wallets.py` |
 | An AI provider | A subclass of `Provider` in the connector, and the selection `provider` |
-| Another use of the connector | `connection._run_agent(...)` or `connection._complete(...)`, with the limits of `company._krafikov_get_ai_limits()` |
+| Another use of the connector | `connection._run_agent(...)` or `connection._complete(...)`, with the limits of `company._krafikov_get_ai_limits()`. Pass `company`, and expect `AIBudgetError`, which says when to try again |
 
 The connecting modules for Purchase are good examples.
 

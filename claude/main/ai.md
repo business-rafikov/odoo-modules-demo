@@ -73,6 +73,7 @@ A model must support tool calls. How to connect one is in [installation](install
 | Problem | Result |
 |---|---|
 | AI overloaded or not reachable | New attempt later, with a doubling delay, up to the configured number |
+| The [budget](installation.md#budgets) of the company is used up | The document waits for the next hour, day or month. This is not a failed attempt |
 | AI refuses, answers wrongly or reaches a limit | The bill stays an empty draft with a message; a person fills it in |
 | The document is neither an invoice nor a credit note | The same |
 | Server stopped during a task | The task goes back into the queue |

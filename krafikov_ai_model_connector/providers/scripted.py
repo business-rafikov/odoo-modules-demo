@@ -18,7 +18,8 @@ class ScriptedProvider(Provider):
     """Gives prepared answers instead of asking a model. For tests and the demo; uses no network.
 
     The script maps a document name, or ``*``, to a list of answers. An answer is an object with
-    ``text``, with ``tool_calls`` (a list of ``name`` and ``arguments``) or with ``error``.
+    ``text``, with ``tool_calls`` (a list of ``name`` and ``arguments``) or with ``error``,
+    and can state ``input_tokens`` and ``output_tokens``.
     """
 
     def _complete(self, system, messages, tools, timeout):
@@ -37,5 +38,7 @@ class ScriptedProvider(Provider):
                 ToolCall(f'call_{position}_{index}', call['name'], call.get('arguments', {}))
                 for index, call in enumerate(step.get('tool_calls', []))
             ],
+            input_tokens=step.get('input_tokens', 0),
+            output_tokens=step.get('output_tokens', 0),
             raw=step,
         )

@@ -45,7 +45,23 @@ All on *Settings > AI Connector*:
 | File size and PDF pages | 15 MB / 50 | One document |
 | Output tokens and waiting time | 16,000 / 60 s | One answer of the connection |
 
-There is no monthly budget. Set a spending limit at the AI provider. *Vendors > Bill Checks* shows the tokens of every document and their sum.
+### Budgets
+
+Limits for all documents of a company together, on the same page:
+
+| Budget | Default |
+|---|---|
+| Tokens per hour | 1,000,000 |
+| Tokens per day | 5,000,000 |
+| Tokens per month | 50,000,000 |
+
+- Input and output tokens count together. 0 means no limit.
+- When a budget is used up, no new document is read until the next hour, day or month begins. The documents wait and nothing is lost. A higher budget takes effect at once.
+- A document that is being read is finished, so a budget can be exceeded by about the limit of one document.
+- Days and months follow the time zone in the contact of the company, or UTC if none is set.
+- Administrators get a message, at most once a day for each kind of budget.
+
+The page shows what has been used. *Settings > AI Connector > AI Usage* lists every task. Budgets count tokens, not money, because prices differ between models. Also set a spending limit at the AI provider.
 
 ## Bill agent
 

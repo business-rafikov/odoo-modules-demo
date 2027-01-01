@@ -7,6 +7,8 @@
 | Default model: the basic Haiku model (Claude Haiku 5.5, `claude-haiku-5-5`) | owner | For testing |
 | No silent switching: a failing local model never causes an invoice to be sent to an external service | plan | Privacy |
 | All limits of AI usage are configurable on a settings page of the connector: per company for a task, per connection for a single answer | owner |  |
+| Budgets of tokens per hour, day and month for each company. When one is used up, documents wait for the next period | owner | Without them, a flood of documents could cause any cost |
+| Budgets count tokens, not money, and a task that has begun is finished | developer, agreed with the owner | Prices differ and change. Stopping a task would waste what was already paid |
 | The AI model itself recognises PDF and image invoices; there is no separate OCR program. [Details](../main/ai.md#how-documents-are-read) | developer | Confirmed to the owner on request |
 | The agent loop runs inside Odoo, not on a hosted agent service | plan | A hosted agent would have to be set up in every customer's account |
 | Real AI is called only in the last phase, after the owner has approved all earlier phases | owner | |

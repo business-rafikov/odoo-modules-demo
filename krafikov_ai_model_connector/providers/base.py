@@ -34,6 +34,19 @@ class AIConfigurationError(AIError):
     """An administrator has to change something first."""
 
 
+class AIBudgetError(AIError):
+    """The budget of the company is used up.
+
+    :param str period: ``hour``, ``day`` or ``month``
+    :param datetime retry_at: when the next period begins, in UTC without time zone
+    """
+
+    def __init__(self, message, period, retry_at):
+        super().__init__(message)
+        self.period = period
+        self.retry_at = retry_at
+
+
 class AIRefusalError(AIError):
     """The model declined to answer."""
 

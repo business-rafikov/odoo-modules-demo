@@ -2,6 +2,7 @@
 from .agent import AgentReport, run_agent
 from .anthropic_provider import AnthropicProvider
 from .base import (
+    AIBudgetError,
     AIConfigurationError,
     AIError,
     AIRefusalError,
