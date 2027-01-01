@@ -1,0 +1,81 @@
+{
+  "printed": {
+    "title": "Hóa đơn giá trị gia tăng",
+    "vendor": [
+      "Công ty TNHH Giấy Đông Á",
+      "25 Lê Lợi, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+      "Mã số thuế: 0100109106"
+    ],
+    "buyer": [
+      "Khách hàng:",
+      "Demo Company"
+    ],
+    "info": [
+      "Số hóa đơn: 00004417",
+      "Ngày: 22/12/2026",
+      "Hạn thanh toán: 21/01/2027",
+      "Số tài khoản: 0071001234567"
+    ],
+    "head": [
+      "Tên hàng hóa, dịch vụ",
+      "Số lượng",
+      "Đơn giá",
+      "Thành tiền"
+    ],
+    "lines": [
+      [
+        "Giấy in A4, thùng",
+        "18",
+        "345.000",
+        "6.210.000"
+      ],
+      [
+        "Phí vận chuyển",
+        "1",
+        "150.000",
+        "150.000"
+      ]
+    ],
+    "totals": [
+      [
+        "Cộng tiền hàng",
+        "6.360.000 ₫"
+      ],
+      [
+        "Thuế GTGT 10%",
+        "636.000 ₫"
+      ],
+      [
+        "Tổng cộng thanh toán",
+        "6.996.000 ₫"
+      ]
+    ],
+    "footer": "Xin cảm ơn quý khách."
+  },
+  "expected": {
+    "document_type": "invoice",
+    "vendor_name": "Công ty TNHH Giấy Đông Á",
+    "vendor_vat": "0100109106",
+    "vendor_bank_account": "0071001234567",
+    "invoice_number": "00004417",
+    "invoice_date": "2026-12-22",
+    "due_date": "2027-01-21",
+    "currency": "VND",
+    "total_untaxed": "6360000.00",
+    "total_tax": "636000.00",
+    "total": "6996000.00",
+    "tax_rate": "10",
+    "lines": [
+      {
+        "description": "Giấy in A4, thùng",
+        "quantity": "18",
+        "unit_price": "345000.00"
+      },
+      {
+        "description": "Phí vận chuyển",
+        "quantity": "1",
+        "unit_price": "150000.00"
+      }
+    ]
+  }
+}

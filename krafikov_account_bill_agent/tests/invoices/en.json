@@ -1,0 +1,81 @@
+{
+  "printed": {
+    "title": "Invoice",
+    "vendor": [
+      "Northwind Paper Ltd",
+      "12 Mill Lane, Leeds, United Kingdom",
+      "VAT number: GB980780684"
+    ],
+    "buyer": [
+      "Bill to:",
+      "Demo Company"
+    ],
+    "info": [
+      "Invoice number: NP-2026-118",
+      "Invoice date: 14 December 2026",
+      "Due date: 13 January 2027",
+      "Account: GB33BUKB20201555555555"
+    ],
+    "head": [
+      "Description",
+      "Quantity",
+      "Unit price",
+      "Amount"
+    ],
+    "lines": [
+      [
+        "Copy paper A4, box",
+        "12",
+        "24.50",
+        "294.00"
+      ],
+      [
+        "Delivery",
+        "1",
+        "18.00",
+        "18.00"
+      ]
+    ],
+    "totals": [
+      [
+        "Subtotal",
+        "312.00 GBP"
+      ],
+      [
+        "VAT 20%",
+        "62.40 GBP"
+      ],
+      [
+        "Total",
+        "374.40 GBP"
+      ]
+    ],
+    "footer": "Please quote the invoice number with your payment."
+  },
+  "expected": {
+    "document_type": "invoice",
+    "vendor_name": "Northwind Paper Ltd",
+    "vendor_vat": "GB980780684",
+    "vendor_bank_account": "GB33BUKB20201555555555",
+    "invoice_number": "NP-2026-118",
+    "invoice_date": "2026-12-14",
+    "due_date": "2027-01-13",
+    "currency": "GBP",
+    "total_untaxed": "312.00",
+    "total_tax": "62.40",
+    "total": "374.40",
+    "tax_rate": "20",
+    "lines": [
+      {
+        "description": "Copy paper A4, box",
+        "quantity": "12",
+        "unit_price": "24.50"
+      },
+      {
+        "description": "Delivery",
+        "quantity": "1",
+        "unit_price": "18.00"
+      }
+    ]
+  }
+}

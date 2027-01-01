@@ -1,0 +1,81 @@
+{
+  "printed": {
+    "title": "Fatura",
+    "vendor": [
+      "Papelaria Horizonte, Unipessoal Lda.",
+      "Rua das Flores 45, 4050-262 Porto, Portugal",
+      "NIF: PT501964843"
+    ],
+    "buyer": [
+      "Cliente:",
+      "Demo Company"
+    ],
+    "info": [
+      "Fatura n.º: FT 2026/482",
+      "Data de emissão: 15/12/2026",
+      "Data de vencimento: 14/01/2027",
+      "IBAN: PT50000201231234567890154"
+    ],
+    "head": [
+      "Descrição",
+      "Quantidade",
+      "Preço unitário",
+      "Valor"
+    ],
+    "lines": [
+      [
+        "Papel de cópia A4, caixa",
+        "40",
+        "31,25",
+        "1.250,00"
+      ],
+      [
+        "Impressão de catálogos",
+        "2",
+        "410,00",
+        "820,00"
+      ]
+    ],
+    "totals": [
+      [
+        "Total sem IVA",
+        "2.070,00 €"
+      ],
+      [
+        "IVA 23%",
+        "476,10 €"
+      ],
+      [
+        "Total a pagar",
+        "2.546,10 €"
+      ]
+    ],
+    "footer": "Obrigado pela sua preferência."
+  },
+  "expected": {
+    "document_type": "invoice",
+    "vendor_name": "Papelaria Horizonte, Unipessoal Lda.",
+    "vendor_vat": "PT501964843",
+    "vendor_bank_account": "PT50000201231234567890154",
+    "invoice_number": "FT 2026/482",
+    "invoice_date": "2026-12-15",
+    "due_date": "2027-01-14",
+    "currency": "EUR",
+    "total_untaxed": "2070.00",
+    "total_tax": "476.10",
+    "total": "2546.10",
+    "tax_rate": "23",
+    "lines": [
+      {
+        "description": "Papel de cópia A4, caixa",
+        "quantity": "40",
+        "unit_price": "31.25"
+      },
+      {
+        "description": "Impressão de catálogos",
+        "quantity": "2",
+        "unit_price": "410.00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.krafikov.bill.agent</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='account_vendor_bills']" position="inside">
+                <setting id="krafikov_bill_agent" company_dependent="1"
+                         help="An AI agent reads uploaded and emailed PDF, JPG and PNG bills and fills in the draft. Every bill it reads needs the approval of a person.">
+                    <field name="krafikov_bill_agent_enabled"/>
+                    <div class="content-group mt8">
+                        <label for="krafikov_bill_approver_id" string="Default approver" class="o_light_label me-2"/>
+                        <field name="krafikov_bill_approver_id" class="oe_inline" options="{'no_create': True}"/>
+                    </div>
+                </setting>
+                <setting id="krafikov_bill_separate_approver" company_dependent="1"
+                         help="The person who uploaded a bill cannot approve it.">
+                    <field name="krafikov_bill_separate_approver"/>
+                </setting>
+                <setting id="krafikov_bill_cover_einvoices" company_dependent="1"
+                         help="Run the same checks and ask for an approval on imported electronic invoices. They are not sent to the AI.">
+                    <field name="krafikov_bill_cover_einvoices"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

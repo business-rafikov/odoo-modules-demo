@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_approve" model="mail.activity.type">
+        <field name="name">Approve Vendor Bill</field>
+        <field name="summary">Approve vendor bill</field>
+        <field name="icon">fact_check</field>
+        <field name="res_model">account.move</field>
+    </record>
+</odoo>

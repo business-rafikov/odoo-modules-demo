@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+krafikov_bill_agent_run_invoice,Invoicing: read agent runs,krafikov.bill.agent.run,account.group_account_invoice,r,
+krafikov_bill_agent_run_readonly,Accounting read-only: read agent runs,krafikov.bill.agent.run,account.group_account_readonly,r,
+krafikov_bill_agent_run_company,Agent runs of the user's companies,krafikov.bill.agent.run,,crud,"[('company_id', 'in', company_ids)]"
+krafikov_bill_agent_anomaly_invoice,Invoicing: read anomalies,krafikov.bill.agent.anomaly,account.group_account_invoice,r,
+krafikov_bill_agent_anomaly_readonly,Accounting read-only: read anomalies,krafikov.bill.agent.anomaly,account.group_account_readonly,r,
+krafikov_bill_agent_anomaly_company,Anomalies of the user's companies,krafikov.bill.agent.anomaly,,crud,"[('company_id', 'in', company_ids)]"
+krafikov_bill_agent_reason_approver,Bill approver: enter a reason,krafikov.bill.agent.reason,group_bill_approver,cru,
