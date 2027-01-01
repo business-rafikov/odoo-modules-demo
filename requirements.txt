@@ -1,0 +1,2 @@
+# Needed in addition to the requirements of Odoo 20.0.
+anthropic>=2.25,<3

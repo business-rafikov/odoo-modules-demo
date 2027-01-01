@@ -1,0 +1,43 @@
+PROPRIETARY SOFTWARE LICENSE
+
+Copyright (c) 2027 Kamil Rafikov. All rights reserved.
+
+1. Definitions. "Software" means the source code, object code, documentation
+   and all other files in this repository, unless a file states otherwise.
+   "Licensor" means the copyright holder named above.
+
+2. No rights without an agreement. The Software is proprietary and
+   confidential. No right to use, copy, modify, merge, publish, distribute,
+   sublicense, sell, host or otherwise make the Software available is granted
+   by its possession or by access to this repository. Any such right requires
+   a prior written agreement signed by the Licensor, and is limited to what
+   that agreement states.
+
+3. Restrictions. Except as permitted by a written agreement or by mandatory
+   law, you may not (a) remove or alter copyright notices, (b) reverse
+   engineer the Software, or (c) use it to develop a competing product.
+
+4. Third-party software. The Software works with third-party software,
+   including Odoo Community Edition (LGPL-3.0), which is not part of the
+   Software and remains under its own license. Nothing in this license
+   restricts rights granted by those licenses.
+
+5. External AI services. The Software can send documents to AI services chosen
+   by its user. The user is responsible for the agreements with those services
+   and for the lawful processing of the data sent to them.
+
+6. No professional advice. Output of the Software, including extracted data
+   and reported or unreported anomalies, may be wrong or incomplete. It is not
+   accounting, tax or legal advice and must be reviewed by a competent person.
+
+7. Disclaimer of warranty. TO THE EXTENT PERMITTED BY LAW, THE SOFTWARE IS
+   PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE AND NON-INFRINGEMENT.
+
+8. Limitation of liability. TO THE EXTENT PERMITTED BY LAW, THE LICENSOR IS
+   NOT LIABLE FOR ANY CLAIM, DAMAGE OR OTHER LIABILITY ARISING FROM THE
+   SOFTWARE OR ITS USE.
+
+9. Termination. Rights granted under a written agreement end automatically if
+   its terms are breached. All copies must then be destroyed.
