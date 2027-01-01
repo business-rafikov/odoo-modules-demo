@@ -15,7 +15,7 @@ Checked on 2027-01-01 against Odoo Community `20.0`, commit `170e4dae`.
 | Background processing | Yes | `ir.cron._trigger()` and `_commit_progress()`; no extra queue module |
 | Duplicate detection | Yes | `duplicated_ref_ids`; tested |
 | Unusual amount or date detection | Partly | Needs at least 10 earlier posted bills from the vendor; a 1000x amount raised no warning with less history |
-| Purchase orders to compare against | Yes | `purchase` |
+| Purchase orders to compare against | Partly | `purchase` already links bills to purchase orders; 3-way matching (`account_3way_match`) is an upgrade that is absent from Community |
 | Human approval before posting | **No** | Must be built; `review_state` is reviewed *after* posting |
 | AI framework | **No** | No AI or extraction module in the 20.0 source; must be built |
 | Claude SDK next to Odoo's dependencies | Yes | `anthropic` 2.25.0 on Python 3.12; `pip check` is clean. It installs a newer `idna` than Odoo pins (3.22 against 3.6) |
@@ -36,7 +36,7 @@ The test environment left out `python-ldap` and used `psycopg2-binary`. Neither 
 | Odoo Document Digitization | Needs `account_extract`, which is absent from Community and marked as an upgrade in its settings; uses prepaid credits | Yes | Not found | Not found |
 | Odoo Community on its own | Free | No | Duplicates, plus unusual amounts after 10 bills | No |
 | Third-party apps, several for 20.0 | Mostly paid and proprietary | Yes | Duplicate blocking in at least one | Some keep bills in draft |
-| **This module** | Free (LGPL-3), plus AI usage | Yes | **Yes, with evidence** | **Yes** |
+| **This module** | Proprietary licence; AI usage is paid, or free of usage fees with a local model | Yes | **Yes, with evidence** | **Yes** |
 
 The third-party row comes from app store search results, not from testing those apps.
 
@@ -53,7 +53,7 @@ Yes, for companies that still receive PDF or scanned bills and run Community.
 ## Not verified
 
 - `odoo.com` cannot be reached from the build environment. Edition and pricing statements rely on the source code and on search summaries.
-- No live AI call was made, because no API key is available. Reading accuracy is unproven until the evaluation in phase 6.
+- No live AI call was made, because no API key is available. Reading accuracy is unproven until the final, postponed evaluation step.
 
 ## Sources
 

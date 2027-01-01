@@ -1,6 +1,6 @@
 # 2. Implementation plan
 
-Status: **proposed, waiting for approval.** No module code exists yet. Background: [feasibility check](01-feasibility.md).
+Status: **proposed, waiting for the owner's final approval.** No module code exists yet. Background: [feasibility check](01-feasibility.md).
 
 ## What the user gets
 
@@ -39,7 +39,9 @@ Upload / email
 | Module | Depends on | Purpose |
 |---|---|---|
 | `account_bill_agent` | `account` | Agent, checks, approval |
-| `account_bill_agent_purchase` | the above and `purchase`; installs automatically | Purchase order lookup and comparison |
+| `account_bill_agent_purchase` | the above and `purchase`; installs automatically when both are present | Reports price, quantity and already-billed differences. Reuses the bill-to-order linking that Community already has |
+
+Both modules are part of this project; neither is included in Odoo.
 
 ### Data
 
@@ -51,11 +53,39 @@ Upload / email
 
 ### Agent
 
-- **Model:** Claude Opus 5.6 (`claude-opus-5-6`), configurable, through the official `anthropic` Python SDK.
-- **Loop:** runs inside Odoo on the Messages API, with limits on turns, tokens and time. Anthropic's hosted Managed Agents is the alternative. It is in beta, keeps session history, and would need an agent set up in every customer's account, which suits an installable module less well.
+- **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`) by default, for testing. Configurable; see [AI connector](#ai-connector).
+- **Loop:** runs inside Odoo, with limits on turns, tokens and time. Anthropic's hosted Managed Agents is the alternative. It is in beta, keeps session history, and would need an agent set up in every customer's account, which suits an installable module less well.
 - **Tools:** `search_vendor`, `get_vendor_history`, `search_taxes`, `search_accounts`, `search_purchase_orders`, `submit_bill`. Lookups use the access rights and company of the responsible user.
 - **Failures:** temporary errors are retried. A refusal, an invalid answer or a timeout leaves a normal empty draft with a clear message, so the invoice is never lost.
-- **No key needed for tests:** the client sits behind a small interface with a scripted replacement for automated tests and the demo.
+- **No key needed for tests:** a scripted provider replaces the AI in automated tests and the demo.
+
+### AI connector
+
+The agent talks to one internal interface. An administrator chooses the provider and model in the settings, per company, without code changes.
+
+| Provider | For | How |
+|---|---|---|
+| Anthropic | External, paid. **Default**, with Claude Haiku 5.5 | Official `anthropic` SDK |
+| OpenAI-compatible | Local models (Ollama, vLLM, LM Studio and similar) and other paid services | Chat Completions format at a configurable address |
+| Scripted | Automated tests and demo | No network |
+
+- **Different abilities:** each configuration states whether its model accepts PDFs, images and tool calls. When PDFs are not accepted, the module sends the extracted text, or page images for scans. A model without tool calls cannot run the agent and is rejected with a clear message.
+- **Same safety for all:** every provider's answer goes through the same validation, rules and approval.
+- **No silent switching:** if a local model fails, the invoice is never sent to an external service instead.
+- **Addresses:** only administrators can set the server address.
+
+### Where anomalies appear
+
+The anomaly records are the single source. Everything else displays or refers to them.
+
+| Place | Content | Purpose |
+|---|---|---|
+| **On the bill** (main place) | Banner with the count and highest severity, and a panel listing each anomaly with evidence next to the original document | Decide with everything in view |
+| Bill list | Severity badge and filters | Find the bills that need attention |
+| Chatter, internal note | One summary per run, and each approval, rejection or override with its reason | Permanent history |
+| Activity for the approver | One "Approve vendor bill" task per bill | Notification without one message per anomaly |
+
+Anomalies are never written into the bill's own notes or lines, and they are internal only: a vendor with portal access must not see them.
 
 ### Anomaly rules
 
@@ -72,7 +102,12 @@ Upload / email
 | `LOW_CONFIDENCE` | The agent is unsure about a field | Warning |
 | `AI_OBSERVATION` | Anything else the agent noticed, labelled as its opinion | Information |
 
-A blocking anomaly can be resolved by an approver, who must give a written reason.
+**Blocking** means the bill cannot be approved while the anomaly is open. It closes in one of two ways:
+
+1. The data is corrected and the check no longer triggers.
+2. An approver decides it is acceptable and writes why, for example "Vendor confirmed the new account by phone". The reason, name and time are stored with the anomaly and in the chatter.
+
+Warnings and information do not prevent approval.
 
 ### Access
 
@@ -89,13 +124,14 @@ Standard Odoo list, form and search views, plus one small OWL component that sho
 
 | # | Phase | Done when |
 |---|---|---|
-| 1 | Module skeleton, models, `ir.access` security, settings, CI | Installs cleanly on 20.0; access tests pass |
+| 1 | Module skeleton, proprietary licence, models, `ir.access` security, settings, CI | Installs cleanly on 20.0; access tests pass |
 | 2 | Approval check and fingerprint | Tests show every posting route is blocked without approval |
 | 3 | Intake, background worker, scripted client | Upload and email both reach a filled draft without network access |
-| 4 | Claude client and tools | Errors, refusals, limits and injected instructions are tested |
+| 4 | AI connector (Anthropic and OpenAI-compatible) and tools | Against simulated servers only: switching providers, errors, refusals, limits and injected instructions are tested |
 | 5 | Anomaly rules and purchase module | Each rule has a triggering and a non-triggering test |
-| 6 | Interface, demo data, evaluation | Browser test covers upload to approval; accuracy and cost measured on about 12 synthetic invoices |
-| 7 | Documentation and README | Business README with a full index of `/claude` |
+| 6 | Interface and demo data | Browser test covers upload to approval with the scripted provider |
+| 7 | Documentation and README | Business README with a full index of `/claude` and the untested warning |
+| 8 | **Postponed:** evaluation with real AI | Starts only when the owner asks. Accuracy and cost measured on about 12 synthetic invoices, with one external and one local model |
 
 Approval comes before AI on purpose: the safety rule is in place before anything can fill a bill.
 
@@ -109,7 +145,7 @@ Approval comes before AI on purpose: the safety rule is in place before anything
 | XML | Well-formed XML 1.0; Odoo view inheritance and naming rules |
 | PostgreSQL | 16 or newer; the ORM first, otherwise parameterized `SQL()` objects |
 | Invoice fields and arithmetic | EN 16931, the European e-invoice standard |
-| Licence | LGPL-3, the same as Odoo Community |
+| Licence | Proprietary `LICENSE` file, with `Other proprietary` in the Odoo manifests. No Odoo source code is copied into the modules, because Odoo itself is LGPL-3 |
 
 ## Documentation to be written
 
@@ -117,8 +153,13 @@ Architecture, installation and configuration, user guide, anomaly reference, sec
 
 ## Costs, privacy and limits
 
-- **Odoo is free, AI usage is not.** Rough estimate: $0.05-0.15 per invoice at $4 / $20 per million input / output tokens. Phase 6 measures it. Cheaper models can be selected.
-- **Invoices are sent to Anthropic.** Claude Opus 5.6 requires 30-day data retention; with zero retention, Claude Opus 5.5 can be used.
+- **Usage cost:** rough, unmeasured estimate of well under $0.01 per invoice with Claude Haiku 5.5, at $0.10 / $0.50 per million input / output tokens. Local models have no usage fee but need suitable hardware.
+- **Accuracy:** smaller and local models may misread more, especially scans. Nothing has been measured.
+- **Privacy:** external providers receive the invoice. With a local model it stays on the company's own servers.
 - **Hosting:** needs a server where Python packages can be installed.
-- **Out of scope for version 1:** automatic payment, multi-level approval, customer invoices, other AI providers, fully offline reading.
-- **Needed from the owner:** an Anthropic API key for the phase 6 evaluation. Everything before that works without one.
+- **Out of scope for version 1:** automatic payment, multi-level approval, customer invoices, provider interfaces beyond the two listed.
+- **Needed from the owner:** the copyright holder's name for the licence. An API key is needed only for phase 8.
+
+## Required README warning
+
+> **Warning: this module has never been tested in real life, and no testing with real AI models has been performed.** Automated tests use simulated AI answers only. Do not use it with real accounting data without your own testing.

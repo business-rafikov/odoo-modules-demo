@@ -10,3 +10,9 @@
 - Generate business-oriented README.md in the root with full index of documentation in "/claude".
 - Use the most recent stable version of Odoo (20.0 as of January 2027).
 - Save all instructions given by the user in chat to this file.
+- Generate a proprietary license for the code.
+- Include in README.md a warning that the module was never tested in real life and that no AI testing was performed.
+- Preconfigure the basic Haiku model by default, for testing.
+- The connector for AI models must allow switching between external paid models and local models.
+- Do not test with real AI in this project now. Keep it for later, as the final step of the plan.
+- Wait for the user's final approval before starting the implementation.
