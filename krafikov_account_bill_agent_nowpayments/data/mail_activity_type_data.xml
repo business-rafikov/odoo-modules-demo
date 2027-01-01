@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_payout" model="mail.activity.type">
+        <field name="name">Check Stablecoin Payout</field>
+        <field name="summary">Check stablecoin payout</field>
+        <field name="icon">fact_check</field>
+        <field name="res_model">krafikov.stablecoin.payout</field>
+    </record>
+</odoo>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="krafikov_stablecoin_payout_view_form" model="ir.ui.view">
+        <field name="name">krafikov.stablecoin.payout.view.form</field>
+        <field name="model">krafikov.stablecoin.payout</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false" duplicate="false">
+                <header>
+                    <field name="fingerprint" invisible="1"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight"
+                            groups="krafikov_account_bill_agent_nowpayments.group_payout_approver"
+                            context="{'krafikov_seen_fingerprint': fingerprint}" invisible="state != 'to_approve'"/>
+                    <button name="action_enter_code" type="object" string="Enter Code" class="oe_highlight"
+                            groups="krafikov_account_bill_agent_nowpayments.group_payout_approver" invisible="state != 'code'"/>
+                    <button name="action_refresh_quote" type="object" string="Update Quote" invisible="state != 'to_approve'"
+                            groups="account.group_account_invoice"/>
+                    <button name="action_refresh_status" type="object" string="Update Status" groups="account.group_account_invoice"
+                            invisible="state not in ('sending', 'unknown', 'code', 'processing', 'failed')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('to_approve', 'unknown') and not (simulated and state == 'code')"
+                            groups="account.group_account_invoice" confirm="Cancel this payout?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="to_approve,code,processing,finished"/>
+                </header>
+                <div class="alert alert-info mb-0" role="alert" invisible="not simulated">
+                    Simulation: no money is sent, and the bill stays unpaid.
+                </div>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not blocking_count or state not in ('to_approve', 'code')">
+                    <strong>Blocking anomalies: <field name="blocking_count"/>.</strong>
+                    Transfers of stablecoins cannot be taken back. Clarify each anomaly with the vendor before you accept it.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not note"><field name="note"/></div>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="What is paid">
+                            <field name="move_id"/>
+                            <field name="partner_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="bill_amount"/>
+                            <field name="coin_id"/>
+                            <field name="coin_amount"/>
+                            <field name="fee_estimate" invisible="fee"/>
+                            <field name="fee" invisible="not fee"/>
+                            <field name="quoted_on"/>
+                        </group>
+                        <group string="Where it goes">
+                            <field name="address" widget="CopyClipboardChar" class="text-break"/>
+                            <field name="network"/>
+                            <field name="memo" invisible="not memo"/>
+                            <field name="transaction_hash" widget="CopyClipboardChar" invisible="not transaction_hash"/>
+                            <field name="payment_id" invisible="not payment_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="anomalies" string="Anomalies">
+                            <field name="anomaly_ids" nolabel="1">
+                                <list decoration-muted="state != 'open'" no_open="1">
+                                    <field name="payout_state" column_invisible="1"/>
+                                    <field name="severity" widget="badge" decoration-danger="severity == 'blocking'"
+                                           decoration-warning="severity == 'warning'"/>
+                                    <field name="code"/>
+                                    <field name="message"/>
+                                    <field name="evidence_text"/>
+                                    <field name="state"/>
+                                    <field name="reason" optional="show"/>
+                                    <field name="resolved_by_id" optional="hide"/>
+                                    <button name="action_override" type="object" string="Accept with Reason"
+                                            groups="krafikov_account_bill_agent_nowpayments.group_payout_approver"
+                                            invisible="state != 'open' or severity != 'blocking' or payout_state not in ('to_approve', 'code')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="people" string="People and References">
+                            <group>
+                                <group>
+                                    <field name="prepared_by_id"/>
+                                    <field name="approved_by_id"/>
+                                    <field name="approved_on"/>
+                                    <field name="confirmed_by_id"/>
+                                    <field name="finished_on"/>
+                                </group>
+                                <group>
+                                    <field name="external_id"/>
+                                    <field name="batch_reference"/>
+                                    <field name="withdrawal_reference"/>
+                                    <field name="wallet_id"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="krafikov_stablecoin_payout_view_list" model="ir.ui.view">
+        <field name="name">krafikov.stablecoin.payout.view.list</field>
+        <field name="model">krafikov.stablecoin.payout</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="move_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="bill_amount"/>
+                <field name="coin_id"/>
+                <field name="coin_amount"/>
+                <field name="address" optional="show"/>
+                <field name="blocking_count" string="Blocking Anomalies"/>
+                <field name="simulated" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'finished'"
+                       decoration-warning="state in ('to_approve', 'code', 'processing', 'sending')"
+                       decoration-danger="state in ('unknown', 'failed', 'rejected')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="krafikov_stablecoin_payout_view_search" model="ir.ui.view">
+        <field name="name">krafikov.stablecoin.payout.view.search</field>
+        <field name="model">krafikov.stablecoin.payout</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="move_id"/>
+                <field name="address"/>
+                <filter name="open" string="Not Finished" domain="[('state', 'not in', ('finished', 'rejected', 'cancelled'))]"/>
+                <filter name="attention" string="Needs Attention" domain="[('state', 'in', ('unknown', 'failed'))]"/>
+                <filter name="live" string="Without Simulations" domain="[('simulated', '=', False)]"/>
+                <group>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="krafikov_stablecoin_payout_action" model="ir.actions.act_window">
+        <field name="name">Stablecoin Payouts</field>
+        <field name="res_model">krafikov.stablecoin.payout</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No payouts yet</p>
+            <p>Open a posted vendor bill and choose Pay in Stablecoin.</p>
+        </field>
+    </record>
+
+    <menuitem id="krafikov_stablecoin_payout_menu" action="krafikov_stablecoin_payout_action"
+              parent="account.menu_finance_payables" sequence="86"
+              groups="account.group_account_invoice,account.group_account_readonly"/>
+</odoo>

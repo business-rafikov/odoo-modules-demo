@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_view_form" model="ir.ui.view">
+        <field name="name">account.move.view.form.inherit.krafikov.nowpayments</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post'][1]" position="before">
+                <field name="krafikov_can_prepare_payout" invisible="1"/>
+                <button name="action_krafikov_prepare_payout" type="object" string="Pay in Stablecoin"
+                        groups="account.group_account_invoice" invisible="not krafikov_can_prepare_payout"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_krafikov_open_payouts" type="object" class="oe_stat_button" icon="fa-money"
+                        groups="account.group_account_invoice,account.group_account_readonly"
+                        invisible="not krafikov_payout_count">
+                    <field name="krafikov_payout_count" widget="statinfo" string="Payouts"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

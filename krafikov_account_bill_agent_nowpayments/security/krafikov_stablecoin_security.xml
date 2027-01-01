@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_stablecoin" model="res.groups.privilege">
+        <field name="name">Stablecoin Payouts</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="sequence">9</field>
+    </record>
+
+    <record id="group_payout_approver" model="res.groups">
+        <field name="name">Payout Approver</field>
+        <field name="comment">Approve payouts in stablecoins, accept their anomalies with a reason, and confirm them with the code of NOWPayments.</field>
+        <field name="privilege_id" ref="res_groups_privilege_stablecoin"/>
+        <field name="implied_ids" eval="[(4, ref('krafikov_account_bill_agent.group_bill_approver'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

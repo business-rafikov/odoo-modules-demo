@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.krafikov.nowpayments</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="91"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Stablecoin Payouts" string="Stablecoin Payouts" name="krafikov_account_bill_agent_nowpayments"
+                     logo="/krafikov_account_bill_agent_nowpayments/static/description/icon.svg" groups="base.group_system">
+                    <field name="krafikov_company_currency_id" invisible="1"/>
+                    <div class="alert alert-warning m-3" role="alert" invisible="krafikov_nowpayments_mode != 'live'">
+                        <strong>Live: real money is sent, and transfers of stablecoins cannot be taken back.</strong>
+                        This module was never tested with real payments. Begin with a very small amount to a wallet of your own.
+                    </div>
+                    <block title="Payment Provider: NOWPayments" name="krafikov_nowpayments_provider">
+                        <setting id="krafikov_nowpayments_mode" string="Mode" company_dependent="1"
+                                 help="Simulation goes through all steps without a connection, and leaves bills unpaid. Live sends real money.">
+                            <field name="krafikov_nowpayments_mode" widget="radio"/>
+                        </setting>
+                        <setting id="krafikov_nowpayments_journal" string="Journal" company_dependent="1"
+                                 help="Create a journal of the type Bank for your balance at NOWPayments. Odoo enters the payment of a bill there after the money was sent. Without it, payments must be registered by hand.">
+                            <field name="krafikov_nowpayments_journal_id"
+                                   required="krafikov_nowpayments_mode == 'live'"/>
+                        </setting>
+                        <setting id="krafikov_nowpayments_api_key" string="API Key" company_dependent="1"
+                                 help="Identifies your account. Create it in the dashboard of NOWPayments, in the settings for API keys.">
+                            <field name="krafikov_nowpayments_api_key" password="True" autocomplete="off"/>
+                        </setting>
+                        <setting id="krafikov_nowpayments_login" string="Login" company_dependent="1"
+                                 help="NOWPayments wants the email and password of the dashboard for every payout. Capital and small letters matter. Use an account only for this purpose.">
+                            <div class="row mt8">
+                                <label for="krafikov_nowpayments_email" string="Email" class="col-lg-4 o_light_label"/>
+                                <field name="krafikov_nowpayments_email" autocomplete="off"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_nowpayments_password" string="Password" class="col-lg-4 o_light_label"/>
+                                <field name="krafikov_nowpayments_password" password="True" autocomplete="new-password"/>
+                            </div>
+                        </setting>
+                        <setting id="krafikov_nowpayments_environment" string="Keep the Secrets outside of Odoo"
+                                 help="Leave the three fields empty and set these environment variables on the server instead. They apply to all companies.">
+                            <div class="mt8 text-break">
+                                <code>KRAFIKOV_NOWPAYMENTS_API_KEY</code><br/>
+                                <code>KRAFIKOV_NOWPAYMENTS_EMAIL</code><br/>
+                                <code>KRAFIKOV_NOWPAYMENTS_PASSWORD</code>
+                            </div>
+                        </setting>
+                        <setting id="krafikov_nowpayments_test" string="Connection"
+                                 help="Save first. The test only logs in and reads the balance. It uses the real service, but sends no money.">
+                            <button name="action_krafikov_test_nowpayments" type="object" class="btn-secondary mt8"
+                                    string="Test Connection"/>
+                        </setting>
+                    </block>
+                    <block title="What to Set Up at NOWPayments" name="krafikov_nowpayments_setup"
+                           help="Without these steps in the dashboard of NOWPayments, live payouts are refused. The names of the menus there can change.">
+                        <setting string="1. Balance" help="Activate Custody and put in stablecoins. Payouts are made from this balance, in the same coin, and the network fee is added."/>
+                        <setting string="2. Address of Your Server" help="Settings, Whitelist: add the public IP address of this Odoo server. Requests from other addresses are refused."/>
+                        <setting string="3. Wallets of Your Vendors" help="Settings, Whitelist: add each wallet after you have verified it in Odoo. This is a second barrier that somebody with access to Odoo alone cannot pass. Do not switch it off."/>
+                        <setting string="4. Second Factor" help="Account settings, Two-step authentication: choose the app. A person enters its code for every payout. Never switch the second factor off for payouts, and never store its secret on this server."/>
+                    </block>
+                    <block title="Approval and Limits" name="krafikov_nowpayments_limits">
+                        <setting id="krafikov_payout_separate_approver" company_dependent="1"
+                                 help="The person who prepared a payout cannot approve it. Payout approvers are chosen in the access rights of the users.">
+                            <field name="krafikov_payout_separate_approver"/>
+                        </setting>
+                        <setting id="krafikov_payout_limits" string="Largest Amounts" company_dependent="1"
+                                 help="Payouts above a limit are refused, and no approver can override that. 0 means no limit.">
+                            <div class="row mt8">
+                                <label for="krafikov_payout_limit" string="One payout" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_payout_limit"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_payout_day_limit" string="Within 24 hours" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_payout_day_limit"/>
+                            </div>
+                        </setting>
+                        <setting id="krafikov_payout_quote" string="Quote" company_dependent="1"
+                                 help="NOWPayments says how many coins the bill is worth. If that is too far from the exchange rates in Odoo, the payout is stopped as an anomaly.">
+                            <div class="row mt8">
+                                <label for="krafikov_payout_max_deviation" string="Allowed deviation (%)" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_payout_max_deviation"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_payout_quote_minutes" string="Valid for (minutes)" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_payout_quote_minutes"/>
+                            </div>
+                        </setting>
+                        <setting id="krafikov_stablecoins" string="Coins and Networks"
+                                 help="Coins that can be chosen for a payout, with their codes at NOWPayments. Archive those you do not want to use.">
+                            <button name="%(krafikov_stablecoin_action)d" type="action" class="btn-link px-0" string="Manage coins"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'krafikov_account_bill_agent_nowpayments'}</field>
+    </record>
+
+    <menuitem id="krafikov_stablecoin_settings_root_menu" name="Stablecoin Payouts" parent="base.menu_administration"
+              groups="base.group_system" sequence="51">
+        <menuitem id="krafikov_stablecoin_settings_menu" action="res_config_settings_action" name="Provider and Limits" sequence="10"/>
+        <menuitem id="krafikov_stablecoin_menu" action="krafikov_stablecoin_action" sequence="20"/>
+    </menuitem>
+</odoo>

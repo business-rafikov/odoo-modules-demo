@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Codes from https://nowpayments.io/supported-coins -->
+    <record id="stablecoin_usdt_tron" model="krafikov.stablecoin">
+        <field name="sequence">1</field>
+        <field name="token">USDT</field>
+        <field name="network">tron</field>
+        <field name="code">usdttrc20</field>
+    </record>
+    <record id="stablecoin_usdt_ethereum" model="krafikov.stablecoin">
+        <field name="sequence">2</field>
+        <field name="token">USDT</field>
+        <field name="network">ethereum</field>
+        <field name="code">usdterc20</field>
+    </record>
+    <record id="stablecoin_usdt_bsc" model="krafikov.stablecoin">
+        <field name="sequence">3</field>
+        <field name="token">USDT</field>
+        <field name="network">bsc</field>
+        <field name="code">usdtbsc</field>
+    </record>
+    <record id="stablecoin_usdt_polygon" model="krafikov.stablecoin">
+        <field name="sequence">4</field>
+        <field name="token">USDT</field>
+        <field name="network">polygon</field>
+        <field name="code">usdtmatic</field>
+    </record>
+    <record id="stablecoin_usdt_solana" model="krafikov.stablecoin">
+        <field name="sequence">5</field>
+        <field name="token">USDT</field>
+        <field name="network">solana</field>
+        <field name="code">usdtsol</field>
+    </record>
+    <record id="stablecoin_usdc_ethereum" model="krafikov.stablecoin">
+        <field name="sequence">6</field>
+        <field name="token">USDC</field>
+        <field name="network">ethereum</field>
+        <field name="code">usdc</field>
+    </record>
+    <record id="stablecoin_usdc_polygon" model="krafikov.stablecoin">
+        <field name="sequence">7</field>
+        <field name="token">USDC</field>
+        <field name="network">polygon</field>
+        <field name="code">usdcmatic</field>
+    </record>
+    <record id="stablecoin_usdc_solana" model="krafikov.stablecoin">
+        <field name="sequence">8</field>
+        <field name="token">USDC</field>
+        <field name="network">solana</field>
+        <field name="code">usdcsol</field>
+    </record>
+</odoo>
