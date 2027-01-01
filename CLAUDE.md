@@ -14,5 +14,7 @@
 - Include in README.md a warning that the module was never tested in real life and that no AI testing was performed.
 - Preconfigure the basic Haiku model by default, for testing.
 - The connector for AI models must allow switching between external paid models and local models.
-- Do not test with real AI in this project now. Keep it for later, as the final step of the plan.
+- Test with the real Haiku model in this project, but only as the final step, after the user's final approval of all initial development steps. Until then, do not call real AI.
+- Perform all work in the main branch, in multiple commits. Do not create separate branches.
+- An approver may override serious (blocking) anomalies, with a written reason.
 - Wait for the user's final approval before starting the implementation.
