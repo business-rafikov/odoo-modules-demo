@@ -1,22 +1,39 @@
-# Task: An Odoo module with an AI agent that reads a supplier invoice, drafts the bill, flags anomalies and waits for a person to approve it. Use the free Community edition.
+# Project
 
-# Implementation details
+Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, flags anomalies and waits for a person to approve it. Free Community edition, Odoo 20.0 (the most recent stable version as of January 2027).
 
-- Check in advance whether Community edition supports all necessary features.
-- Check in advance whether such module has real use for businesses. Maybe Odoo has something builtin already?
-- Before starting anything provide a detailed implementation plan.
-- Use public official standards for all used technologies (Python, Javascript, XML, PostgreSQL, internal Odoo standards etc).
-- Build rich documentation in "/claude" folder.
-- Generate business-oriented README.md in the root with full index of documentation in "/claude".
-- Use the most recent stable version of Odoo (20.0 as of January 2027).
+- Agreed decisions: `claude/decisions/` (start with its `README.md`).
+- Plan: `claude/02-implementation-plan.md`. Progress and next steps: `claude/03-status.md`.
+
+# Rules
+
+## Way of working
+
+- Perform all work in the `main` branch, in multiple separate commits. Do not create branches or pull requests, even if the session tooling sets one up.
 - Save all instructions given by the user in chat to this file.
-- Generate a proprietary license for the code.
-- Include in README.md a warning that the module was never tested in real life and that no AI testing was performed.
-- Preconfigure the basic Haiku model by default, for testing.
-- The connector for AI models must allow switching between external paid models and local models.
-- Test with the real Haiku model in this project, but only as the final step, after the user's final approval of all initial development steps. Until then, do not call real AI.
-- Perform all work in the main branch, in multiple commits. Do not create separate branches.
-- Create three modules: AI connector, main bill module, purchase order add-on. Write our own AI connector.
-- An approver may override serious (blocking) anomalies, with a written reason.
-- Wait for the user's final approval before starting the implementation. (The repository and environment were renamed to `odoo-modules-demo`.)
-- Record everything agreed with the user in the repository. Current state: `claude/03-decisions-and-status.md`.
+- Record everything agreed with the user in `claude/decisions/`, and keep `claude/03-status.md` current.
+- The plan was approved and implementation started on 2027-01-01. Follow the phases of the plan; before a larger change of direction, present a plan and wait for approval.
+
+## Modules
+
+- Three modules in the repository root:
+  - `ai_model_connector`: our own AI connector, reusable, not specific to invoices.
+  - `account_bill_agent`: agent, anomalies, approval.
+  - `account_bill_agent_purchase`: purchase order add-on, installed automatically when Purchase is present.
+- Use only features of the Community edition, and check that they exist there. Do not rebuild what Odoo already has built in.
+- No bill read by the agent is posted without a person's approval. An approver may override serious (blocking) anomalies, with a written reason.
+
+## AI
+
+- The connector must allow switching between external paid models and local models. Never switch silently from one to the other.
+- Default model: the basic Haiku model (`claude-haiku-5-5`), for testing.
+- **Do not call real AI** until the user has given final approval of phases 1-7. The test with the real Haiku model is the last step. Until then, use the scripted provider and simulated servers.
+- Never put an API key in chat, code, logs or the repository.
+
+## Code and documentation
+
+- Use public official standards for all technologies (Python, JavaScript, XML, PostgreSQL, internal Odoo standards etc). Lint with the `ruff` configuration of Odoo 20.0.
+- Proprietary licence. Do not copy Odoo source code into the modules.
+- Build rich documentation in `claude/`, with all decisions in the subfolder `claude/decisions/`.
+- Keep `README.md` in the root business-oriented, with a full index of the documentation in `claude/`.
+- `README.md` must warn that the modules were never tested in real life and that no AI testing was performed. Update the warning only after the final AI test.

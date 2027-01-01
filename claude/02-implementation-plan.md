@@ -1,6 +1,6 @@
 # 2. Implementation plan
 
-Status: **proposed, waiting for the owner's final approval.** No module code exists yet. Background: [feasibility check](01-feasibility.md). Agreements and open points: [decisions and status](03-decisions-and-status.md).
+Status: **approved by the owner on 2027-01-01, in development.** Background: [feasibility check](01-feasibility.md). Agreements: [decisions](decisions/README.md). Progress: [status](03-status.md).
 
 ## What the user gets
 
