@@ -1,0 +1,803 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:cdaec240-3757-453d-91c9-c0fe43fc6402",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2027-01-01T08:53:41Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "krafikov-odoo-modules",
+      "name": "krafikov-odoo-modules",
+      "version": "20.0.1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "krafikov_account_bill_agent",
+      "name": "krafikov_account_bill_agent",
+      "version": "20.0.1.0.0",
+      "description": "AI agent that drafts vendor bills, flags anomalies and waits for a person to approve",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "krafikov_account_bill_agent_purchase",
+      "name": "krafikov_account_bill_agent_purchase",
+      "version": "20.0.1.0.0",
+      "description": "Compare the vendor bills read by the AI agent with purchase orders",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "krafikov_ai_model_connector",
+      "name": "krafikov_ai_model_connector",
+      "version": "20.0.1.0.0",
+      "description": "Connect Odoo to external or local AI models",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "pkg:github/odoo/odoo@20.0",
+      "name": "Odoo Community",
+      "version": "20.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "LGPL-3.0-only"
+        }
+      ],
+      "purl": "pkg:github/odoo/odoo@20.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-types@0.9.0",
+      "name": "annotated-types",
+      "version": "0.9.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.9.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/anthropic@2.25.0",
+      "name": "anthropic",
+      "version": "2.25.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/anthropic@2.25.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/anyio@4.17.0",
+      "name": "anyio",
+      "version": "4.17.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.17.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/docstring-parser@0.18.0",
+      "name": "docstring-parser",
+      "version": "0.18.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/docstring-parser@0.18.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "name": "h11",
+      "version": "0.16.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpcore2@2.3.0",
+      "name": "httpcore2",
+      "version": "2.3.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/httpcore2@2.3.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx2@2.3.0",
+      "name": "httpx2",
+      "version": "2.3.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/httpx2@2.3.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.6",
+      "name": "idna",
+      "version": "3.6",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.6",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jiter@0.21.0",
+      "name": "jiter",
+      "version": "0.21.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/jiter@0.21.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.46.2",
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-api@1.46.2",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.14.4",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pypdfium2@5.16.1",
+      "name": "pypdfium2",
+      "version": "5.16.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/pypdfium2@5.16.1",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sniffio@1.3.1",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/sniffio@1.3.1",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/truststore@0.10.5",
+      "name": "truststore",
+      "version": "0.10.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "added"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/chardet@5.2.0",
+      "name": "chardet",
+      "version": "5.2.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ],
+      "purl": "pkg:pypi/chardet@5.2.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/markupsafe@2.1.5",
+      "name": "markupsafe",
+      "version": "2.1.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/markupsafe@2.1.5",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@10.2.0",
+      "name": "pillow",
+      "version": "10.2.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "HPND"
+        }
+      ],
+      "purl": "pkg:pypi/pillow@10.2.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pypdf2@2.12.1",
+      "name": "pypdf2",
+      "version": "2.12.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/pypdf2@2.12.1",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-stdnum@1.19",
+      "name": "python-stdnum",
+      "version": "1.19",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ],
+      "purl": "pkg:pypi/python-stdnum@1.19",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/reportlab@4.1.0",
+      "name": "reportlab",
+      "version": "4.1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/reportlab@4.1.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.31.0",
+      "name": "requests",
+      "version": "2.31.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.31.0",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.0.7",
+      "name": "urllib3",
+      "version": "2.0.7",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/urllib3@2.0.7",
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "platform"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "krafikov-odoo-modules",
+      "dependsOn": [
+        "krafikov_account_bill_agent",
+        "krafikov_account_bill_agent_purchase",
+        "krafikov_ai_model_connector"
+      ]
+    },
+    {
+      "ref": "krafikov_account_bill_agent",
+      "dependsOn": [
+        "krafikov_ai_model_connector",
+        "pkg:github/odoo/odoo@20.0"
+      ]
+    },
+    {
+      "ref": "krafikov_account_bill_agent_purchase",
+      "dependsOn": [
+        "krafikov_account_bill_agent",
+        "pkg:github/odoo/odoo@20.0"
+      ]
+    },
+    {
+      "ref": "krafikov_ai_model_connector",
+      "dependsOn": [
+        "pkg:github/odoo/odoo@20.0",
+        "pkg:pypi/anthropic@2.25.0",
+        "pkg:pypi/pypdfium2@5.16.1"
+      ]
+    },
+    {
+      "ref": "pkg:github/odoo/odoo@20.0",
+      "dependsOn": [
+        "pkg:pypi/requests@2.31.0",
+        "pkg:pypi/pillow@10.2.0",
+        "pkg:pypi/pypdf2@2.12.1",
+        "pkg:pypi/reportlab@4.1.0",
+        "pkg:pypi/markupsafe@2.1.5",
+        "pkg:pypi/python-stdnum@1.19"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/annotated-types@0.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/anthropic@2.25.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.17.0",
+        "pkg:pypi/docstring-parser@0.18.0",
+        "pkg:pypi/httpx2@2.3.0",
+        "pkg:pypi/jiter@0.21.0",
+        "pkg:pypi/opentelemetry-api@1.46.2",
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/sniffio@1.3.1",
+        "pkg:pypi/truststore@0.10.5",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/anyio@4.17.0",
+      "dependsOn": [
+        "pkg:pypi/idna@3.6",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.11.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/chardet@5.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/docstring-parser@0.18.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/h11@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpcore2@2.3.0",
+      "dependsOn": [
+        "pkg:pypi/h11@0.16.0",
+        "pkg:pypi/truststore@0.10.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/httpx2@2.3.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.17.0",
+        "pkg:pypi/httpcore2@2.3.0",
+        "pkg:pypi/idna@3.6",
+        "pkg:pypi/truststore@0.10.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/idna@3.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jiter@0.21.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/markupsafe@2.1.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-api@1.46.2",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pillow@10.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic@2.14.4",
+      "dependsOn": [
+        "pkg:pypi/annotated-types@0.9.0",
+        "pkg:pypi/pydantic-core@2.50.5",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pydantic-core@2.50.5",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pypdf2@2.12.1",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pypdfium2@5.16.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-stdnum@1.19",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/reportlab@4.1.0",
+      "dependsOn": [
+        "pkg:pypi/chardet@5.2.0",
+        "pkg:pypi/pillow@10.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/requests@2.31.0",
+      "dependsOn": [
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/charset-normalizer@3.5.3",
+        "pkg:pypi/idna@3.6",
+        "pkg:pypi/urllib3@2.0.7"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/sniffio@1.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/truststore@0.10.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-inspection@0.4.5",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/urllib3@2.0.7",
+      "dependsOn": []
+    }
+  ]
+}

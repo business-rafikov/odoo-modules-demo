@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: **approved by the owner on 2027-01-01, in development.** Background: [feasibility check](feasibility.md). Agreements: [decisions](../decisions/README.md). Progress: [status](status.md).
+Status: **approved by the owner on 2027-01-01. Phases 1-7 are implemented, phase 8 waits for the owner.** This page is the plan as approved; where it differs from [architecture](../main/architecture.md) or the [anomaly reference](../main/anomalies.md), those are right. Background: [feasibility check](feasibility.md). Agreements: [decisions](../decisions/README.md). Progress: [status](status.md).
 
 ## What the user gets
 
@@ -152,17 +152,13 @@ Approval comes before AI on purpose: the safety rule is in place before anything
 
 | Area | Standard |
 |---|---|
-| Odoo | Official 20.0 coding guidelines; `ruff` with the configuration from Odoo's 20.0 branch |
+| Odoo | Official 20.0 coding guidelines; `ruff` with our own configuration and the one of Odoo's 20.0 branch |
 | Python | PEP 8, PEP 257, Python 3.12 or newer |
 | JavaScript | ECMAScript modules, OWL, Odoo's JavaScript guidelines |
 | XML | Well-formed XML 1.0; Odoo view inheritance and naming rules |
 | PostgreSQL | 16 or newer; the ORM first, otherwise parameterized `SQL()` objects |
 | Invoice fields and arithmetic | EN 16931, the European e-invoice standard |
 | Licence | Proprietary `LICENSE` file, with `Other proprietary` in the Odoo manifests. No Odoo source code is copied into the modules, because Odoo itself is LGPL-3 |
-
-## Documentation to be written
-
-Architecture, installation and configuration, user guide, anomaly reference, security and privacy, testing and evaluation, development guide.
 
 ## Costs, privacy and limits
 
@@ -171,7 +167,7 @@ Architecture, installation and configuration, user guide, anomaly reference, sec
 - **Privacy:** external providers receive the invoice. With a local model it stays on the company's own servers.
 - **Hosting:** needs a server where Python packages can be installed.
 - **Out of scope for version 1:** automatic payment, multi-level approval, customer invoices, provider interfaces beyond the two listed.
-- **Needed from the owner:** the copyright holder's name for the licence. An Anthropic API key is needed only for phase 8; it is never committed to the repository. Work is committed directly to `main`, in several small commits per phase.
+- **Needed from the owner:** an Anthropic API key, for phase 8; it is never committed to the repository. Work is committed directly to `main`, in several small commits per phase.
 
 ## Required README warning
 
