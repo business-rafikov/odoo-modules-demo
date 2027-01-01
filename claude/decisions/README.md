@@ -4,9 +4,10 @@ Everything agreed with the owner, one page per topic. Where a page and older tex
 
 | Page | Covers |
 |---|---|
-| [Product and modules](product-and-modules.md) | Odoo version and edition, the three modules, licence, README |
+| [Product and modules](product-and-modules.md) | Odoo version and edition, the four modules, licence, README |
 | [AI connector](ai-connector.md) | Own connector, providers, default model, real AI testing |
 | [Anomalies and approval](anomalies-and-approval.md) | Severities, overrides, what an approval covers |
+| [Stablecoin payouts](stablecoin-payouts.md) | NOWPayments, checks before a payout, no real payments in tests |
 | [Origin of code and libraries](code-origin-and-licences.md) | No foreign code, allowed licences |
 | [Languages](languages.md) | Languages of the invoices |
 | [Way of working](way-of-working.md) | Git, approvals by the owner, documentation |

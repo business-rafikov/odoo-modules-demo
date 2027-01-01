@@ -1,0 +1,19 @@
+# Decisions: stablecoin payouts
+
+| Decision | Source | Reason |
+|---|---|---|
+| An additional module pays bills in stablecoins via NOWPayments | owner | |
+| Checked before every payout: the wallet is new or changed since the last payment; the wallet on the invoice differs from the saved one; the bill looks like a duplicate of one already paid | owner | Transfers of stablecoins generally cannot be reversed |
+| **No tests with real payments.** The documentation says so prominently | owner | |
+| A separate settings page describes everything the payment provider needs | owner | |
+| All three checks block. An approver can accept them with a written reason | developer | Same rule as for bills. Also the first payment to a new wallet needs a decision |
+| The money goes only to the wallet saved and verified in Odoo, never to an address read from an invoice | developer | The AI or a forged invoice cannot choose the recipient |
+| A wallet is verified by entering the address once more, as received from the vendor in another way | developer | |
+| The checks run three times: when the payout is prepared, approved and confirmed | developer | Another payment can happen in between |
+| Simulation is the default mode. Copies of a database made with Odoo's neutralize function go back to it | developer | |
+| The code of the second factor is typed by a person each time. Its secret cannot be stored in Odoo | developer | Otherwise Odoo alone could send money |
+| The preparer cannot approve (can be switched off), and there are limits per payout and per 24 hours that no approver can override | developer | |
+| One payout pays what is left of one bill | developer | Keeps every payout traceable to one document |
+| A request whose answer got lost is never repeated. Odoo searches for it at NOWPayments, and a person decides | developer | NOWPayments warns of double payments |
+| The status is asked for every five minutes; there is no public address for messages from NOWPayments | developer | Less to attack |
+| The network fee is shown, but booked by hand | developer | Its treatment depends on the accounting of the company |

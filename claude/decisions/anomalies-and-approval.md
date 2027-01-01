@@ -7,6 +7,11 @@
 | Anomalies are separate database records linked to a bill, shown mainly on the bill | plan | |
 | Anomaly logic stays in the main module; it is extracted only if another module needs it | plan | |
 | An approval covers exactly what was seen; any change cancels it | plan | |
+| Bills are flagged automatically according to the amount and the severity of anomalies, with rules on the settings page of the bill agent | owner | |
+| "Amount" covers both meanings: the number of anomalies and the amount of the bill. Each rule can be switched off | developer | The instruction can be read both ways |
+| A flag (yellow, red) shows what to look at first. It never changes what blocks an approval | developer | Otherwise a change of a setting could weaken the approval |
+| Anomalies also cover wallet addresses on invoices | owner | Needed for [stablecoin payouts](stablecoin-payouts.md) |
+| Any wallet on an invoice that is not the verified one blocks the bill. Without any known wallet or bank account it is a warning | developer | Same rule as for bank accounts |
 | The same number or the same file blocks; only the same date and amount with another number warns | developer | A supplier may send two equal deliveries on one day |
 | A vendor without any verified bank account gives a warning, not a block | developer | Otherwise every new vendor would need an override |
 | Unapproved bills are skipped by scheduled posting | developer | Odoo would switch off their recurrence after one failure |

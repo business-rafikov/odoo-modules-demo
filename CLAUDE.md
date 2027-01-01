@@ -1,6 +1,6 @@
 # Project
 
-Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, flags anomalies and waits for a person to approve it. Free Community edition, Odoo 20.0 (the most recent stable version as of January 2027).
+Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, flags anomalies and waits for a person to approve it. An optional module pays bills in stablecoins. Free Community edition, Odoo 20.0 (the most recent stable version as of January 2027).
 
 - Agreed decisions: `claude/decisions/` (start with its `README.md`).
 - Plan: `claude/dev/implementation-plan.md`. Progress and next steps: `claude/dev/status.md`.
@@ -22,13 +22,25 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 ## Modules
 
-- Three modules in the repository root:
+- Four modules in the repository root:
   - `krafikov_ai_model_connector`: our own AI connector, reusable, not specific to invoices.
   - `krafikov_account_bill_agent`: agent, anomalies, approval.
   - `krafikov_account_bill_agent_purchase`: purchase order add-on, installed automatically when Purchase is present.
+  - `krafikov_account_bill_agent_nowpayments`: pays bills in stablecoins via NOWPayments. Installed only on purpose.
 - Author prefix: module names start with `krafikov_`, own models with `krafikov.`, and fields, methods and context keys added to Odoo's models with `krafikov_`.
 - Use only features of the Community edition, and check that they exist there. Do not rebuild what Odoo already has built in.
 - No bill read by the agent is posted without a person's approval. An approver may override serious (blocking) anomalies, with a written reason.
+
+- Each module has its own settings page:
+  - AI connector: model and all limits of AI usage.
+  - Bill agent: also flags bills automatically, according to the amount and the severity of anomalies.
+  - Stablecoin payouts: describes all settings the payment provider needs.
+
+## Stablecoin payouts
+
+- Transfers of stablecoins generally cannot be reversed. Before every payout, check at least: the wallet is new or changed since the last payment; the wallet on the invoice differs from the one saved for the supplier; the bill looks like a duplicate of one already paid.
+- Anomalies cover not only bank accounts but also wallet addresses and what belongs to them.
+- **Do not test with real payments, and never call the real NOWPayments service.** Use the simulation and the local fake server. The documentation must say prominently that no real payments were tested.
 
 ## AI
 
@@ -49,4 +61,5 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
   - `claude/decisions/`: all decisions.
 - When phases 1-7 are complete, create a Software Bill of Materials (SBOM), and keep it current afterwards.
 - Keep `README.md` in the root business-oriented, with a full index of the documentation in `claude/`.
-- `README.md` must warn that the modules were never tested in real life and that no AI testing was performed. Update the warning only after the final AI test.
+- `README.md` must highlight the anomaly detection for irreversible stablecoin payments, for a business audience, and the support of PDF and image invoices in the nine languages.
+- `README.md` must warn that the modules were never tested in real life, that no AI testing was performed, and that no real payments were tested. Update the part about AI only after the final AI test.
