@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="850" viewBox="0 0 960 850" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title id="title">States of a stablecoin payout</title>
+  <desc id="desc">A payout waits for approval, is requested at NOWPayments, waits for the security code, is being sent and is then sent. Refusals, unclear answers, failures and rejections lead to states of their own.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#495057"/></marker></defs>
+  <rect width="960" height="850" rx="10" fill="#FFFFFF"/>
+  <rect x="330" y="30" width="300" height="58" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+  <text x="480" y="64" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Posted bill and verified wallet</text>
+  <rect x="330" y="140" width="300" height="64" rx="8" fill="#FFF1DF" stroke="#C9720C" stroke-width="1.5"/>
+  <text x="480" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Waiting for approval</text>
+  <text x="480" y="188" text-anchor="middle" font-size="13.5" fill="#495057">quote and checks</text>
+  <rect x="330" y="300" width="300" height="64" rx="8" fill="#E7F0FB" stroke="#2F6DB5" stroke-width="1.5"/>
+  <text x="480" y="328" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Being requested</text>
+  <text x="480" y="348" text-anchor="middle" font-size="13.5" fill="#495057">stored before the request leaves</text>
+  <rect x="330" y="430" width="300" height="64" rx="8" fill="#FFF1DF" stroke="#C9720C" stroke-width="1.5"/>
+  <text x="480" y="458" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Waiting for the code</text>
+  <text x="480" y="478" text-anchor="middle" font-size="13.5" fill="#495057">answer compared with the approval</text>
+  <rect x="330" y="590" width="300" height="64" rx="8" fill="#E7F0FB" stroke="#2F6DB5" stroke-width="1.5"/>
+  <text x="480" y="618" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Being sent</text>
+  <text x="480" y="638" text-anchor="middle" font-size="13.5" fill="#495057">status asked every five minutes</text>
+  <rect x="330" y="720" width="300" height="64" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+  <text x="480" y="748" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Sent</text>
+  <text x="480" y="768" text-anchor="middle" font-size="13.5" fill="#495057">hash stored, payment of the bill entered</text>
+  <path d="M480.0 88V138" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="490.0" y="118" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">one person prepares</text>
+  <path d="M480.0 204V298" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="490.0" y="238" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">another person approves:</text>
+  <text x="490.0" y="256" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">limits and checks again</text>
+  <path d="M480.0 364V428" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="490.0" y="400" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">accepted</text>
+  <path d="M480.0 494V588" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="490.0" y="528" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">approver enters the code:</text>
+  <text x="490.0" y="546" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">checks and comparison again</text>
+  <path d="M480.0 654V718" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="490.0" y="690" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">finished</text>
+  <path d="M330 332H180V172H328" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="170" y="256" text-anchor="end" font-size="13.5" font-weight="400" fill="#495057">refused</text>
+  <rect x="700" y="294" width="230" height="76" rx="8" fill="#FCE9E9" stroke="#C0392B" stroke-width="1.5"/>
+  <text x="815" y="319" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Unclear</text>
+  <text x="815" y="339" text-anchor="middle" font-size="13.5" fill="#495057">searched at NOWPayments,</text>
+  <text x="815" y="357" text-anchor="middle" font-size="13.5" fill="#495057">never requested again</text>
+  <path d="M630 332H698" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="664" y="322" text-anchor="middle" font-size="12" font-weight="400" fill="#495057">no answer</text>
+  <path d="M815 370V462H632" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="825" y="420" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">found</text>
+  <rect x="700" y="140" width="230" height="64" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+  <text x="815" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Cancelled</text>
+  <text x="815" y="188" text-anchor="middle" font-size="13.5" fill="#495057">nothing was sent</text>
+  <path d="M815 294V206" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="825" y="246" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">not found</text>
+  <text x="825" y="263" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">after 2 hours</text>
+  <path d="M630 172H698" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="664" y="162" text-anchor="middle" font-size="12" font-weight="400" fill="#495057">cancel</text>
+  <rect x="700" y="584" width="230" height="76" rx="8" fill="#FCE9E9" stroke="#C0392B" stroke-width="1.5"/>
+  <text x="815" y="609" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Failed</text>
+  <text x="815" y="629" text-anchor="middle" font-size="13.5" fill="#495057">may still be sent,</text>
+  <text x="815" y="647" text-anchor="middle" font-size="13.5" fill="#495057">blocks a new payout</text>
+  <path d="M630 622H698" fill="none" stroke="#495057" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="30" y="584" width="230" height="76" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+  <text x="145" y="609" text-anchor="middle" font-size="16" font-weight="600" fill="#212529">Rejected</text>
+  <text x="145" y="629" text-anchor="middle" font-size="13.5" fill="#495057">nothing was sent,</text>
+  <text x="145" y="647" text-anchor="middle" font-size="13.5" fill="#495057">a new payout is possible</text>
+  <path d="M330 622H262" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M330 462H145V582" fill="none" stroke="#495057" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="155" y="518" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">no code within an hour</text>
+  <rect x="30" y="814" width="16" height="16" rx="3" fill="#FFF1DF" stroke="#C9720C" stroke-width="1.5"/>
+  <text x="53" y="827" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">Waits for people</text>
+  <rect x="175" y="814" width="16" height="16" rx="3" fill="#E7F0FB" stroke="#2F6DB5" stroke-width="1.5"/>
+  <text x="198" y="827" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">At NOWPayments</text>
+  <rect x="325" y="814" width="16" height="16" rx="3" fill="#FCE9E9" stroke="#C0392B" stroke-width="1.5"/>
+  <text x="348" y="827" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">Needs attention</text>
+  <rect x="470" y="814" width="16" height="16" rx="3" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+  <text x="493" y="827" text-anchor="start" font-size="13.5" font-weight="400" fill="#495057">Start or end</text>
+</svg>

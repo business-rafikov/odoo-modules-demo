@@ -8,3 +8,4 @@
 | Everything agreed is recorded in `claude/decisions/`, rich documentation in `claude/` | owner |
 | Documentation in standard folders: `claude/main/` for all main parts, `claude/dev/` for development, `claude/decisions/`. No numeric prefixes in file names | owner |
 | Every fact stands in a single place, and other pages link to it. Exceptions: `README.md` is a summary for business readers, warnings are repeated where they matter, and decisions say what was agreed and why | owner for the rule, developer for the exceptions |
+| Diagrams are images, not text | owner. SVG was chosen by the developer: sharp at every size, and its text can be edited |

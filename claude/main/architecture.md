@@ -2,32 +2,13 @@
 
 ## Flow
 
-```
-Upload or email
-   -> Odoo's import framework            electronic invoices win: they are exact and free
-   -> check "waiting" on the draft bill    the upload returns at once
-   -> background job
-        -> AI model <-> read-only tools  until the model hands in a proposal, see "AI"
-        -> validation of the proposal
-        -> draft bill is filled in
-        -> checks -> anomalies
-   -> approver: accept anomalies with a reason, approve or reject
-   -> Odoo posts the bill only if the approval is valid
-```
+![From the document to the posted bill](images/flow.svg)
 
 The part with the model is described in [AI](ai.md). Without the agent, the flow begins at "checks", for the bills chosen in the [settings](installation.md#bill-checks).
 
 ## Modules
 
-```
-krafikov_ai_model_connector     krafikov_account_vendor_wallet
-             \                     /                      \
-              \     krafikov_account_bill_check   krafikov_account_bill_nowpayments
-               \         /              :                     :
-          krafikov_account_bill_agent   :                     :
-                        :               :                     :
-                 connecting modules, installed by Odoo when both sides are present
-```
+![The modules and what each needs](images/modules.svg)
 
 | Module | Depends on | Purpose |
 |---|---|---|
@@ -66,20 +47,8 @@ Earlier checks of a bill stay as history. Only the latest one counts for the app
 
 ## Stablecoin payouts
 
-```
-posted bill + verified wallet
-   -> waiting for approval     quote, checks
-   -> approve                  other person, limits, checks again
-   -> being requested          stored in the database before the request leaves
-        -> refused             back to waiting for approval
-        -> no clear answer     unclear: searched at NOWPayments, never requested again
-   -> waiting for the code     answer compared with the approval
-   -> code entered             checks again, state at NOWPayments compared again
-   -> being sent               status asked every five minutes
-   -> sent                     hash stored, payment of the bill entered
-```
+![States of a stablecoin payout](images/payout-states.svg)
 
-- "Failed" is not final at NOWPayments, so it blocks a new payout. Only "finished" and "rejected" are final.
 - The simulation replaces the client of NOWPayments and uses no network. Its payouts do not count as earlier payments for live ones.
 - Payouts are written only by their own methods. Users have no write access, and payouts cannot be deleted.
 - Approvals of one company wait for each other, so that two duplicates cannot pass at the same moment.
