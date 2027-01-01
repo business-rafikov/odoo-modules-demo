@@ -18,5 +18,5 @@
 | The preparer cannot approve (can be switched off), and there are limits per payout and per 24 hours that no approver can override | developer | |
 | One payout pays what is left of one bill | developer | Keeps every payout traceable to one document |
 | A request whose answer got lost is never repeated. Odoo searches for it at NOWPayments, and a person decides | developer | NOWPayments warns of double payments |
-| The status is asked for every five minutes; there is no public address for messages from NOWPayments | developer | Less to attack |
+| A scheduled job asks for the status. The webhook of NOWPayments is not used | owner, proposed by the developer | It could not replace the job, and would need a public address. [Comparison](../main/architecture.md#how-odoo-learns-the-status) |
 | The network fee is shown, but booked by hand | developer | Its treatment depends on the accounting of the company |

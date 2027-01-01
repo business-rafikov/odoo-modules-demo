@@ -42,6 +42,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 - Transfers of stablecoins generally cannot be reversed. Before every payout, check at least: the wallet is new or changed since the last payment; the wallet on the invoice differs from the one saved for the supplier; the bill looks like a duplicate of one already paid.
 - Anomalies cover not only bank accounts but also wallet addresses and what belongs to them.
+- The status of payouts is asked for by a scheduled job. Do not add the webhook of NOWPayments.
 - **Do not test with real payments, and never call the real NOWPayments service.** Use the simulation and the local fake server. The documentation must say prominently that no real payments were tested.
 
 ## AI

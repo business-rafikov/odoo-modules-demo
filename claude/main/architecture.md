@@ -55,3 +55,29 @@ Earlier checks of a bill stay as history. Only the latest one counts for the app
 - The simulation replaces the client of NOWPayments and uses no network. Its payouts do not count as earlier payments for live ones.
 - Payouts are written only by their own methods. Users have no write access, and payouts cannot be deleted.
 - Approvals of one company wait for each other, so that two duplicates cannot pass at the same moment.
+
+### How Odoo learns the status
+
+The scheduled job *Stablecoin payouts: update their status* asks NOWPayments every 5 minutes, and about a minute after a payout was requested. It never starts, approves or repeats a payment. If no payout is open, it contacts nobody.
+
+| The payout is | The job |
+|---|---|
+| Waiting for the code, being sent, or failed | Asks for the status. Failed ones are included because NOWPayments may still send them |
+| Unclear, because the answer to the request got lost | Searches for it at NOWPayments |
+| "Being requested" for more than 10 minutes, for example after a restart of the server | Marks it as unclear and warns not to pay in another way |
+| Finished | Stores the transaction and enters the payment of the bill. If that is not possible, it asks to register it by hand. In the simulation, the bill stays unpaid |
+
+*Update Status* on a payout does the same at once.
+
+NOWPayments can also report each change of status to a public address, a webhook that it calls IPN (`ipn_callback_url`). We do not use it:
+
+| | Scheduled job | Webhook in addition |
+|---|---|---|
+| Status appears in Odoo | Within about 5 minutes | Usually within seconds. The transfer itself is not faster |
+| Odoo must be reachable from the internet | No | Yes |
+| To set up | Nothing | One more secret key, and rules in the firewall |
+| Risk | No public address for payouts | Anybody can send forged messages to the address |
+
+A webhook could not replace the job. After an error, NOWPayments repeats a message only a limited number of times, so a payout could stay "being sent" for ever. And a payout whose request got no answer must be searched for.
+
+If a webhook is ever added, its message may only be a signal to ask NOWPayments for the status. Its content must never be trusted.

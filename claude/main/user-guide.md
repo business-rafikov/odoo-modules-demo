@@ -54,7 +54,7 @@ A verified wallet cannot be changed. For a new address, add a new wallet and arc
 
 | You see | Do this |
 |---|---|
-| Unclear | The answer of NOWPayments got lost. Do not pay in another way. Odoo searches for the payout. If it is not found after two hours, a payout approver can cancel it |
+| Unclear | The answer of NOWPayments got lost. Do not pay in another way. Odoo [searches for the payout](architecture.md#how-odoo-learns-the-status). If it is not found after two hours, a payout approver can cancel it |
 | Failed, may still be sent | Do not pay again. Ask the support of NOWPayments |
 | Rejected by NOWPayments | Nothing was sent. You can prepare a new payout |
 | "The code was not accepted" | Try again, at most five times. Without a code, NOWPayments rejects the payout after an hour |
