@@ -8,4 +8,5 @@
 - Use public official standards for all used technologies (Python, Javascript, XML, PostgreSQL, internal Odoo standards etc).
 - Build rich documentation in "/claude" folder.
 - Generate business-oriented README.md in the root with full index of documentation in "/claude".
-
+- Use the most recent stable version of Odoo (20.0 as of January 2027).
+- Save all instructions given by the user in chat to this file.
