@@ -9,7 +9,7 @@
 | Each module with settings has its own settings page: AI connector, vendor wallets, bill checks, bill agent, stablecoin payouts | owner | |
 | The comparison with purchase orders installs itself when Purchase is present. It reports differences and reuses Odoo's own order linking | plan | |
 | Proprietary licence, with the text supplied by the owner in `LICENSE`; manifests say `Other proprietary` | owner | Compatible with Odoo Community, see below |
-| Business-oriented `README.md` with an index of `/claude` and a warning that nothing was tested in real life or with real AI | owner | |
+| Business-oriented `README.md` with an index of `/claude` and a warning about what was not tested in real life, with real AI and with real payments | owner | |
 | The first part of `README.md` presents all modules as a single product, with one list of problems from wrong invoices and irreversible payments. A later part explains the separate installation | owner | |
 | Each image is shown only once in the documentation | owner | |
 | Everything for demo data is in the folder `demo/` of its module | owner | Separate from the code that customers use |

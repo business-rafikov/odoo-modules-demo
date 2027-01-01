@@ -11,5 +11,5 @@
 | Budgets count tokens, not money, and a task that has begun is finished | developer, agreed with the owner | Prices differ and change. Stopping a task would waste what was already paid |
 | The AI model itself recognises PDF and image invoices; there is no separate OCR program. [Details](../main/ai.md#how-documents-are-read) | developer | Confirmed to the owner on request |
 | The agent loop runs inside Odoo, not on a hosted agent service | plan | A hosted agent would have to be set up in every customer's account |
-| Real AI is called only in the last phase, after the owner has approved all earlier phases | owner | |
+| Real AI is called only in the last phase, after the owner has approved all earlier phases. Approved and done on 2027-01-01 | owner | |
 | PDF pages are drawn with PDFium (`pypdfium2`, permissive licence) | developer | The text inside Arabic, Myanmar and Tamil PDFs comes out damaged, so models without PDF support must see the page |

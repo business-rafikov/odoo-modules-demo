@@ -11,11 +11,11 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 | Hourly, daily and monthly AI budgets (2027-01-01) | Done |
 | General functions in `krafikov_common` (2027-01-01) | Done |
 | Legal, quality and security checks in rounds (2027-01-01) | [Done](testing.md#legal-quality-and-security-checks) |
-| 8: test with real AI | Prepared and approved on 2027-01-01, **not run yet** |
+| 8: test with real AI | Done on 2027-01-01: [results](testing.md#results-of-2027-01-01) |
 
 ## Waiting for the owner
 
-Storing the API key as a secret on GitHub and starting the [test with real AI](testing.md#phase-8-test-with-real-ai).
+A decision whether to improve what the [test with real AI](testing.md#results-of-2027-01-01) showed.
 
 What was and was not tested is in [testing](testing.md).
 

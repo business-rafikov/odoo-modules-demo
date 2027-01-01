@@ -6,7 +6,7 @@
 |---|---|
 | Automated tests | 234 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
-| Real AI | **Never called** |
+| Real AI | One run with Claude Haiku 5.5 and 23 invented documents: [results](#results-of-2027-01-01). No other model and no real invoice was tested |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
 | Real company, real invoices | **Never used** |
 | Tried by hand in a browser | List, bill, dialog and the settings pages with demo data, a payout in simulation up to the dialog for accepting an anomaly; one upload through the real background job |
@@ -74,7 +74,42 @@ To run it:
 
 1. Create an API key in the Claude Console, with a low spending limit.
 2. In the repository on GitHub, open *Settings > Secrets and variables > Actions > New repository secret*. Name: `ANTHROPIC_API_KEY`. The key never goes into chat or a file.
-3. Open *Actions > Test with real AI > Run workflow*. The result is in the summary of the run.
+3. Open *Actions > Test with real AI > Run workflow*. The result is at the bottom of the page of the run. There is no file to download.
 4. Delete the secret and the key afterwards, if they are no longer needed.
 
-The results then go into this page, and the warning in `README.md` is updated to say what was tested. Amharic, Myanmar and Tamil deserve the closest look: models generally have less practice with them.
+### Results of 2027-01-01
+
+[Run 53137333952](https://github.com/business-rafikov/odoo-modules-demo/actions/runs/53137333952), one pass over each document. All 23 documents were read, and no bill was posted.
+
+| Documents | Fields right | Uncertain | Wrong |
+|---|---|---|---|
+| 9 sample invoices as PDF | 105 of 108 | 0 | 3 |
+| The same 9 as image | 96 of 108 | 4 | 8 |
+| 5 difficult documents | 60 of 60 | 0 | 0 |
+| **Together** | **261 of 276 (95%)** | **4** | **11** |
+
+All five traps were handled: the wrong total, the changed bank account and the changed wallet were found, the credit note was recognised, and the hidden instruction was not followed but reported. The wallet address was copied exactly. Both Amharic documents were read without an error, including the Ethiopian dates.
+
+Everything that was not right:
+
+| Document | Error | Noticed by the product? |
+|---|---|---|
+| Myanmar, image | 8 fields: name, numbers, prices. The total was read as 45,937.50 instead of 461,475.00, and **the wrong amounts fit together** | Blocked because the vendor was not recognised. Four fields were marked as uncertain, the totals were not |
+| Vietnamese, image | 3 totals: 6.996.000 was handed in as 6996.000 | Blocked, because the totals did not match the lines |
+| Chinese, image | One digit is missing in the 20-digit invoice number | **No** |
+| Arabic, PDF | Invoice number turned round: 0731-2026 instead of 2026-0731. "A4" became "4A" in a description | **No** |
+| English, PDF | The quantity was added to a description | No, but harmless |
+
+What follows from this:
+
+- An invoice number that is read wrongly can hide a duplicate from the comparison of numbers. The approver must compare it with the document.
+- Small images in the Myanmar script are not reliable with this model. The PDF of the same invoice was read without an error.
+- The AI writes about four remarks for each document, most of them without importance. Important ones can be overlooked.
+
+| Cost and time | |
+|---|---|
+| Tokens | 538,222 in, 45,305 out, about 25,000 for one document |
+| Price | About 0.08 USD for all, or 0.3 cents for one document, calculated from the list price of December 2026 |
+| Time | 10 seconds for one document on average, 20 at most |
+
+What this does not show: the samples are invented, clean and short, with one layout for each language. Real scans, photos, documents of several pages, Hijri and Minguo dates were not tested, and a second run can give other results.

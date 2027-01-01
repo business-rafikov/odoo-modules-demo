@@ -86,5 +86,5 @@ Each check stores the model, the steps (which tool was asked for what, and wheth
 
 ## Cost and quality
 
-- **Cost:** not measured. A rough estimate is well under $0.01 per invoice with the default model. Local models have no usage fee, but need suitable hardware.
-- **Quality:** not measured. Smaller and local models may misread more, especially scans. See [testing](../dev/testing.md) for what was tested and how real AI will be tested.
+- **Cost:** well under $0.01 for one short invoice with the default model ([measured](../dev/testing.md#results-of-2027-01-01)). Long documents cost more. Local models have no usage fee, but need suitable hardware.
+- **Quality:** measured once for the default model, with invented documents: [results](../dev/testing.md#results-of-2027-01-01). Other models were not tested. Smaller and local ones may misread more, especially scans.

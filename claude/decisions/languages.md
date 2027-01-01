@@ -12,4 +12,4 @@ Invoices arrive as PDF or image in English, Portuguese, Russian, Arabic, Amharic
 | Ethiopian, Hijri and Minguo dates are converted by a calculation, not by the AI, and the approver is told | developer | Models are unreliable at this. |
 | A name in another script never confirms a vendor by itself; the VAT number or bank account must match, or a person decides | developer | Transliterations are ambiguous, and a wrong vendor means a wrong payment |
 
-How well a model reads each language is only known after the [test with real AI](../dev/testing.md#phase-8-test-with-real-ai).
+How well a model read each language: [results](../dev/testing.md#results-of-2027-01-01).
