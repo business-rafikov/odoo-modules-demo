@@ -12,7 +12,7 @@
                     <block title="Verification" name="krafikov_vendor_wallet"
                            help="A wallet counts only after a person has confirmed it with the vendor. Who may do that is chosen in the access rights of the users (Wallet Verifier).">
                         <setting id="krafikov_wallet_separate_verifier" company_dependent="1"
-                                 help="The person who entered a wallet cannot verify it. Switch this off only if one person does the whole accounting.">
+                                 help="The person who entered or last changed a wallet cannot verify it. For vendors shared by several companies, it is enough if one of them wants this. Switch this off only if one person does the whole accounting.">
                             <field name="krafikov_wallet_separate_verifier"/>
                         </setting>
                     </block>

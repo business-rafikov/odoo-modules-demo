@@ -104,9 +104,32 @@ class TestVendorWallets(TransactionCase):
         })
         with self.assertRaises(UserError):
             own._verify(self.other_address, "Called")
-        self.env.company.krafikov_wallet_separate_verifier = False
+        self.env['res.company'].search([]).krafikov_wallet_separate_verifier = False
         own._verify(self.other_address, "Called")
         self.assertRecordValues(own, [{'verified': True, 'verified_by_id': self.verifier.id}])
+
+    def test_changing_a_wallet_counts_as_entering_it(self):
+        wallet = self.wallet(verified=False)
+        self.assertEqual(wallet.entered_by_id, self.env.user)
+        own = wallet.with_user(self.verifier)
+        own.address = self.other_address
+        self.assertEqual(wallet.entered_by_id, self.verifier)
+        with self.assertRaises(UserError):
+            own._verify(self.other_address, "Called")
+        with self.assertRaises(AccessError):
+            own.entered_by_id = self.clerk
+
+    def test_strictest_company_counts(self):
+        lax = self.env['res.company'].create({'name': "Lax", 'krafikov_wallet_separate_verifier': False})
+        self.verifier.company_ids |= lax
+        own = self.env['krafikov.partner.wallet'].with_user(self.verifier).with_company(lax).create({
+            'partner_id': self.vendor.id, 'network': 'tron', 'address': self.address,
+        })
+        with self.assertRaises(UserError):
+            own._verify(self.address, "Called")
+        self.vendor.company_id = lax
+        own._verify(self.address, "Called")
+        self.assertTrue(own.verified)
 
     def test_verified_wallet_cannot_be_changed(self):
         wallet = self.wallet().with_user(self.clerk)

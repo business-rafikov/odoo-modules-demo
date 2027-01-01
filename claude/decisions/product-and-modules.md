@@ -37,7 +37,7 @@ Other choices:
 - The names of connecting modules end in `_link` (owner). It means: installs itself, nothing to do.
 - A connecting module is only for code that needs both sides, such as Odoo's Purchase app. Where one module only needs to ask another something, `krafikov_account_bill` has a method with an empty answer, and the module that knows the answer extends it. That replaced the connecting module of agent and payouts (owner).
 - The right to verify wallets is separate (*Wallet Verifier*). Bill approvers and payout approvers have it too.
-- By default, the person who entered a wallet cannot verify it. This is a setting of the vendor wallets.
+- By default, the person who entered or last changed a wallet cannot verify it. This is a setting of the vendor wallets.
 
 ## Licence and Odoo
 

@@ -9,6 +9,8 @@ from odoo.addons.krafikov_account_vendor_wallet.lib.wallets import (
 )
 
 PROTECTED_FIELDS = frozenset({'verified', 'verified_by_id', 'verified_on', 'verification_note'})
+# Only code sets these fields.
+INTERNAL_FIELDS = PROTECTED_FIELDS | {'entered_by_id'}
 IDENTITY_FIELDS = frozenset({'partner_id', 'network', 'address', 'memo'})
 
 
@@ -32,6 +34,9 @@ class KrafikovPartnerWallet(models.Model):
     address_key = fields.Char(compute='_compute_address_key', store=True, index=True)
     memo = fields.Char(string="Memo or Tag", help="Only if the vendor asks for one, for example for an account at an exchange.")
     active = fields.Boolean(default=True)
+    entered_by_id = fields.Many2one(
+        'res.users', readonly=True, copy=False, help="The person who entered or last changed the wallet.",
+    )
     verified = fields.Boolean(readonly=True, copy=False)
     verified_by_id = fields.Many2one('res.users', readonly=True, copy=False)
     verified_on = fields.Datetime(readonly=True, copy=False)
@@ -78,13 +83,13 @@ class KrafikovPartnerWallet(models.Model):
     def _check_protected(self, vals_list):
         names = {name for vals in vals_list for name in vals}
         names |= {key.removeprefix('default_') for key in self.env.context if key.startswith('default_')}
-        if not self.env.su and names & PROTECTED_FIELDS:
+        if not self.env.su and names & INTERNAL_FIELDS:
             raise AccessError(self.env._("A wallet can only be verified with the button."))
 
     @api.model_create_multi
     def create(self, vals_list):
         self._check_protected(vals_list)
-        wallets = super().create([self._clean_values(vals) for vals in vals_list])
+        wallets = super().create([{**self._clean_values(vals), 'entered_by_id': self.env.uid} for vals in vals_list])
         for wallet in wallets:
             wallet._log(self.env._("Wallet added, not verified yet: %s", wallet.display_name))
         return wallets
@@ -92,13 +97,15 @@ class KrafikovPartnerWallet(models.Model):
     def write(self, vals):
         self._check_protected([vals])
         vals = self._clean_values(vals)
-        if vals.keys() & IDENTITY_FIELDS and any(
-            wallet.verified and any(
-                (wallet[name].id if name == 'partner_id' else wallet[name]) != vals[name]
-                for name in vals.keys() & IDENTITY_FIELDS
-            ) for wallet in self
-        ):
+        edited = self.filtered(lambda wallet: any(
+            (wallet[name].id if name == 'partner_id' else wallet[name]) != vals[name]
+            for name in vals.keys() & IDENTITY_FIELDS
+        ))
+        if any(wallet.verified for wallet in edited):
             raise UserError(self.env._("A verified wallet cannot be changed. Archive it and add the new one."))
+        if edited:
+            # Whoever changes an address has entered it, and must not verify it.
+            super(KrafikovPartnerWallet, edited).write({'entered_by_id': self.env.uid})
         if 'active' in vals:
             changed = self.filtered(lambda wallet: wallet.active != vals['active'])
             # A wallet that was given up must be confirmed again before it is used again.
@@ -122,6 +129,12 @@ class KrafikovPartnerWallet(models.Model):
     # Verification
     # -------------------------------------------------------------------------
 
+    def _needs_separate_verifier(self):
+        """Apply the strictest setting of all companies that can pay this vendor, whichever one the user is in."""
+        vendor = self.sudo().partner_id
+        companies = vendor.company_id or self.env['res.company'].sudo().search([])
+        return any(companies.mapped('krafikov_wallet_separate_verifier'))
+
     def _check_can_verify(self):
         self.ensure_one()
         self.check_access('write')
@@ -130,7 +143,8 @@ class KrafikovPartnerWallet(models.Model):
             'krafikov_account_vendor_wallet.group_wallet_verifier',
         ):
             raise AccessError(self.env._("Only a wallet verifier can verify a wallet."))
-        if self.env.company.krafikov_wallet_separate_verifier and self.sudo().create_uid == self.env.user:
+        entered_by = self.sudo().entered_by_id or self.sudo().create_uid
+        if entered_by == self.env.user and self._needs_separate_verifier():
             raise UserError(self.env._("You entered this wallet. Another person must verify it."))
         if self.verified or not self.active:
             raise UserError(self.env._("This wallet is not waiting for a verification."))
