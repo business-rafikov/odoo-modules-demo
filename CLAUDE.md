@@ -17,15 +17,17 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 ## Modules
 
 - Three modules in the repository root:
-  - `ai_model_connector`: our own AI connector, reusable, not specific to invoices.
-  - `account_bill_agent`: agent, anomalies, approval.
-  - `account_bill_agent_purchase`: purchase order add-on, installed automatically when Purchase is present.
+  - `krafikov_ai_model_connector`: our own AI connector, reusable, not specific to invoices.
+  - `krafikov_account_bill_agent`: agent, anomalies, approval.
+  - `krafikov_account_bill_agent_purchase`: purchase order add-on, installed automatically when Purchase is present.
+- Author prefix: module names start with `krafikov_`, own models with `krafikov.`, and fields, methods and context keys added to Odoo's models with `krafikov_`.
 - Use only features of the Community edition, and check that they exist there. Do not rebuild what Odoo already has built in.
 - No bill read by the agent is posted without a person's approval. An approver may override serious (blocking) anomalies, with a written reason.
 
 ## AI
 
 - The connector must allow switching between external paid models and local models. Never switch silently from one to the other.
+- All limits of AI usage must be configurable in the user interface of the AI connector module, on its own settings page.
 - Default model: the basic Haiku model (`claude-haiku-5-5`), for testing.
 - **Do not call real AI** until the user has given final approval of phases 1-7. The test with the real Haiku model is the last step. Until then, use the scripted provider and simulated servers.
 - Never put an API key in chat, code, logs or the repository.

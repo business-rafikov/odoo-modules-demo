@@ -26,7 +26,7 @@ Status: **approved by the owner on 2027-01-01, in development.** Background: [fe
 ```
 Upload / email
    -> account.move._get_edi_decoder()   ranked below every e-invoice format
-   -> bill.agent.run (queued)           the upload returns at once
+   -> krafikov.bill.agent.run (queued)           the upload returns at once
    -> ir.cron worker
         -> agent loop <-> read-only tools
         -> validated proposal -> draft bill
@@ -38,11 +38,11 @@ Upload / email
 
 | Module | Depends on | Purpose |
 |---|---|---|
-| `ai_model_connector` | `base_setup` | Connects to external or local AI models; not specific to invoices, so other modules can reuse it |
-| `account_bill_agent` | `ai_model_connector`, `account` | Agent, anomalies, approval |
-| `account_bill_agent_purchase` | `account_bill_agent`, `purchase`; installs automatically when both are present | Reports price, quantity and already-billed differences. Reuses the bill-to-order linking that Community already has |
+| `krafikov_ai_model_connector` | `base_setup` | Connects to external or local AI models; not specific to invoices, so other modules can reuse it |
+| `krafikov_account_bill_agent` | `krafikov_ai_model_connector`, `account` | Agent, anomalies, approval |
+| `krafikov_account_bill_agent_purchase` | `krafikov_account_bill_agent`, `purchase`; installs automatically when both are present | Reports price, quantity and already-billed differences. Reuses the bill-to-order linking that Community already has |
 
-All three are part of this project and this repository; none is included in Odoo. Customers install `account_bill_agent`; Odoo adds the connector by itself.
+All three are part of this project and this repository; none is included in Odoo. Customers install `krafikov_account_bill_agent`; Odoo adds the connector by itself.
 
 Anomalies stay in the main module because most of their logic is about bills. The general part is kept apart from the bill rules in the code, so that it can be extracted later if another module needs it.
 
@@ -58,8 +58,8 @@ The purchase add-on is separate because an Odoo dependency is mandatory. If the 
 
 | Model | Contents |
 |---|---|
-| `bill.agent.run` | Bill, source file, state (queued, running, done, failed), proposal, tool log, model, tokens, error |
-| `bill.agent.anomaly` | Run, rule code, severity, explanation, evidence, source (rule or AI), resolution and reason |
+| `krafikov.bill.agent.run` | Bill, source file, state (queued, running, done, failed), proposal, tool log, model, tokens, error |
+| `krafikov.bill.agent.anomaly` | Run, rule code, severity, explanation, evidence, source (rule or AI), resolution and reason |
 | `account.move` (extended) | Approval state, approver, time, fingerprint, links to runs and anomalies |
 
 ### Agent
@@ -72,7 +72,7 @@ The purchase add-on is separate because an Odoo dependency is mandatory. If the 
 
 ### AI connector
 
-Lives in `ai_model_connector`. The agent talks to one internal interface. An administrator chooses the provider and model in the settings, per company, without code changes.
+Lives in `krafikov_ai_model_connector`. The agent talks to one internal interface. An administrator chooses the provider and model in the settings, per company, without code changes.
 
 | Provider | For | How |
 |---|---|---|
@@ -96,7 +96,7 @@ The anomaly records are the single source. Everything else displays or refers to
 | Chatter, internal note | One summary per run, and each approval, rejection or override with its reason | Permanent history |
 | Activity for the approver | One "Approve vendor bill" task per bill | Notification without one message per anomaly |
 
-An anomaly is its own database record (`bill.agent.anomaly`) linked to one bill; a bill can have any number of them. Each run adds new records. Records from earlier runs stay as history, and only those from the latest run count for approval.
+An anomaly is its own database record (`krafikov.bill.agent.anomaly`) linked to one bill; a bill can have any number of them. Each run adds new records. Records from earlier runs stay as history, and only those from the latest run count for approval.
 
 Anomalies are never written into the bill's own notes or lines, and they are internal only: a vendor with portal access must not see them.
 

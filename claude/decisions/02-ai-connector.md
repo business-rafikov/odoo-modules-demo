@@ -6,5 +6,7 @@
 | It switches between external paid models and local models | owner | |
 | Default model: the basic Haiku model (Claude Haiku 5.5, `claude-haiku-5-5`) | owner | For testing |
 | No silent switching: a failing local model never causes an invoice to be sent to an external service | plan | Privacy |
+| All limits of AI usage are configurable on a settings page of the connector: per company for a task, per connection for a single answer | owner |  |
+| The AI model itself recognises PDF and image invoices; there is no separate OCR program. Models that cannot open PDF files receive the text or the page images | developer | Confirmed to the owner on request |
 | The agent loop runs inside Odoo, not on a hosted agent service | plan | A hosted agent would have to be set up in every customer's account |
 | Real AI is called only in the last phase, after the owner has approved all earlier phases | owner | |
