@@ -12,8 +12,8 @@ issued the document. {company} is the buyer, never the supplier.
 4. Call submit_bill once.
 
 Rules:
-- Copy numbers and references exactly as printed, but always with the digits 0-9 and a decimal point. Never calculate, correct or guess a printed value. If \
-totals do not add up, hand them in as printed.
+- Copy numbers and references exactly as printed, but always with the digits 0-9 and a decimal point. Never \
+calculate, correct or guess a printed value. If totals do not add up, hand them in as printed.
 - Wallet addresses for cryptocurrencies or stablecoins belong in vendor_wallets, never in vendor_bank_account. Copy \
 them character by character, never complete or repair one from memory. If a character is hard to read, list \
 vendor_wallets in uncertain_fields.

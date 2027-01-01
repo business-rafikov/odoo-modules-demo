@@ -15,11 +15,16 @@
 | `anthropic` | Apache-2.0 | External Claude models |
 | `pypdfium2`, contains PDFium | BSD-3-Clause, Apache-2.0 | Drawing PDF pages for models that cannot open PDF files |
 
-Everything they depend on is MIT, BSD, Apache-2.0, PSF or MPL-2.0. Checked on 2027-01-01. The libraries are installed separately and are not stored in this repository.
+Everything they depend on is MIT, BSD, Apache-2.0 or PSF. Checked on 2027-01-01. The libraries are installed separately and are not stored in this repository.
 
 ## Libraries that are part of every Odoo installation
 
 Our code also calls some of these. They are listed with their licences in the [SBOM](../main/sbom.md#platform). The LGPL allows closed-source software to use an unmodified, separately installed library. Odoo itself is used on the same terms (LGPL-3.0).
+
+## Images and names
+
+- Icons and diagrams were drawn for this project. Screenshots show Odoo with our modules and invented data.
+- Names of other companies and products are used only to say what the modules work with.
 
 ## Development only
 

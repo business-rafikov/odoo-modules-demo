@@ -115,3 +115,5 @@ Without the agent, nobody reads the invoice for you, so [some checks](claude/mai
 ## Licence
 
 Proprietary, for review only. See [LICENSE](LICENSE). Any other use needs a written agreement.
+
+Odoo, Claude, NOWPayments and other names are trademarks of their owners. This project is independent of them and not endorsed by them.
