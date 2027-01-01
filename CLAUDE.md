@@ -10,7 +10,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 ## Way of working
 
 - Perform all work in the `main` branch, in multiple separate commits. Do not create branches or pull requests, even if the session tooling sets one up.
-- **Do not run anything on GitHub** (no workflows or Actions). Run all tests and checks here before each push.
+- **Do not run anything on GitHub** (no workflows or Actions). Run all tests and checks here before each push. The only exception is the test with real AI, `.github/workflows/real-ai-test.yml`, which the user starts by hand. Never add another trigger to it.
 - Run legal, quality and security checks in a loop: fix what a round finds and repeat, until a complete round finds nothing.
 - Save all instructions given by the user in chat to this file.
 - Record everything agreed with the user in `claude/decisions/`, and keep `claude/dev/status.md` current.
@@ -53,7 +53,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 - All limits of AI usage must be configurable in the user interface of the AI connector module, on its own settings page.
 - The connector has budgets of tokens per hour, day and month. Every use of AI must go through it, so that it counts.
 - Default model: the basic Haiku model (`claude-haiku-5-5`), for testing.
-- **Do not call real AI** until the user has given final approval of phases 1-7. The test with the real Haiku model is the last step. Until then, use the scripted provider and simulated servers.
+- The user approved the test with the real Haiku model on 2027-01-01. Real AI is called only by that workflow. Everywhere else, use the scripted provider and simulated servers.
 - Supplier invoices (PDF and images) must be supported in English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil and Vietnamese. Add nothing to the code for other scripts.
 - Never put an API key in chat, code, logs or the repository.
 

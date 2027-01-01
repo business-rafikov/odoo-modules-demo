@@ -1,0 +1,72 @@
+# Phase 8: a real Claude Haiku model reads the sample invoices. See claude/dev/testing.md.
+# It costs money, so it starts only by hand: Actions > Test with real AI > Run workflow.
+# It uses no actions of other authors, and makes no payments.
+name: Test with real AI
+
+on:
+  workflow_dispatch:
+
+# The workflow can only read this repository.
+permissions:
+  contents: read
+
+# Never two paid tests at the same time.
+concurrency:
+  group: real-ai-test
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check that the key is there
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the repository secret ANTHROPIC_API_KEY first (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - name: Get the modules and Odoo 20.0
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q modules
+          git -C modules -c http.extraheader="Authorization: Basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C modules checkout -q FETCH_HEAD
+          git clone -q --depth 1 --branch 20.0 https://github.com/odoo/odoo.git odoo
+
+      - name: Install the libraries
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy postgresql python3-venv python3-dev build-essential libpq-dev libldap2-dev libsasl2-dev
+          python3 -m venv venv
+          venv/bin/pip install -q -r odoo/requirements.txt -r modules/requirements.txt
+
+      - name: Prepare the database server
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createuser --createdb "$USER"
+
+      - name: Read the invoices with the real model
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KRAFIKOV_AI_REPORT: ${{ github.workspace }}/report.json
+        run: |
+          venv/bin/python odoo/odoo-bin --addons-path odoo/addons,modules -d real_ai \
+            -i krafikov_account_bill_agent --test-tags krafikov_real_ai --stop-after-init --log-level=info
+
+      - name: Show the result
+        if: always()
+        run: |
+          if [ -f report.json ]; then
+            cat report.json
+            { echo '```json'; cat report.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "There is no report."
+          fi

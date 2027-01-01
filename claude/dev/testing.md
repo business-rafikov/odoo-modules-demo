@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Automated tests | 229 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
+| Automated tests | 234 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | **Never called** |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
@@ -40,6 +40,7 @@ The tests use a simulation and a local server that we wrote from the [public ref
 | checks `test_tour` | In a browser: accept, approve, post |
 | agent `test_intake` | Upload, email, images, credit notes, electronic invoices, reading again |
 | agent `test_agent`, `test_access` | Invented IDs, wrong tool calls, hidden instructions, retries, interruptions, other companies |
+| agent `test_real_ai` | The measurement for phase 8, here with scripted answers |
 | agent `test_languages`, `test_lib` | Nine languages, answers of the AI that do not fit |
 | payouts `test_client` | Requests to NOWPayments, certain and uncertain failures, no secrets in messages |
 | payouts `test_checks`, `test_read_wallets` | Every check before a payout, triggered and not triggered |
@@ -53,15 +54,27 @@ odoo-bin -d test --addons-path odoo/addons,odoo-modules-demo -i krafikov_account
   --test-tags /krafikov_ai_model_connector,/krafikov_account_bill_agent --stop-after-init
 ```
 
-Every module has a tag with its own name. To test the connecting modules, install both sides, for example `krafikov_account_bill_agent,purchase`. The browser test needs Chrome or Chromium, and is skipped without it. All tests run on the development machine. Nothing runs on GitHub.
+Every module has a tag with its own name. To test the connecting modules, install both sides, for example `krafikov_account_bill_agent,purchase`. The browser test needs Chrome or Chromium, and is skipped without it. All these tests run on the development machine. Only the [test with real AI](#phase-8-test-with-real-ai) runs on GitHub.
 
 ## Phase 8: test with real AI
 
-Only after the owner has approved phases 1-7.
+The owner approved this test on 2027-01-01. It runs on GitHub, because the key can be stored safely there.
 
-1. The owner enters an API key through the secure form.
-2. Claude Haiku 5.5 reads the nine sample invoices in `krafikov_account_bill_agent/tests/invoices`, each as PDF and as image, and some difficult ones: wrong total, changed bank account, credit note, hidden instruction.
-3. Measured per field and language: right, wrong, marked as uncertain. Also tokens, cost and time.
-4. The results go into this page, and the warning in `README.md` is updated to say what was tested.
+| | |
+|---|---|
+| Workflow | `.github/workflows/real-ai-test.yml`, *Test with real AI*. Starts only by hand, and uses no actions of other authors |
+| Test | `krafikov_account_bill_agent/tests/test_real_ai.py`, tag `krafikov_real_ai`. Never part of the normal tests |
+| Model | Claude Haiku 5.5 |
+| Documents | The nine sample invoices, each as PDF and as image, and five difficult ones: wrong total, changed bank account, changed wallet, credit note, hidden instruction |
+| Measured | Each field: right, uncertain (wrong, but the AI said so) or wrong. Also anomalies, tokens and time |
+| The run fails if | a document is not read, an expected anomaly is missing, a wallet address is copied wrongly, or a bill is posted. Other reading errors are only measured |
+| Limit | No new document is started after 3,000,000 tokens |
 
-Amharic, Myanmar and Tamil deserve the closest look: models generally have less practice with them.
+To run it:
+
+1. Create an API key in the Claude Console, with a low spending limit.
+2. In the repository on GitHub, open *Settings > Secrets and variables > Actions > New repository secret*. Name: `ANTHROPIC_API_KEY`. The key never goes into chat or a file.
+3. Open *Actions > Test with real AI > Run workflow*. The result is in the summary of the run.
+4. Delete the secret and the key afterwards, if they are no longer needed.
+
+The results then go into this page, and the warning in `README.md` is updated to say what was tested. Amharic, Myanmar and Tamil deserve the closest look: models generally have less practice with them.

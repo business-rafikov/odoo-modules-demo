@@ -11,12 +11,11 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 | Hourly, daily and monthly AI budgets (2027-01-01) | Done |
 | General functions in `krafikov_common` (2027-01-01) | Done |
 | Legal, quality and security checks in rounds (2027-01-01) | [Done](testing.md#legal-quality-and-security-checks) |
-| 8: test with real AI | **Waits for the owner** |
+| 8: test with real AI | Prepared and approved on 2027-01-01, **not run yet** |
 
 ## Waiting for the owner
 
-1. Approval of phases 1-7 and of the additions.
-2. Then an Anthropic API key, entered through the secure form, never in chat or in the repository.
+Storing the API key as a secret on GitHub and starting the [test with real AI](testing.md#phase-8-test-with-real-ai).
 
 What was and was not tested is in [testing](testing.md).
 
