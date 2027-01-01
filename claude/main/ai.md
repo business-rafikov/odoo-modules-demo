@@ -33,6 +33,7 @@ The model has no access to the database. It can only ask for one of these tools.
 | `submit_bill` | Nothing. It hands in the proposal and ends the task | Bill agent |
 | `search_purchase_orders` | Up to 10 open orders of a vendor | `krafikov_account_bill_agent_purchase_link` |
 
+- The tools are sent in the standard `tools` field of the AI service, each with name, description and JSON Schema. The instructions name them only to say when to use which.
 - No tool changes anything in Odoo.
 - Searches use the access rights of the responsible user, and only the company of the bill. This is the person who uploaded the document. If there is none, as for emails, it is the default approver.
 - Every value of the proposal is checked. Records are accepted only if a search in the same task returned them, so the model cannot invent a vendor, tax or account.
@@ -52,7 +53,7 @@ The model itself recognises the document. There is no separate OCR program.
 
 | Document | Model that opens PDF files (default) | Model that only sees images | Model that only reads text |
 |---|---|---|---|
-| PDF with text | The PDF itself | Its text. Images of the pages if the text is unreadable, or if its script loses its order in PDF files (Arabic, Myanmar, Tamil and similar) | Its text, if readable |
+| PDF with text | The PDF itself | Its text. Images of the pages if the text is unreadable, or if its script loses its order in PDF files (Arabic, Myanmar, Tamil) | Its text, if readable |
 | Scanned PDF | The PDF itself | Images of the pages | Not possible, clear message |
 | JPG, PNG | The image | The image | Not possible, clear message |
 

@@ -13,10 +13,8 @@ IMAGE_TYPES = ('image/jpeg', 'image/png')
 # Less text than this on a whole document means that it is a scan.
 MIN_TEXT_LENGTH = 40
 MAX_UNKNOWN_SHARE = 0.02
-SHAPED_SCRIPTS = (
-    'ARABIC', 'HEBREW', 'MYANMAR', 'KHMER', 'THAI', 'LAO', 'TAMIL', 'DEVANAGARI', 'BENGALI', 'GURMUKHI', 'GUJARATI',
-    'ORIYA', 'TELUGU', 'KANNADA', 'MALAYALAM', 'SINHALA',
-)
+# Of the supported languages, those whose text comes out of a PDF damaged. See needs_shaping().
+SHAPED_SCRIPTS = ('ARABIC', 'MYANMAR', 'TAMIL')
 PAGE_RESOLUTION = 150
 MAX_IMAGE_SIDE = 2000
 PDFIUM_LOCK = threading.Lock()
