@@ -40,6 +40,20 @@ The test environment left out `python-ldap` and used `psycopg2-binary`. Neither 
 
 The third-party row comes from app store search results, not from testing those apps.
 
+## Are there free AI connectors we could reuse?
+
+Yes, but none was confirmed to fit: Odoo 20.0 Community, Claude and local models, and a licence that works with a proprietary product.
+
+| Connector | 20.0 Community | Claude and local models | Licence | Problem |
+|---|---|---|---|---|
+| [OCA `ai_connection`](https://github.com/OCA/ai) | No, the 20.0 branch has no modules | OpenAI connector only | AGPL-3 | Licence conflicts with a proprietary product |
+| [Apexive `llm`](https://github.com/apexive/odoo-llm) | No, full set on 18.0, three modules on 19.0 | Yes | LGPL-3 | Must be ported; about 2,800 lines, built around chat |
+| [`ci_ai`](https://apps.odoo.com/apps/modules/20.0/ci_ai) | Requires Enterprise | Yes | LGPL-3 | Not for Community |
+| [`much_bring_your_own_ai`](https://apps.odoo.com/apps/modules/20.0/much_bring_your_own_ai) | Requires Enterprise | Yes | OPL-1 | Not for Community |
+| [`socratesapps_ai_base`](https://apps.odoo.com/apps/modules/20.0/socratesapps_ai_base) | Yes, per listing | Local models not confirmed | LGPL-3, per listing | Price, quality and code not confirmed |
+
+The first two were checked in their source code on 2027-01-01, the others only through search results. **Decision:** write a small connector of our own, as a separate module so that it can be replaced later.
+
 ## Is it useful for a business?
 
 Yes, for companies that still receive PDF or scanned bills and run Community.
