@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.krafikov.vendor.wallet</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="88"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Vendor Wallets" string="Vendor Wallets" name="krafikov_account_vendor_wallet"
+                     logo="/krafikov_account_vendor_wallet/static/description/icon.svg" groups="base.group_system">
+                    <block title="Verification" name="krafikov_vendor_wallet"
+                           help="A wallet counts only after a person has confirmed it with the vendor. Who may do that is chosen in the access rights of the users (Wallet Verifier).">
+                        <setting id="krafikov_wallet_separate_verifier" company_dependent="1"
+                                 help="The person who entered a wallet cannot verify it. Switch this off only if one person does the whole accounting.">
+                            <field name="krafikov_wallet_separate_verifier"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'krafikov_account_vendor_wallet'}</field>
+    </record>
+
+    <menuitem id="krafikov_vendor_wallet_settings_menu" name="Vendor Wallets" parent="base.menu_administration"
+              action="res_config_settings_action" groups="base.group_system" sequence="50"/>
+</odoo>

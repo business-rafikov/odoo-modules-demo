@@ -5,8 +5,9 @@ from datetime import timedelta
 
 from odoo import Command, fields
 
+from odoo.addons.krafikov_account_vendor_wallet.lib.wallets import tron_address
+
 from .sample_invoices import make_invoice_pdf
-from .wallets import tron_address
 
 VENDOR_ACCOUNT = 'NL91ABNA0417164300'
 OTHER_ACCOUNT = 'DE89370400440532013000'

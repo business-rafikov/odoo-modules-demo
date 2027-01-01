@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <function model="krafikov.bill.agent.run" name="_create_demo"/>
+    <function model="krafikov.bill.check" name="_create_demo"/>
 </odoo>

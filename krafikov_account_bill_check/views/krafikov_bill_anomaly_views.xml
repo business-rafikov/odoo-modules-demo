@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="krafikov_bill_anomaly_view_list" model="ir.ui.view">
+        <field name="name">krafikov.bill.anomaly.view.list</field>
+        <field name="model">krafikov.bill.anomaly</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="create_date" string="Found On"/>
+                <field name="move_id"/>
+                <field name="code"/>
+                <field name="severity" widget="badge" decoration-danger="severity == 'blocking'"
+                       decoration-warning="severity == 'warning'" decoration-info="severity == 'info'"/>
+                <field name="message"/>
+                <field name="state" widget="badge" decoration-success="state != 'open'"/>
+                <field name="reason" optional="show"/>
+                <field name="resolved_by_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="krafikov_bill_anomaly_view_search" model="ir.ui.view">
+        <field name="name">krafikov.bill.anomaly.view.search</field>
+        <field name="model">krafikov.bill.anomaly</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="move_id"/>
+                <field name="message"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="overridden" string="Accepted by an Approver" domain="[('state', '=', 'overridden')]"/>
+                <separator/>
+                <filter name="blocking" string="Blocking" domain="[('severity', '=', 'blocking')]"/>
+                <group>
+                    <filter name="group_by_code" string="Type" context="{'group_by': 'code'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="krafikov_bill_anomaly_action" model="ir.actions.act_window">
+        <field name="name">Bill Anomalies</field>
+        <field name="res_model">krafikov.bill.anomaly</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="krafikov_bill_anomaly_menu" action="krafikov_bill_anomaly_action"
+              parent="account.menu_finance_payables" sequence="90"/>
+</odoo>

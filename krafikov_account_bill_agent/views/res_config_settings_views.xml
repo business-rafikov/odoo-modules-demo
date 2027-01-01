@@ -3,62 +3,17 @@
     <record id="res_config_settings_view_form" model="ir.ui.view">
         <field name="name">res.config.settings.view.form.inherit.krafikov.bill.agent</field>
         <field name="model">res.config.settings</field>
-        <field name="priority" eval="89"/>
+        <field name="priority" eval="90"/>
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
                 <app data-string="Bill Agent" string="Bill Agent" name="krafikov_account_bill_agent"
                      logo="/krafikov_account_bill_agent/static/description/icon.svg" groups="base.group_system">
-                    <field name="krafikov_company_currency_id" invisible="1"/>
-                    <block title="Reading and Approval" name="krafikov_bill_agent">
+                    <block title="Reading" name="krafikov_bill_agent"
+                           help="The AI model and its limits are in the settings of the AI connector. Checks, flags and approval are in the settings of the bill checks.">
                         <setting id="krafikov_bill_agent" company_dependent="1"
-                                 help="An AI agent reads uploaded and emailed PDF, JPG and PNG bills and fills in the draft. Every bill it reads needs the approval of a person. The AI model and its limits are in the settings of the AI connector.">
+                                 help="An AI agent reads uploaded and emailed PDF, JPG and PNG bills and fills in the draft. Every bill it reads is checked and needs the approval of a person.">
                             <field name="krafikov_bill_agent_enabled"/>
-                            <div class="content-group mt8">
-                                <label for="krafikov_bill_approver_id" string="Default approver" class="o_light_label me-2"/>
-                                <field name="krafikov_bill_approver_id" class="oe_inline" options="{'no_create': True}"/>
-                            </div>
-                        </setting>
-                        <setting id="krafikov_bill_separate_approver" company_dependent="1"
-                                 help="The person who uploaded a bill cannot approve it.">
-                            <field name="krafikov_bill_separate_approver"/>
-                        </setting>
-                        <setting id="krafikov_bill_cover_einvoices" company_dependent="1"
-                                 help="Run the same checks and ask for an approval on imported electronic invoices. They are not sent to the AI.">
-                            <field name="krafikov_bill_cover_einvoices"/>
-                        </setting>
-                    </block>
-                    <block title="Automatic Flags" name="krafikov_bill_flags"
-                           help="Every bill that waits for an approval gets a yellow flag, a red flag or none. The flag shows what to look at first. It never changes what blocks an approval. New rules apply at once to all waiting bills.">
-                        <setting id="krafikov_flag_severity" string="Severity" company_dependent="1"
-                                 help="Flag for the most severe open anomaly of a bill. Empty means no flag.">
-                            <div class="row mt8">
-                                <label for="krafikov_flag_blocking" string="Blocking" class="col-lg-6 o_light_label"/>
-                                <field name="krafikov_flag_blocking" placeholder="No flag"/>
-                            </div>
-                            <div class="row">
-                                <label for="krafikov_flag_warning" string="Warning" class="col-lg-6 o_light_label"/>
-                                <field name="krafikov_flag_warning" placeholder="No flag"/>
-                            </div>
-                            <div class="row">
-                                <label for="krafikov_flag_info" string="Information" class="col-lg-6 o_light_label"/>
-                                <field name="krafikov_flag_info" placeholder="No flag"/>
-                            </div>
-                        </setting>
-                        <setting id="krafikov_flag_count" string="Number of Anomalies" company_dependent="1"
-                                 help="From this number of open warnings and blocking anomalies, the flag is one level higher: none becomes yellow, yellow becomes red. 0 switches this off.">
-                            <field name="krafikov_flag_count"/>
-                        </setting>
-                        <setting id="krafikov_flag_amount" string="Amount of the Bill" company_dependent="1"
-                                 help="Totals including tax, in the currency of the company. 0 switches a rule off.">
-                            <div class="row mt8">
-                                <label for="krafikov_flag_amount" string="With anomalies, one level higher from" class="col-lg-6 o_light_label"/>
-                                <field name="krafikov_flag_amount"/>
-                            </div>
-                            <div class="row">
-                                <label for="krafikov_flag_amount_always" string="Without anomalies, yellow from" class="col-lg-6 o_light_label"/>
-                                <field name="krafikov_flag_amount_always"/>
-                            </div>
                         </setting>
                     </block>
                 </app>

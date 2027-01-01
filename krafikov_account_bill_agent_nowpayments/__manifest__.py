@@ -1,28 +1,14 @@
 {
-    'name': 'Krafikov Bill Agent - Stablecoin Payouts with NOWPayments',
+    'name': 'Krafikov Bill Agent - Stablecoin Payouts',
     'version': '20.0.1.0.0',
     'category': 'Accounting/Accounting',
-    'summary': 'Pay vendor bills in stablecoins, with checks for wallet fraud and double payment before the money leaves',
+    'summary': 'Before a payout, compare the wallet that the AI agent read on the invoice with the saved one',
     'author': 'Kamil Rafikov',
     'website': 'https://github.com/business-rafikov/odoo-modules-demo',
     'license': 'Other proprietary',
-    'depends': ['krafikov_account_bill_agent'],
+    'depends': ['krafikov_account_bill_agent', 'krafikov_account_bill_nowpayments'],
     'data': [
-        'security/krafikov_stablecoin_security.xml',
-        'security/ir.access.csv',
-        'data/krafikov_stablecoin_data.xml',
-        'data/ir_cron_data.xml',
-        'data/mail_activity_type_data.xml',
-        'wizard/krafikov_stablecoin_payout_wizard_views.xml',
-        'views/krafikov_stablecoin_views.xml',
-        'views/krafikov_stablecoin_payout_views.xml',
-        'views/account_move_views.xml',
-        'views/res_config_settings_views.xml',
+        'wizard/krafikov_stablecoin_payout_prepare_views.xml',
     ],
-    'assets': {
-        'web.assets_backend': [
-            'krafikov_account_bill_agent_nowpayments/static/src/**/*',
-        ],
-    },
-    'uninstall_hook': 'uninstall_hook',
+    'auto_install': True,
 }

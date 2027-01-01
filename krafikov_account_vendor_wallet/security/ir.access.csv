@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+krafikov_partner_wallet_invoice,Invoicing: maintain vendor wallets,krafikov.partner.wallet,account.group_account_invoice,crud,
+krafikov_partner_wallet_readonly,Accounting read-only: read vendor wallets,krafikov.partner.wallet,account.group_account_readonly,r,
+krafikov_partner_wallet_company,Wallets of the vendors of the user's companies,krafikov.partner.wallet,,crud,"['|', ('partner_id.company_id', '=', False), ('partner_id.company_id', 'in', company_ids)]"
+krafikov_partner_wallet_verify_approver,Wallet verifier: verify a wallet,krafikov.partner.wallet.verify,group_wallet_verifier,cru,

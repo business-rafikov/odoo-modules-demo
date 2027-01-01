@@ -31,15 +31,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: invoicing only
+          - name: connector and wallets alone
+            modules: krafikov_ai_model_connector,krafikov_account_vendor_wallet
+            tags: /krafikov_ai_model_connector,/krafikov_account_vendor_wallet
+          - name: bill checks alone
+            modules: krafikov_account_bill_check
+            tags: /krafikov_account_bill_check
+          - name: bill agent alone
             modules: krafikov_account_bill_agent
-            tags: /krafikov_ai_model_connector,/krafikov_account_bill_agent
-          - name: with purchase
-            modules: krafikov_account_bill_agent,purchase
-            tags: /krafikov_account_bill_agent,/krafikov_account_bill_agent_purchase
-          - name: stablecoin payouts
-            modules: krafikov_account_bill_agent_nowpayments
-            tags: /krafikov_account_bill_agent_nowpayments
+            tags: /krafikov_account_bill_agent
+          - name: payouts alone
+            modules: krafikov_account_bill_nowpayments
+            tags: /krafikov_account_bill_nowpayments
+          - name: bill checks with purchase
+            modules: krafikov_account_bill_check,purchase
+            tags: /krafikov_account_bill_check_purchase
+          - name: everything
+            modules: krafikov_account_bill_agent,krafikov_account_bill_nowpayments,purchase
+            tags: /krafikov_account_vendor_wallet,/krafikov_account_bill_check,/krafikov_account_bill_check_purchase,/krafikov_account_bill_agent,/krafikov_account_bill_agent_purchase,/krafikov_account_bill_nowpayments,/krafikov_account_bill_agent_nowpayments
     name: test (${{ matrix.name }})
     services:
       postgres:

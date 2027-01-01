@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="krafikov_bill_check_view_list" model="ir.ui.view">
+        <field name="name">krafikov.bill.check.view.list.inherit.krafikov.bill.agent</field>
+        <field name="model">krafikov.bill.check</field>
+        <field name="inherit_id" ref="krafikov_account_bill_check.krafikov_bill_check_view_list"/>
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="model_name"/>
+                <field name="turns" optional="hide"/>
+                <field name="input_tokens" sum="Input tokens"/>
+                <field name="output_tokens" sum="Output tokens"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="krafikov_bill_check_view_form" model="ir.ui.view">
+        <field name="name">krafikov.bill.check.view.form.inherit.krafikov.bill.agent</field>
+        <field name="model">krafikov.bill.check</field>
+        <field name="inherit_id" ref="krafikov_account_bill_check.krafikov_bill_check_view_form"/>
+        <field name="arch" type="xml">
+            <field name="requested_by_id" position="after">
+                <field name="model_name" invisible="kind != 'ai'"/>
+                <field name="user_id" invisible="kind != 'ai'"/>
+                <field name="turns" invisible="kind != 'ai'"/>
+                <field name="input_tokens" invisible="kind != 'ai'"/>
+                <field name="output_tokens" invisible="kind != 'ai'"/>
+                <field name="attempts" invisible="kind != 'ai'"/>
+                <field name="next_attempt" invisible="not next_attempt"/>
+                <field name="started_on" invisible="kind != 'ai'"/>
+            </field>
+            <page name="proposal" position="after">
+                <page name="steps" string="Steps" invisible="kind != 'ai'">
+                    <field name="tool_log_text"/>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="krafikov_bill_check_view_search" model="ir.ui.view">
+        <field name="name">krafikov.bill.check.view.search.inherit.krafikov.bill.agent</field>
+        <field name="model">krafikov.bill.check</field>
+        <field name="inherit_id" ref="krafikov_account_bill_check.krafikov_bill_check_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="group_by_month" position="before">
+                <filter name="group_by_model" string="AI Model" context="{'group_by': 'model_name'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

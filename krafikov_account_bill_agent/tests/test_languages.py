@@ -62,7 +62,7 @@ class TestLanguages(BillAgentCommon):
         for language in LANGUAGES:
             with self.subTest(language):
                 bill, expected, vendor = self._read_sample(language)
-                self.assertEqual(bill.krafikov_run_state, 'done', bill.sudo().krafikov_run_id.note)
+                self.assertEqual(bill.krafikov_check_state, 'done', bill.sudo().krafikov_check_id.note)
                 self.assertRecordValues(bill, [{
                     'partner_id': vendor.id, 'ref': expected['invoice_number'],
                     'partner_bank_id': vendor.bank_ids.id,

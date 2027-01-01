@@ -1,1 +1,1 @@
-from . import test_checks, test_client, test_flow, test_views
+from . import test_read_wallets

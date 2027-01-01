@@ -2,10 +2,10 @@
     'name': 'Krafikov Bill Agent - Purchase',
     'version': '20.0.1.0.0',
     'category': 'Accounting/Accounting',
-    'summary': 'Compare the vendor bills read by the AI agent with purchase orders',
+    'summary': 'Let the AI agent find the purchase order that belongs to a supplier invoice',
     'author': 'Kamil Rafikov',
     'website': 'https://github.com/business-rafikov/odoo-modules-demo',
     'license': 'Other proprietary',
-    'depends': ['krafikov_account_bill_agent', 'purchase'],
+    'depends': ['krafikov_account_bill_agent', 'krafikov_account_bill_check_purchase'],
     'auto_install': True,
 }

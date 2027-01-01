@@ -3,6 +3,8 @@ import io
 
 from PIL import Image
 
+from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from .common import BillAgentCommon
@@ -16,20 +18,20 @@ class TestIntake(BillAgentCommon):
         self.assertRecordValues(bill.sudo(), [{
             'state': 'draft', 'move_type': 'in_invoice', 'partner_id': self.vendor.id, 'ref': 'INV-100',
             'amount_untaxed': 300, 'amount_tax': 63, 'amount_total': 363, 'payment_reference': 'INV-100',
-            'krafikov_approval_state': 'to_approve', 'krafikov_run_state': 'done', 'krafikov_severity': False,
+            'krafikov_approval_state': 'to_approve', 'krafikov_check_state': 'done', 'krafikov_severity': False,
             'partner_bank_id': self.vendor.bank_ids.id,
         }])
         self.assertEqual(str(bill.invoice_date), self.proposal()['invoice_date'])
         self.assertEqual(str(bill.invoice_date_due), self.proposal()['due_date'])
-        self.assertEqual(bill.sudo().krafikov_run_id.user_id, self.clerk)
+        self.assertEqual(bill.sudo().krafikov_check_id.user_id, self.clerk)
         activity = bill.sudo().activity_ids
         self.assertEqual(activity.user_id, self.approver)
-        self.assertEqual(activity.activity_type_id, self.env.ref('krafikov_account_bill_agent.mail_activity_type_approve'))
+        self.assertEqual(activity.activity_type_id, self.env.ref('krafikov_account_bill_check.mail_activity_type_approve'))
 
     def test_upload_waits_for_the_job(self):
         self.script(self.steps())
         bill = self.upload()
-        self.assertEqual(bill.krafikov_run_state, 'queued')
+        self.assertEqual(bill.krafikov_check_state, 'queued')
         self.assertEqual(bill.krafikov_approval_state, 'to_approve')
         self.assertFalse(bill.invoice_line_ids)
 
@@ -58,10 +60,10 @@ class TestIntake(BillAgentCommon):
         )
         self.env['mail.thread'].with_context(mail_channel_noautofollow=True).message_process('account.move', mail)
         bill = self.env['account.move'].search([], order='id desc', limit=1)
-        self.assertEqual(bill.krafikov_run_state, 'queued')
-        self.assertFalse(bill.krafikov_run_id.requested_by_id)
+        self.assertEqual(bill.krafikov_check_state, 'queued')
+        self.assertFalse(bill.krafikov_check_id.requested_by_id)
         self.process()
-        self.assertEqual(bill.krafikov_run_id.user_id, self.approver)
+        self.assertEqual(bill.krafikov_check_id.user_id, self.approver)
         self.assertEqual(bill.ref, 'INV-100')
         self.assertEqual(bill.krafikov_approval_state, 'to_approve')
 
@@ -72,19 +74,19 @@ class TestIntake(BillAgentCommon):
 
     def test_not_an_invoice(self):
         bill = self.read_bill(document_type='other', lines=[])
-        self.assertEqual(bill.krafikov_run_state, 'failed')
+        self.assertEqual(bill.krafikov_check_state, 'failed')
         self.assertFalse(bill.invoice_line_ids)
         self.assertEqual(bill.krafikov_approval_state, 'to_approve')
 
     def test_disabled_and_customer_documents(self):
         self.company.krafikov_bill_agent_enabled = False
-        self.assertFalse(self.upload().krafikov_run_id)
+        self.assertFalse(self.upload().krafikov_check_id)
         self.company.krafikov_bill_agent_enabled = True
         attachment = self.env['ir.attachment'].create({'name': 'a.pdf', 'raw': self.make_pdf()})
         invoice = self.env['account.journal'].with_context(
             default_move_type='out_invoice', default_journal_id=self.company_data['default_journal_sale'].id,
         )._create_document_from_attachment(attachment.ids)
-        self.assertFalse(invoice.krafikov_run_id)
+        self.assertFalse(invoice.krafikov_check_id)
 
     def test_electronic_invoice_wins_over_ai(self):
         def decode(move, file_data, new=False):
@@ -98,10 +100,10 @@ class TestIntake(BillAgentCommon):
         bill = self.upload()
         self.assertEqual(bill.ref, 'from-xml')
         self.assertFalse(bill.krafikov_approval_state)
-        self.company.krafikov_bill_cover_einvoices = True
+        self.company.krafikov_bill_check_scope = 'imported'
         bill = self.upload()
         self.assertEqual(bill.krafikov_approval_state, 'to_approve')
-        self.assertEqual(bill.krafikov_run_id.kind, 'checks')
+        self.assertEqual(bill.krafikov_check_id.kind, 'checks')
 
     def test_values_of_a_person_are_kept(self):
         self.script(self.steps())
@@ -110,15 +112,26 @@ class TestIntake(BillAgentCommon):
         self.process()
         self.assertEqual(bill.invoice_line_ids.name, "By hand")
         self.assertIn('TOTAL_MISMATCH', self.codes(bill))
-        self.assertIn("by a person", bill.krafikov_run_id.note)
+        self.assertIn("by a person", bill.krafikov_check_id.note)
 
     def test_read_again(self):
         bill = self.read_bill()
-        first = bill.sudo().krafikov_run_id
+        first = bill.sudo().krafikov_check_id
         self.script(self.steps(invoice_number='INV-101'))
         bill.action_reload_imported_data()
-        self.assertEqual(bill.krafikov_run_state, 'queued')
+        self.assertEqual(bill.krafikov_check_state, 'queued')
         self.process()
         self.assertEqual(bill.ref, 'INV-101')
-        self.assertNotEqual(bill.sudo().krafikov_run_id, first)
+        self.assertNotEqual(bill.sudo().krafikov_check_id, first)
         self.assertEqual(self.codes(bill), [])
+
+    def test_bill_cannot_be_posted_while_it_is_read(self):
+        self.script(self.steps())
+        bill = self.upload()
+        bill.invoice_line_ids = [Command.create({'name': "x", 'price_unit': 1})]
+        with self.assertRaises(UserError):
+            self.approve(bill)
+        with self.assertRaises(UserError):
+            bill.action_post()
+        with self.assertRaises(UserError):
+            bill.action_reload_imported_data()

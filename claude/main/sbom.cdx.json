@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:2978a424-8768-482d-9f43-ed2539bb291c",
+  "serialNumber": "urn:uuid:f5898a6c-2d0d-4b5d-821c-370b9578438b",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T09:35:55Z",
+    "timestamp": "2027-01-01T10:02:23Z",
     "component": {
       "type": "application",
       "bom-ref": "krafikov-odoo-modules",
@@ -19,7 +19,7 @@
       "bom-ref": "krafikov_account_bill_agent",
       "name": "krafikov_account_bill_agent",
       "version": "20.0.1.0.0",
-      "description": "AI agent that drafts vendor bills, flags anomalies and waits for a person to approve",
+      "description": "AI agent that reads supplier invoices and drafts the bills, which are then checked and approved by a person",
       "licenses": [
         {
           "license": {
@@ -39,7 +39,7 @@
       "bom-ref": "krafikov_account_bill_agent_nowpayments",
       "name": "krafikov_account_bill_agent_nowpayments",
       "version": "20.0.1.0.0",
-      "description": "Pay vendor bills in stablecoins, with checks for wallet fraud and double payment before the money leaves",
+      "description": "Before a payout, compare the wallet that the AI agent read on the invoice with the saved one",
       "licenses": [
         {
           "license": {
@@ -59,7 +59,87 @@
       "bom-ref": "krafikov_account_bill_agent_purchase",
       "name": "krafikov_account_bill_agent_purchase",
       "version": "20.0.1.0.0",
-      "description": "Compare the vendor bills read by the AI agent with purchase orders",
+      "description": "Let the AI agent find the purchase order that belongs to a supplier invoice",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "krafikov_account_bill_check",
+      "name": "krafikov_account_bill_check",
+      "version": "20.0.1.0.0",
+      "description": "Find anomalies in vendor bills, flag them by amount and severity, and let a person approve them",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "krafikov_account_bill_check_purchase",
+      "name": "krafikov_account_bill_check_purchase",
+      "version": "20.0.1.0.0",
+      "description": "Compare vendor bills with their purchase orders, as one more check",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "krafikov_account_bill_nowpayments",
+      "name": "krafikov_account_bill_nowpayments",
+      "version": "20.0.1.0.0",
+      "description": "Pay vendor bills in stablecoins, with checks for wallet fraud and double payment before the money leaves",
+      "licenses": [
+        {
+          "license": {
+            "name": "Proprietary, see LICENSE"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "krafikov:origin",
+          "value": "own code"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "krafikov_account_vendor_wallet",
+      "name": "krafikov_account_vendor_wallet",
+      "version": "20.0.1.0.0",
+      "description": "Register of vendor wallets for stablecoins, each verified with the vendor by a person",
       "licenses": [
         {
           "license": {
@@ -634,6 +714,10 @@
         "krafikov_account_bill_agent",
         "krafikov_account_bill_agent_nowpayments",
         "krafikov_account_bill_agent_purchase",
+        "krafikov_account_bill_check",
+        "krafikov_account_bill_check_purchase",
+        "krafikov_account_bill_nowpayments",
+        "krafikov_account_vendor_wallet",
         "krafikov_ai_model_connector"
       ]
     },
@@ -641,6 +725,7 @@
       "ref": "krafikov_account_bill_agent",
       "dependsOn": [
         "krafikov_ai_model_connector",
+        "krafikov_account_bill_check",
         "pkg:github/odoo/odoo@20.0"
       ]
     },
@@ -648,6 +733,7 @@
       "ref": "krafikov_account_bill_agent_nowpayments",
       "dependsOn": [
         "krafikov_account_bill_agent",
+        "krafikov_account_bill_nowpayments",
         "pkg:github/odoo/odoo@20.0"
       ]
     },
@@ -655,6 +741,34 @@
       "ref": "krafikov_account_bill_agent_purchase",
       "dependsOn": [
         "krafikov_account_bill_agent",
+        "krafikov_account_bill_check_purchase",
+        "pkg:github/odoo/odoo@20.0"
+      ]
+    },
+    {
+      "ref": "krafikov_account_bill_check",
+      "dependsOn": [
+        "krafikov_account_vendor_wallet",
+        "pkg:github/odoo/odoo@20.0"
+      ]
+    },
+    {
+      "ref": "krafikov_account_bill_check_purchase",
+      "dependsOn": [
+        "krafikov_account_bill_check",
+        "pkg:github/odoo/odoo@20.0"
+      ]
+    },
+    {
+      "ref": "krafikov_account_bill_nowpayments",
+      "dependsOn": [
+        "krafikov_account_vendor_wallet",
+        "pkg:github/odoo/odoo@20.0"
+      ]
+    },
+    {
+      "ref": "krafikov_account_vendor_wallet",
+      "dependsOn": [
         "pkg:github/odoo/odoo@20.0"
       ]
     },

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_bill_check" model="res.groups.privilege">
+        <field name="name">Bill Checks</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="sequence">8</field>
+    </record>
+
+    <record id="group_bill_approver" model="res.groups">
+        <field name="name">Bill Approver</field>
+        <field name="comment">Approve and reject vendor bills, and accept blocking anomalies with a reason.</field>
+        <field name="privilege_id" ref="res_groups_privilege_bill_check"/>
+        <field name="implied_ids" eval="[(4, ref('krafikov_account_vendor_wallet.group_wallet_verifier'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

@@ -1,74 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="account_move_view_form" model="ir.ui.view">
-        <field name="name">account.move.view.form.inherit.krafikov.bill.agent</field>
-        <field name="model">account.move</field>
-        <field name="inherit_id" ref="account.view_move_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header/button[@name='action_post'][1]" position="before">
-                <field name="krafikov_approval_state" invisible="1"/>
-                <field name="krafikov_approval_outdated" invisible="1"/>
-                <field name="krafikov_run_state" invisible="1"/>
-                <field name="krafikov_fingerprint" invisible="1"/>
-                <button name="action_krafikov_approve" type="object" string="Approve" class="oe_highlight"
-                        groups="krafikov_account_bill_agent.group_bill_approver"
-                        context="{'krafikov_seen_fingerprint': krafikov_fingerprint}"
-                        invisible="state != 'draft' or not krafikov_approval_state or krafikov_run_state in ('queued', 'running') or (krafikov_approval_state == 'approved' and not krafikov_approval_outdated)"/>
-                <button name="action_krafikov_reject" type="object" string="Reject"
-                        groups="krafikov_account_bill_agent.group_bill_approver"
-                        invisible="state != 'draft' or krafikov_approval_state not in ('to_approve', 'approved') or krafikov_run_state in ('queued', 'running')"/>
-                <button name="action_krafikov_request_approval" type="object" string="Ask for Approval Again"
-                        groups="account.group_account_invoice"
-                        invisible="state != 'draft' or krafikov_approval_state != 'rejected'"/>
-            </xpath>
-            <xpath expr="//sheet" position="before">
-                <field name="krafikov_panel" widget="krafikov_bill_agent_panel" nolabel="1"
-                       class="d-block w-100" invisible="not krafikov_approval_state"/>
-            </xpath>
-        </field>
-    </record>
-
-    <record id="account_move_view_list" model="ir.ui.view">
-        <field name="name">account.move.view.list.inherit.krafikov.bill.agent</field>
-        <field name="model">account.move</field>
-        <field name="inherit_id" ref="account.view_in_invoice_tree"/>
-        <field name="arch" type="xml">
-            <field name="status_in_payment" position="before">
-                <field name="krafikov_flag" widget="badge" optional="show"
-                       decoration-danger="krafikov_flag == 'red'"
-                       decoration-warning="krafikov_flag == 'yellow'"/>
-                <field name="krafikov_severity" widget="badge" optional="hide"
-                       decoration-danger="krafikov_severity == 'blocking'"
-                       decoration-warning="krafikov_severity == 'warning'"
-                       decoration-info="krafikov_severity == 'info'"/>
-                <field name="krafikov_approval_state" widget="badge" optional="show"
-                       decoration-success="krafikov_approval_state == 'approved'"
-                       decoration-warning="krafikov_approval_state == 'to_approve'"
-                       decoration-danger="krafikov_approval_state == 'rejected'"/>
-            </field>
-        </field>
-    </record>
-
     <record id="account_move_view_search" model="ir.ui.view">
         <field name="name">account.move.view.search.inherit.krafikov.bill.agent</field>
         <field name="model">account.move</field>
-        <field name="inherit_id" ref="account.view_account_bill_filter"/>
+        <field name="inherit_id" ref="krafikov_account_bill_check.account_move_view_search"/>
         <field name="arch" type="xml">
-            <filter name="draft" position="before">
-                <filter name="krafikov_to_approve" string="Waiting for Approval"
-                        domain="[('krafikov_approval_state', '=', 'to_approve'), ('state', '=', 'draft')]"
-                        groups="account.group_account_invoice,account.group_account_readonly"/>
-                <filter name="krafikov_anomalies" string="With Anomalies"
-                        domain="[('krafikov_severity', '!=', False), ('state', '=', 'draft')]"
-                        groups="account.group_account_invoice,account.group_account_readonly"/>
-                <filter name="krafikov_red_flag" string="Red Flag" domain="[('krafikov_flag', '=', 'red')]"
-                        groups="account.group_account_invoice,account.group_account_readonly"/>
-                <filter name="krafikov_yellow_flag" string="Yellow Flag" domain="[('krafikov_flag', '=', 'yellow')]"
-                        groups="account.group_account_invoice,account.group_account_readonly"/>
+            <filter name="krafikov_yellow_flag" position="after">
                 <filter name="krafikov_failed" string="Agent Failed"
-                        domain="[('krafikov_run_id.state', '=', 'failed'), ('state', '=', 'draft')]"
+                        domain="[('krafikov_check_id.state', '=', 'failed'), ('state', '=', 'draft')]"
                         groups="account.group_account_invoice,account.group_account_readonly"/>
-                <separator/>
             </filter>
         </field>
     </record>
