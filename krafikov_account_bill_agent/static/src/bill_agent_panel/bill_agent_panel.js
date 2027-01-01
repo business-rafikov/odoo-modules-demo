@@ -75,6 +75,10 @@ export class BillAgentPanel extends Component {
         return `alert-${ALERT_CLASSES[panel.severity] || "success"}`;
     }
 
+    get flagClass() {
+        return this.panel.flag === "red" ? "text-bg-danger" : "text-bg-warning";
+    }
+
     badgeClass(anomaly) {
         return anomaly.state === "open"
             ? `text-bg-${ALERT_CLASSES[anomaly.severity]}`

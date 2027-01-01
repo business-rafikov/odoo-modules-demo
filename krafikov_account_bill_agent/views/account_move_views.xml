@@ -34,7 +34,10 @@
         <field name="inherit_id" ref="account.view_in_invoice_tree"/>
         <field name="arch" type="xml">
             <field name="status_in_payment" position="before">
-                <field name="krafikov_severity" widget="badge" optional="show"
+                <field name="krafikov_flag" widget="badge" optional="show"
+                       decoration-danger="krafikov_flag == 'red'"
+                       decoration-warning="krafikov_flag == 'yellow'"/>
+                <field name="krafikov_severity" widget="badge" optional="hide"
                        decoration-danger="krafikov_severity == 'blocking'"
                        decoration-warning="krafikov_severity == 'warning'"
                        decoration-info="krafikov_severity == 'info'"/>
@@ -57,6 +60,10 @@
                         groups="account.group_account_invoice,account.group_account_readonly"/>
                 <filter name="krafikov_anomalies" string="With Anomalies"
                         domain="[('krafikov_severity', '!=', False), ('state', '=', 'draft')]"
+                        groups="account.group_account_invoice,account.group_account_readonly"/>
+                <filter name="krafikov_red_flag" string="Red Flag" domain="[('krafikov_flag', '=', 'red')]"
+                        groups="account.group_account_invoice,account.group_account_readonly"/>
+                <filter name="krafikov_yellow_flag" string="Yellow Flag" domain="[('krafikov_flag', '=', 'yellow')]"
                         groups="account.group_account_invoice,account.group_account_readonly"/>
                 <filter name="krafikov_failed" string="Agent Failed"
                         domain="[('krafikov_run_id.state', '=', 'failed'), ('state', '=', 'draft')]"

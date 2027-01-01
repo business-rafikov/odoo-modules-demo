@@ -2,6 +2,9 @@
 <templates xml:space="preserve">
     <t t-name="krafikov_account_bill_agent.BillAgentPanel">
         <div class="o_krafikov_bill_agent_panel alert mb-0 rounded-0" t-att-class="this.alertClass" role="status">
+            <span t-if="this.panel.flag" class="o_krafikov_flag badge me-2" t-att-class="this.flagClass">
+                <i class="fa fa-flag me-1" aria-hidden="true"/><t t-out="this.panel.flag_label"/>
+            </span>
             <strong t-out="this.title"/>
             <div t-if="this.panel.note" t-out="this.panel.note"/>
             <ul t-if="this.panel.anomalies.length" class="list-unstyled mb-0 mt-2">

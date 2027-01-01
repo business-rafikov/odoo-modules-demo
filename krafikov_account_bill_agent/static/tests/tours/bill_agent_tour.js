@@ -4,7 +4,7 @@ registry.category("web_tour.tours").add("krafikov_bill_agent_approval", {
     steps: () => [
         {
             content: "The panel shows the wrong total",
-            trigger: ".o_krafikov_bill_agent_panel:contains('blocking the approval: 1') .o_krafikov_anomaly:contains('400.00')",
+            trigger: ".o_krafikov_bill_agent_panel:contains('blocking the approval: 1'):has(.o_krafikov_flag.text-bg-danger) .o_krafikov_anomaly:contains('400.00')",
         },
         {
             content: "Posting is not offered",

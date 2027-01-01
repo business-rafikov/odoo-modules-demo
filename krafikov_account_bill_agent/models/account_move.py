@@ -10,6 +10,7 @@ from odoo.addons.krafikov_account_bill_agent.models.krafikov_bill_agent_finding 
     SEVERITIES,
     SEVERITY_ORDER,
 )
+from odoo.addons.krafikov_account_bill_agent.models.res_company import FLAGS
 
 INTERNAL_GROUPS = 'account.group_account_readonly,account.group_account_invoice'
 DOCUMENT_TYPES = ('application/pdf', 'image/jpeg', 'image/png')
@@ -21,6 +22,7 @@ PROTECTED_FIELDS = frozenset({
     'krafikov_approval_fingerprint',
     'krafikov_run_id',
     'krafikov_severity',
+    'krafikov_flag',
 })
 CHECKED_FIELDS = frozenset({
     'move_type', 'partner_id', 'partner_bank_id', 'ref', 'invoice_date', 'invoice_date_due', 'date',
@@ -61,6 +63,11 @@ class AccountMove(models.Model):
     krafikov_severity = fields.Selection(
         SEVERITIES, string="Anomalies", readonly=True, copy=False, groups=INTERNAL_GROUPS,
         help="Highest severity among the open anomalies.",
+    )
+    krafikov_flag = fields.Selection(
+        FLAGS, string="Flag", readonly=True, copy=False, index='btree_not_null', groups=INTERNAL_GROUPS,
+        help="Set automatically from the severity and number of open anomalies and the total of the bill. "
+             "The rules are in the settings of the bill agent.",
     )
     krafikov_fingerprint = fields.Char(compute='_compute_krafikov_fingerprint', groups=INTERNAL_GROUPS)
     krafikov_approval_outdated = fields.Boolean(compute='_compute_krafikov_fingerprint', groups=INTERNAL_GROUPS)
@@ -133,7 +140,7 @@ class AccountMove(models.Model):
 
     @api.depends(
         'state', 'krafikov_approval_state', 'krafikov_approval_outdated', 'krafikov_run_id.state',
-        'krafikov_run_id.anomaly_ids.state', 'krafikov_severity',
+        'krafikov_run_id.anomaly_ids.state', 'krafikov_severity', 'krafikov_flag',
     )
     @api.depends_context('uid', 'lang')
     def _compute_krafikov_panel(self):
@@ -142,6 +149,7 @@ class AccountMove(models.Model):
             name: dict(Anomaly._fields[name]._description_selection(self.env))
             for name in ('code', 'severity', 'state', 'source')
         }
+        flags = dict(self._fields['krafikov_flag']._description_selection(self.env))
         for move in self:
             source = move.sudo()
             run = source.krafikov_run_id
@@ -156,6 +164,8 @@ class AccountMove(models.Model):
                 'approval': 'outdated' if source.krafikov_approval_outdated else source.krafikov_approval_state,
                 'approved_by': source.krafikov_approved_by_id.name or False,
                 'severity': source.krafikov_severity or False,
+                'flag': source.krafikov_flag or False,
+                'flag_label': flags.get(source.krafikov_flag, False),
                 'open_count': len(opened),
                 'blocking_count': len(opened.filtered(lambda a: a.severity == 'blocking')),
                 'can_accept': move.state == 'draft' and move._krafikov_user_can_approve(),
@@ -365,6 +375,7 @@ class AccountMove(models.Model):
         if run:
             values['krafikov_run_id'] = run.id
             values['krafikov_severity'] = False
+            values['krafikov_flag'] = False
         self._krafikov_write_protected(**values)
 
     # -------------------------------------------------------------------------
@@ -390,11 +401,13 @@ class AccountMove(models.Model):
         return new
 
     def _krafikov_update_severity(self):
+        """Update the highest severity and the flag."""
         for move in self.sudo():
             opened = move.krafikov_run_id.anomaly_ids.filtered(lambda anomaly: anomaly.state == 'open')
             severity = max(opened.mapped('severity'), key=SEVERITY_ORDER.get, default=False)
-            if move.krafikov_severity != severity:
-                move._krafikov_write_protected(krafikov_severity=severity)
+            flag = move.company_id._krafikov_get_flag(opened.mapped('severity'), abs(move.amount_total_signed))
+            if (move.krafikov_severity, move.krafikov_flag) != (severity, flag):
+                move._krafikov_write_protected(krafikov_severity=severity, krafikov_flag=flag)
 
     def _krafikov_revoke_outdated_approval(self):
         for move in self:
