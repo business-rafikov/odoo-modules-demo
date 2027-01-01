@@ -6,9 +6,10 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 
 **On hold. Development has not started, and no module code exists.**
 
+The repository and the cloud environment were renamed from `odoo-module-demo` to `odoo-modules-demo` on 2027-01-01.
+
 | Waiting for the owner | Needed before |
 |---|---|
-| Rename of the repository and the cloud environment (both were called `odoo-module-demo`) | Start |
 | Final approval of the [plan](02-implementation-plan.md) | Start |
 | Copyright holder's name for the licence | Phase 1 |
 | Approval of phases 1-7, and an Anthropic API key entered through the secure form, never in chat or in the repository | Phase 8 |

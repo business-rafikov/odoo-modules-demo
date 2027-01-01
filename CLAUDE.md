@@ -18,5 +18,5 @@
 - Perform all work in the main branch, in multiple commits. Do not create separate branches.
 - Create three modules: AI connector, main bill module, purchase order add-on. Write our own AI connector.
 - An approver may override serious (blocking) anomalies, with a written reason.
-- The user will rename the repository and the environment first. Wait for that and for the user's final approval before starting the implementation.
+- Wait for the user's final approval before starting the implementation. (The repository and environment were renamed to `odoo-modules-demo`.)
 - Record everything agreed with the user in the repository. Current state: `claude/03-decisions-and-status.md`.
