@@ -252,9 +252,13 @@ class AccountMove(models.Model):
         posting = self.env.cr.cache.get(POSTING_KEY, ())
         covered = self._krafikov_covered().filtered(lambda move: move.id not in posting)
         if vals.get('state') == 'posted':
-            covered.filtered(lambda move: move.state != 'posted')._krafikov_check_can_post()
+            drafts = covered.filtered(lambda move: move.state != 'posted')
+            drafts._krafikov_check_can_post()
         reopened = covered.filtered(lambda move: move.state == 'posted') if vals.get('state') == 'draft' else self.browse()
         result = super().write(vals)
+        if vals.get('state') == 'posted':
+            # The same call may have changed what was approved.
+            drafts._krafikov_check_can_post()
         if reopened:
             reopened._krafikov_require_approval()
         if vals.get('state') == 'cancel':

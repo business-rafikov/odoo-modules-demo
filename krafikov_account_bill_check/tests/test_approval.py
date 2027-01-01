@@ -47,6 +47,14 @@ class TestApproval(BillCheckCommon):
         self.assertBlocked((bill.sudo() | other).action_post)
         self.assertEqual(bill.state, 'draft')
 
+    def test_posting_cannot_hide_a_change(self):
+        bill = self.read_bill()
+        self.approve(bill)
+        for values in ({'ref': 'Other'}, {'partner_bank_id': False}):
+            with self.cr.savepoint() as savepoint:
+                self.assertBlocked(bill.with_user(self.clerk).write, {'state': 'posted', **values})
+                savepoint.rollback()
+
     def test_scheduled_posting_is_closed(self):
         bill = self.read_bill()
         bill.sudo().write({'auto_post': 'monthly', 'date': self.today})
