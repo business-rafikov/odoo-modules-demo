@@ -41,7 +41,15 @@ Upload / email
 | `account_bill_agent` | `account` | Agent, checks, approval |
 | `account_bill_agent_purchase` | the above and `purchase`; installs automatically when both are present | Reports price, quantity and already-billed differences. Reuses the bill-to-order linking that Community already has |
 
-Both modules are part of this project; neither is included in Odoo.
+Both modules are part of this project and this repository; neither is included in Odoo.
+
+They are separate Odoo modules because an Odoo dependency is mandatory. If the main module depended on `purchase`, every customer would have to install the Purchase app, even those who never use purchase orders. With the split:
+
+| Customer has | Result |
+|---|---|
+| Invoicing only | Main module works; no purchase order checks |
+| Invoicing and Purchase | Odoo installs the second module by itself; the `PO_MISMATCH` check and order lookup appear |
+| Purchase removed later | The second module is removed with it; the main module keeps working |
 
 ### Data
 
@@ -84,6 +92,8 @@ The anomaly records are the single source. Everything else displays or refers to
 | Bill list | Severity badge and filters | Find the bills that need attention |
 | Chatter, internal note | One summary per run, and each approval, rejection or override with its reason | Permanent history |
 | Activity for the approver | One "Approve vendor bill" task per bill | Notification without one message per anomaly |
+
+An anomaly is its own database record (`bill.agent.anomaly`) linked to one bill; a bill can have any number of them. Each run adds new records. Records from earlier runs stay as history, and only those from the latest run count for approval.
 
 Anomalies are never written into the bill's own notes or lines, and they are internal only: a vendor with portal access must not see them.
 
@@ -131,7 +141,7 @@ Standard Odoo list, form and search views, plus one small OWL component that sho
 | 5 | Anomaly rules and purchase module | Each rule has a triggering and a non-triggering test |
 | 6 | Interface and demo data | Browser test covers upload to approval with the scripted provider |
 | 7 | Documentation and README | Business README with a full index of `/claude` and the untested warning |
-| 8 | **Postponed:** evaluation with real AI | Starts only when the owner asks. Accuracy and cost measured on about 12 synthetic invoices, with one external and one local model |
+| 8 | **Last step:** test with real Claude Haiku 5.5 | Starts only after the owner has approved phases 1-7. Accuracy and cost measured on about 12 synthetic invoices. The README warning is then updated to state what was tested |
 
 Approval comes before AI on purpose: the safety rule is in place before anything can fill a bill.
 
@@ -158,7 +168,7 @@ Architecture, installation and configuration, user guide, anomaly reference, sec
 - **Privacy:** external providers receive the invoice. With a local model it stays on the company's own servers.
 - **Hosting:** needs a server where Python packages can be installed.
 - **Out of scope for version 1:** automatic payment, multi-level approval, customer invoices, provider interfaces beyond the two listed.
-- **Needed from the owner:** the copyright holder's name for the licence. An API key is needed only for phase 8.
+- **Needed from the owner:** the copyright holder's name for the licence. An Anthropic API key is needed only for phase 8; it is never committed to the repository. Work is committed directly to `main`, in several small commits per phase.
 
 ## Required README warning
 
