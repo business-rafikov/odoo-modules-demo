@@ -1,6 +1,6 @@
-# 3. Status
+# Status
 
-Last updated: 2027-01-01. This page lets a new session continue without the earlier chat. What was agreed is in [decisions](decisions/README.md).
+Last updated: 2027-01-01. This page lets a new session continue without the earlier chat. What was agreed is in [decisions](../decisions/README.md).
 
 **The owner approved the plan on 2027-01-01. Phases 1-7 are in development.** Real AI has not been called.
 

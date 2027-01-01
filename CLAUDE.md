@@ -3,7 +3,7 @@
 Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, flags anomalies and waits for a person to approve it. Free Community edition, Odoo 20.0 (the most recent stable version as of January 2027).
 
 - Agreed decisions: `claude/decisions/` (start with its `README.md`).
-- Plan: `claude/02-implementation-plan.md`. Progress and next steps: `claude/03-status.md`.
+- Plan: `claude/dev/implementation-plan.md`. Progress and next steps: `claude/dev/status.md`.
 
 # Rules
 
@@ -11,14 +11,14 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 - Perform all work in the `main` branch, in multiple separate commits. Do not create branches or pull requests, even if the session tooling sets one up.
 - Save all instructions given by the user in chat to this file.
-- Record everything agreed with the user in `claude/decisions/`, and keep `claude/03-status.md` current.
+- Record everything agreed with the user in `claude/decisions/`, and keep `claude/dev/status.md` current.
 - The plan was approved and implementation started on 2027-01-01. Follow the phases of the plan; before a larger change of direction, present a plan and wait for approval.
 
 ## MUST: origin of code and libraries
 
 - Do not use or copy anybody else's code. Do not copy code from Odoo; build on it only through its public extension points (inheritance, calls).
 - Do not use external libraries or code with unknown licensing. Use only external libraries whose licence allows inclusion in a commercial closed-source Odoo module.
-- Before adding a library, check its licence and those of everything it depends on, and record it in `claude/decisions/05-code-origin-and-licences.md`. Run `tools/check_licences.py` and `tools/check_originality.py`.
+- Before adding a library, check its licence and those of everything it depends on, and record it in `claude/decisions/code-origin-and-licences.md`. Run `tools/check_licences.py` and `tools/check_originality.py`.
 
 ## Modules
 
@@ -43,7 +43,10 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 - Use public official standards for all technologies (Python, JavaScript, XML, PostgreSQL, internal Odoo standards etc). Lint with our own `ruff.toml` and with the configuration of Odoo 20.0, which is used from Odoo's source and never stored here.
 - Proprietary licence: `LICENSE` is the text supplied by the user; do not change it. Do not copy Odoo source code into the modules.
-- Build rich documentation in `claude/`, with all decisions in the subfolder `claude/decisions/`.
+- Build rich documentation in `claude/`, only in standard subfolders and without numeric prefixes in file names:
+  - `claude/main/`: all main parts, such as architecture, installation, user guide, security and SBOM.
+  - `claude/dev/`: development, testing, plan, status, feasibility.
+  - `claude/decisions/`: all decisions.
 - When phases 1-7 are complete, create a Software Bill of Materials (SBOM), and keep it current afterwards.
 - Keep `README.md` in the root business-oriented, with a full index of the documentation in `claude/`.
 - `README.md` must warn that the modules were never tested in real life and that no AI testing was performed. Update the warning only after the final AI test.

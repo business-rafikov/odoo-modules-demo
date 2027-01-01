@@ -1,6 +1,6 @@
-# 2. Implementation plan
+# Implementation plan
 
-Status: **approved by the owner on 2027-01-01, in development.** Background: [feasibility check](01-feasibility.md). Agreements: [decisions](decisions/README.md). Progress: [status](03-status.md).
+Status: **approved by the owner on 2027-01-01, in development.** Background: [feasibility check](feasibility.md). Agreements: [decisions](../decisions/README.md). Progress: [status](status.md).
 
 ## What the user gets
 

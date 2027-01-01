@@ -7,3 +7,4 @@
 | Phases 1-7 need the owner's approval before phase 8, the test with real AI | owner |
 | Every instruction given in chat is saved in `CLAUDE.md` | owner |
 | Everything agreed is recorded in `claude/decisions/`, rich documentation in `claude/` | owner |
+| Documentation in standard folders: `claude/main/` for all main parts, `claude/dev/` for development, `claude/decisions/`. No numeric prefixes in file names | owner |

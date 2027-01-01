@@ -1,4 +1,4 @@
-# 1. Feasibility and market check
+# Feasibility and market check
 
 Checked on 2027-01-01 against Odoo Community `20.0`, commit `170e4dae`.
 
