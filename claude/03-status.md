@@ -6,7 +6,6 @@ Last updated: 2027-01-01. This page lets a new session continue without the earl
 
 | Waiting for the owner | Needed before |
 |---|---|
-| Copyright holder's name for the licence | Release |
 | Approval of phases 1-7, and an Anthropic API key entered through the secure form, never in chat or in the repository | Phase 8 |
 
 ## Notes for the developer

@@ -30,12 +30,13 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 - All limits of AI usage must be configurable in the user interface of the AI connector module, on its own settings page.
 - Default model: the basic Haiku model (`claude-haiku-5-5`), for testing.
 - **Do not call real AI** until the user has given final approval of phases 1-7. The test with the real Haiku model is the last step. Until then, use the scripted provider and simulated servers.
+- Supplier invoices (PDF and images) must be supported in English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil and Vietnamese.
 - Never put an API key in chat, code, logs or the repository.
 
 ## Code and documentation
 
 - Use public official standards for all technologies (Python, JavaScript, XML, PostgreSQL, internal Odoo standards etc). Lint with the `ruff` configuration of Odoo 20.0.
-- Proprietary licence. Do not copy Odoo source code into the modules.
+- Proprietary licence: `LICENSE` is the text supplied by the user; do not change it. Mark third-party files as such. Do not copy Odoo source code into the modules.
 - Build rich documentation in `claude/`, with all decisions in the subfolder `claude/decisions/`.
 - Keep `README.md` in the root business-oriented, with a full index of the documentation in `claude/`.
 - `README.md` must warn that the modules were never tested in real life and that no AI testing was performed. Update the warning only after the final AI test.

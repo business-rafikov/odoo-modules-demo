@@ -1,3 +1,5 @@
+# Based on ruff.toml of Odoo 20.0 (https://github.com/odoo/odoo), Copyright Odoo S.A., LGPL-3.0.
+# Third-party material in the sense of section 5 of the LICENSE file.
 # Copy of the configuration of Odoo 20.0, without EM101: Odoo lists it as advice that its own checks do not enforce.
 
 # automatically generated file by the runbot nightly ruff checks, do not modify
