@@ -38,18 +38,21 @@ Upload / email
 
 | Module | Depends on | Purpose |
 |---|---|---|
-| `account_bill_agent` | `account` | Agent, checks, approval |
-| `account_bill_agent_purchase` | the above and `purchase`; installs automatically when both are present | Reports price, quantity and already-billed differences. Reuses the bill-to-order linking that Community already has |
+| `ai_model_connector` | `base_setup` | Connects to external or local AI models; not specific to invoices, so other modules can reuse it |
+| `account_bill_agent` | `ai_model_connector`, `account` | Agent, anomalies, approval |
+| `account_bill_agent_purchase` | `account_bill_agent`, `purchase`; installs automatically when both are present | Reports price, quantity and already-billed differences. Reuses the bill-to-order linking that Community already has |
 
-Both modules are part of this project and this repository; neither is included in Odoo.
+All three are part of this project and this repository; none is included in Odoo. Customers install `account_bill_agent`; Odoo adds the connector by itself.
 
-They are separate Odoo modules because an Odoo dependency is mandatory. If the main module depended on `purchase`, every customer would have to install the Purchase app, even those who never use purchase orders. With the split:
+Anomalies stay in the main module because most of their logic is about bills. The general part is kept apart from the bill rules in the code, so that it can be extracted later if another module needs it.
+
+The purchase add-on is separate because an Odoo dependency is mandatory. If the main module depended on `purchase`, every customer would have to install the Purchase app, even those who never use purchase orders. With the split:
 
 | Customer has | Result |
 |---|---|
 | Invoicing only | Main module works; no purchase order checks |
-| Invoicing and Purchase | Odoo installs the second module by itself; the `PO_MISMATCH` check and order lookup appear |
-| Purchase removed later | The second module is removed with it; the main module keeps working |
+| Invoicing and Purchase | Odoo installs the add-on by itself; the `PO_MISMATCH` check and order lookup appear |
+| Purchase removed later | The add-on is removed with it; the main module keeps working |
 
 ### Data
 
@@ -69,7 +72,7 @@ They are separate Odoo modules because an Odoo dependency is mandatory. If the m
 
 ### AI connector
 
-The agent talks to one internal interface. An administrator chooses the provider and model in the settings, per company, without code changes.
+Lives in `ai_model_connector`. The agent talks to one internal interface. An administrator chooses the provider and model in the settings, per company, without code changes.
 
 | Provider | For | How |
 |---|---|---|
@@ -134,7 +137,7 @@ Standard Odoo list, form and search views, plus one small OWL component that sho
 
 | # | Phase | Done when |
 |---|---|---|
-| 1 | Module skeleton, proprietary licence, models, `ir.access` security, settings, CI | Installs cleanly on 20.0; access tests pass |
+| 1 | Skeletons of the three modules, proprietary licence, models, `ir.access` security, settings, CI | Installs cleanly on 20.0; access tests pass |
 | 2 | Approval check and fingerprint | Tests show every posting route is blocked without approval |
 | 3 | Intake, background worker, scripted client | Upload and email both reach a filled draft without network access |
 | 4 | AI connector (Anthropic and OpenAI-compatible) and tools | Against simulated servers only: switching providers, errors, refusals, limits and injected instructions are tested |

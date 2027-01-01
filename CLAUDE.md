@@ -16,5 +16,6 @@
 - The connector for AI models must allow switching between external paid models and local models.
 - Test with the real Haiku model in this project, but only as the final step, after the user's final approval of all initial development steps. Until then, do not call real AI.
 - Perform all work in the main branch, in multiple commits. Do not create separate branches.
+- Create three modules: AI connector, main bill module, purchase order add-on. Write our own AI connector.
 - An approver may override serious (blocking) anomalies, with a written reason.
 - Wait for the user's final approval before starting the implementation.
