@@ -1,6 +1,6 @@
 # 2. Implementation plan
 
-Status: **proposed, waiting for the owner's final approval.** No module code exists yet. Background: [feasibility check](01-feasibility.md).
+Status: **proposed, waiting for the owner's final approval.** No module code exists yet. Background: [feasibility check](01-feasibility.md). Agreements and open points: [decisions and status](03-decisions-and-status.md).
 
 ## What the user gets
 
@@ -66,7 +66,7 @@ The purchase add-on is separate because an Odoo dependency is mandatory. If the 
 
 - **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`) by default, for testing. Configurable; see [AI connector](#ai-connector).
 - **Loop:** runs inside Odoo, with limits on turns, tokens and time. Anthropic's hosted Managed Agents is the alternative. It is in beta, keeps session history, and would need an agent set up in every customer's account, which suits an installable module less well.
-- **Tools:** `search_vendor`, `get_vendor_history`, `search_taxes`, `search_accounts`, `search_purchase_orders`, `submit_bill`. Lookups use the access rights and company of the responsible user.
+- **Tools:** `search_vendor`, `get_vendor_history`, `search_taxes`, `search_accounts`, `submit_bill`; the purchase add-on adds `search_purchase_orders`. Lookups use the access rights and company of the responsible user.
 - **Failures:** temporary errors are retried. A refusal, an invalid answer or a timeout leaves a normal empty draft with a clear message, so the invoice is never lost.
 - **No key needed for tests:** a scripted provider replaces the AI in automated tests and the demo.
 
@@ -111,7 +111,7 @@ Anomalies are never written into the bill's own notes or lines, and they are int
 | `VAT_MISMATCH` | VAT number is invalid or differs from the vendor's | Warning |
 | `AMOUNT_UNUSUAL` | Far from the vendor's usual amount; works from 3 bills, Odoo's own check from 10 | Warning |
 | `DATE_SUSPICIOUS` | Future, very old, or due before the invoice date | Warning |
-| `PO_MISMATCH` | Price or quantity differs from the purchase order, or it is already billed | Warning |
+| `PO_MISMATCH` | Price or quantity differs from the purchase order, or it is already billed (purchase add-on) | Warning |
 | `LOW_CONFIDENCE` | The agent is unsure about a field | Warning |
 | `AI_OBSERVATION` | Anything else the agent noticed, labelled as its opinion | Information |
 
