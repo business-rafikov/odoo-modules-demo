@@ -1,95 +1,34 @@
-# Based on ruff.toml of Odoo 20.0 (https://github.com/odoo/odoo), Copyright Odoo S.A., LGPL-3.0.
-# Third-party material in the sense of section 5 of the LICENSE file.
-# Copy of the configuration of Odoo 20.0, without EM101: Odoo lists it as advice that its own checks do not enforce.
-
-# automatically generated file by the runbot nightly ruff checks, do not modify
-# for ruff version 0.16.1 (or higher)
-# note: 'E241', 'E272', 'E201', 'E221' are ignored on runbot in test files when formating a table like structure (more than two space)
-# some rules present here are not enabled on runbot (yet) but are still advised to follow when possible : ["B904", "COM812", "E741", "EM101", "I001", "RET", "RUF021", "RUF102", "TID252", "TRY002", "UP006", "UP007"]
-
-
+# Rules of this project. The workflow also checks the code with the configuration that Odoo publishes for its
+# own code, which is downloaded for that purpose and not stored here.
 target-version = "py312"
+line-length = 120
 
 [lint]
-preview = true
-external = ["OLS"]
-select = [
-    "BLE",        # flake8-blind-except
-    "C",          # flake8-comprehensions
-    "COM",        # flake8-commas
-    "E",          # pycodestyle Error
-    "EM",         # flake8-errmsg
-    "EXE",        # flake8-executable
-    "F",          # Pyflakes
-    "FA",         # flake8-future-annotations
-    "FLY",        # flynt
-    "G",          # flake8-logging-format
-    "I",          # isort
-    "ICN",        # flake8-import-conventions
-    "INT",        # flake8-gettext
-    "ISC",        # flake8-implicit-str-concat
-    "LOG",        # flake8-logging
-    "PGH",        # pygrep-hooks
-    "PIE",        # flake8-pie
-    "PLC",        # Pylint Convention
-    "PLE",        # Pylint Error
-    "PLW",        # Pylint Warning
-    "PYI",        # flake8-pyi
-    "RET",        # flake8-return
-    "RUF",        # Ruff-specific rules
-    "SIM",        # flake8-simplify
-    "SLOT",       # flake8-slots
-    "T",          # flake8-print
-    "TC",         # flake8-type-checking
-    "TID",        # flake8-tidy-imports
-    "TRY",        # tryceratops
-    "UP",         # pyupgrade
-    "W",          # pycodestyle Warning
-    "YTT",        # flake8-2020
-]
+select = ["B", "BLE", "C4", "DTZ", "E", "F", "G", "I", "PIE", "PL", "RET", "RUF", "S", "SIM", "UP", "W"]
 ignore = [
-    "C408",       # unnecessary-collection-call
-    "C420",       # unnecessary-dict-comprehension-for-iterable
-    "C901",       # complex-structure
-    "E266",       # multiple-leading-hashes-for-block-comment
-    "E501",       # line-too-long
-    "E713",       # not-in-test
-    "EM101",      # raw-string-in-exception
-    "EM102",      # f-string-in-exception
-    "FA100",      # future-rewritable-type-annotation
-    "PGH003",     # blanket-type-ignore
-    "PIE790",     # unnecessary-placeholder
-    "PIE808",     # unnecessary-range-start
-    "PLC2701",    # import-private-name
-    "PLW0717",    # too-many-statements-in-try-clause
-    "PLW2901",    # redefined-loop-name
-    "RUF001",     # ambiguous-unicode-character-string
-    "RUF005",     # collection-literal-concatenation
-    "RUF012",     # mutable-class-default
-    "RUF067",     # non-empty-init-module
-    "RUF075",     # fallible-context-manager
-    "RUF100",     # unused-noqa
-    "RUF105",     # noqa-comments
-    "RUF201",     # rule-codes-in-selectors
-    "SIM102",     # collapsible-if
-    "SIM105",     # suppressible-exception
-    "SIM108",     # if-else-block-instead-of-if-exp
-    "SIM109",     # compare-with-tuple
-    "SIM117",     # multiple-with-statements
-    "TRY003",     # raise-vanilla-args
-    "TRY300",     # try-consider-else
-    "TRY400",     # error-instead-of-exception
-    "UP031",      # printf-string-formatting
+    "E501",    # long texts for the user stay on one line
+    "B904",    # Odoo translates exceptions, the cause is added where it helps
+    "PLC0415", # imports inside functions are judged in review
+    "PLR09",   # size of functions
+    "PLW2901", # reassigned loop variables
+    "SIM105",
+    "PLR2004", # plain numbers in comparisons
+    "RUF001",  # the texts are in many scripts
+    "RUF002",
+    "RUF003",
+    "RUF012",  # Odoo models declare attributes as lists and dicts
+    "RUF067",  # code in __init__.py, where Odoo expects the hooks
 ]
 
 [lint.per-file-ignores]
-"**/__init__.py" = [
-    "F401",       # unused-import
-]
+"**/__init__.py" = ["F401"]
+"**/__manifest__.py" = ["B018"]
+"**/tests/*.py" = ["S"]
+"tools/*.py" = ["S"]
 
 [lint.isort]
-# https://www.odoo.com/documentation/latest/contributing/development/coding_guidelines.html#imports
-section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
-known-first-party = ["odoo"]
-known-local-folder = ["odoo.addons"]
+section-order = ["future", "standard-library", "third-party", "odoo", "odoo-addons", "first-party", "local-folder"]
 
+[lint.isort.sections]
+odoo = ["odoo"]
+odoo-addons = ["odoo.addons"]

@@ -18,4 +18,4 @@ Checked on 2027-01-01. This is a technical reading, not legal advice.
 - `Other proprietary` is a licence value that Odoo 20.0 accepts in a manifest.
 - The licence permits review only. A customer who uses the modules needs a separate written agreement (section 4).
 - The licence names "the publisher" and no person.
-- `ruff.toml` comes from Odoo and is marked as third-party material.
+- Code origin and the licences of libraries: [05](05-code-origin-and-licences.md).

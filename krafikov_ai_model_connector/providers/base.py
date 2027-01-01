@@ -151,7 +151,7 @@ class Provider:
             return [document]
         try:
             pages = list(PdfFileReader(io.BytesIO(document.content), strict=False).pages)
-        except Exception as error:  # noqa: BLE001 - the library raises many types on damaged files
+        except Exception as error:
             raise AIResponseError("The PDF is damaged or protected with a password.") from error
         if len(pages) > self.config['max_pages']:
             raise AIResponseError(f"The PDF has {len(pages)} pages. The limit is {self.config['max_pages']}.")
@@ -168,7 +168,7 @@ class Provider:
             raise AIConfigurationError("The PDF has no readable text, and the selected AI model cannot read images.")
         try:
             images = render_pages(document.content)
-        except Exception as error:  # noqa: BLE001 - see above
+        except Exception as error:
             raise AIResponseError("The pages of the PDF cannot be converted to images.") from error
         return [
             Document(f'{document.name} page {number}', 'image/jpeg', image)

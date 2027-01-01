@@ -14,6 +14,12 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 - Record everything agreed with the user in `claude/decisions/`, and keep `claude/03-status.md` current.
 - The plan was approved and implementation started on 2027-01-01. Follow the phases of the plan; before a larger change of direction, present a plan and wait for approval.
 
+## MUST: origin of code and libraries
+
+- Do not use or copy anybody else's code. Do not copy code from Odoo; build on it only through its public extension points (inheritance, calls).
+- Do not use external libraries or code with unknown licensing. Use only external libraries whose licence allows inclusion in a commercial closed-source Odoo module.
+- Before adding a library, check its licence and those of everything it depends on, and record it in `claude/decisions/05-code-origin-and-licences.md`. Run `tools/check_licences.py` and `tools/check_originality.py`.
+
 ## Modules
 
 - Three modules in the repository root:
@@ -35,8 +41,9 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 ## Code and documentation
 
-- Use public official standards for all technologies (Python, JavaScript, XML, PostgreSQL, internal Odoo standards etc). Lint with the `ruff` configuration of Odoo 20.0.
-- Proprietary licence: `LICENSE` is the text supplied by the user; do not change it. Mark third-party files as such. Do not copy Odoo source code into the modules.
+- Use public official standards for all technologies (Python, JavaScript, XML, PostgreSQL, internal Odoo standards etc). Lint with our own `ruff.toml` and with the configuration of Odoo 20.0, which is used from Odoo's source and never stored here.
+- Proprietary licence: `LICENSE` is the text supplied by the user; do not change it. Do not copy Odoo source code into the modules.
 - Build rich documentation in `claude/`, with all decisions in the subfolder `claude/decisions/`.
+- When phases 1-7 are complete, create a Software Bill of Materials (SBOM), and keep it current afterwards.
 - Keep `README.md` in the root business-oriented, with a full index of the documentation in `claude/`.
 - `README.md` must warn that the modules were never tested in real life and that no AI testing was performed. Update the warning only after the final AI test.

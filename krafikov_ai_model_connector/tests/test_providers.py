@@ -10,7 +10,6 @@ from reportlab.pdfgen.canvas import Canvas
 
 from odoo.tests import BaseCase, tagged
 
-from .fake_server import FakeAIServer, claude_answer, claude_error, openai_answer
 from odoo.addons.krafikov_ai_model_connector.providers import (
     AIConfigurationError,
     AIRefusalError,
@@ -24,6 +23,8 @@ from odoo.addons.krafikov_ai_model_connector.providers import (
     Tool,
     ToolResult,
 )
+
+from .fake_server import FakeAIServer, claude_answer, claude_error, openai_answer
 
 TOOL = Tool('lookup', "Look something up", {
     'type': 'object',
