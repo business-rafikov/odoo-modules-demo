@@ -1,0 +1,69 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run ruff==0.17.8 check .
+      - name: Check with the configuration of Odoo
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/odoo/odoo/20.0/ruff.toml -o "$RUNNER_TEMP/ruff.toml"
+          pipx run ruff==0.17.8 check --config "$RUNNER_TEMP/ruff.toml" --ignore EM101,I001 krafikov_*
+      - name: Check the licences of the libraries
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" tools/check_licences.py
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: invoicing only
+            modules: krafikov_account_bill_agent
+            tags: /krafikov_ai_model_connector,/krafikov_account_bill_agent
+          - name: with purchase
+            modules: krafikov_account_bill_agent,purchase
+            tags: /krafikov_account_bill_agent,/krafikov_account_bill_agent_purchase
+    name: test (${{ matrix.name }})
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: addons
+      - uses: actions/checkout@v4
+        with:
+          repository: odoo/odoo
+          ref: '20.0'
+          path: odoo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          grep -vE '^(python-ldap|psycopg2)' odoo/requirements.txt > requirements.txt
+          pip install -r requirements.txt -r addons/requirements.txt psycopg2-binary websocket-client
+      - name: Run tests
+        run: |
+          python odoo/odoo-bin -d test --db_host localhost --db_user odoo --db_password odoo \
+            --addons-path odoo/addons,addons -i ${{ matrix.modules }} --with-demo \
+            --test-tags '${{ matrix.tags }}' --stop-after-init --log-level=test
