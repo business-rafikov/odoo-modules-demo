@@ -24,6 +24,29 @@ All checks except the last two are calculations without AI, and work without the
 
 A bank account counts as known if somebody marked it as trusted in Odoo, or if it was used on an earlier posted bill of the vendor.
 
+## How names and numbers are compared
+
+The same company or number is often written in different ways. Fixed code in `krafikov_common/lib/matching.py` decides whether two values mean the same. It calls no AI.
+
+| Compared | Treated as equal | Kept apart |
+|---|---|---|
+| Bank accounts, invoice and order numbers | Other spaces, punctuation, upper or lower case, or digits of another script: `sa03 8000-0000` and `SA0380000000`, `၀၁၂` and `012` | Any other letter or digit |
+| VAT numbers | The same, and if only one has the country code: `BE0477472701` and `0477.472.701` | Two different country codes |
+| Company names | Other case, accents, punctuation or legal form (Ltd, Lda., ООО, 有限公司): `ООО «Северный Ветер»` and `Северный ветер, ООО`. Small typing errors in names of 8 letters or more | Short names with one different letter (Acme, Acne). Chinese names with one different character |
+
+- Names in different scripts are never equal, for example a Russian name and its spelling in Latin letters. See the [decision](../decisions/languages.md).
+- The list of legal forms is not complete. If one is missing, a name that differs only by it may not be recognised. The vendor is then not found by name, or a person gets a warning too many.
+
+The comparison is used with and without AI:
+
+| Moment | Use | Needs the agent |
+|---|---|---|
+| The AI asks for the vendor | The tool [`search_vendor`](ai.md#tools) compares the values that the AI read with the vendors in Odoo | Yes |
+| A bill is checked against the document | Bank account, VAT number, vendor and order number | Yes |
+| A bill is checked against other bills | Duplicates, also for bills entered by hand, and before a stablecoin payout | No |
+
+Why this is not left to the AI is in the [decisions](../decisions/anomalies-and-approval.md).
+
 ## Flags
 
 Each waiting bill also gets a flag, so that you see in the list what to look at first. An administrator sets the rules on *Settings > Bill Checks*. These are the defaults:

@@ -25,7 +25,7 @@ The model has no access to the database. It can only ask for one of these tools.
 
 | Tool | Returns | Module |
 |---|---|---|
-| `search_vendor` | Up to 10 vendors that match by name, VAT number or bank account, and which of these match | Bill agent |
+| `search_vendor` | Up to 10 vendors that [match](anomalies.md#how-names-and-numbers-are-compared) by name, VAT number or bank account, and which of these match | Bill agent |
 | `get_vendor_history` | The latest 5 posted bills of a vendor with lines, accounts and taxes | Bill agent |
 | `search_taxes` | Purchase taxes, also by rate | Bill agent |
 | `search_accounts` | Expense and asset accounts by name or code | Bill agent |
