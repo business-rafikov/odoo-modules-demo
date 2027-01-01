@@ -1,6 +1,8 @@
 # Rules of this project. The workflow also checks the code with the configuration that Odoo publishes for its
 # own code, which is downloaded for that purpose and not stored here.
+# The oldest version of Python that the code must work with
 target-version = "py312"
+# The longest line, in characters. Used when imports are sorted; long texts are allowed, see E501 below
 line-length = 120
 
 [lint]
@@ -65,15 +67,58 @@ ignore = [
     "RUF067",
 ]
 
+# Rules that are switched off only for certain files
 [lint.per-file-ignores]
-"**/__init__.py" = ["F401"]
-"**/__manifest__.py" = ["B018"]
-"**/tests/*.py" = ["S"]
-"tools/*.py" = ["S"]
+# Package files of Python
+"**/__init__.py" = [
+    # Import that is not used in the file itself: these files only load the other files
+    "F401",
+]
+# Descriptions of the modules for Odoo
+"**/__manifest__.py" = [
+    # Expression without effect: a manifest consists of a single dict that Odoo reads
+    "B018",
+]
+# Automated tests
+"**/tests/*.py" = [
+    # Security: tests use invented passwords and keys, and never run in production
+    "S",
+]
+# Tools for developers
+"tools/*.py" = [
+    # Security: run by developers on their own files, and not part of the modules
+    "S",
+]
 
+# Order of the imports
 [lint.isort]
-section-order = ["future", "standard-library", "third-party", "odoo", "odoo-addons", "first-party", "local-folder"]
+# The groups of imports, from top to bottom
+section-order = [
+    # Switches for features of future Python versions, which Python requires at the top
+    "future",
+    # Libraries that are part of Python
+    "standard-library",
+    # Libraries of other providers
+    "third-party",
+    # Odoo itself, defined below
+    "odoo",
+    # Modules of Odoo, also our own, defined below
+    "odoo-addons",
+    # Code of this repository that is imported by its full name
+    "first-party",
+    # Files of the same module, imported with a leading dot
+    "local-folder",
+]
 
+# Groups that Ruff does not know by itself
 [lint.isort.sections]
-odoo = ["odoo"]
-odoo-addons = ["odoo.addons"]
+# The framework
+odoo = [
+    # For example "from odoo import models"
+    "odoo",
+]
+# The modules
+odoo-addons = [
+    # For example "from odoo.addons.account.tests.common import ..."
+    "odoo.addons",
+]

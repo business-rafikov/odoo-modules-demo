@@ -65,7 +65,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 ## Code and documentation
 
 - Use public official standards for all technologies (Python, JavaScript, XML, PostgreSQL, internal Odoo standards etc). Lint with our own `ruff.toml` and with the configuration of Odoo 20.0, which is used from Odoo's source and never stored here.
-- In `ruff.toml`, every rule has its own line, with an explanatory comment on a separate line above it.
+- In `ruff.toml`, every item (rules, exceptions, all other settings) has its own line, with an explanatory comment on a separate line above it.
 - Proprietary licence: `LICENSE` is the text supplied by the user; do not change it. Do not copy Odoo source code into the modules.
 - Build rich documentation in `claude/`, only in standard subfolders and without numeric prefixes in file names:
   - `claude/main/`: all main parts, such as architecture, installation, user guide, security and SBOM.
