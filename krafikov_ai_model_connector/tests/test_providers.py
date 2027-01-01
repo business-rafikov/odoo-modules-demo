@@ -2,7 +2,7 @@ import base64
 import io
 import os
 import time
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PIL import Image
 from reportlab.lib.utils import ImageReader
@@ -226,7 +226,19 @@ class TestOpenAICompatibleProvider(BaseCase):
             self.assertEqual([part['type'] for part in content], ['image_url', 'image_url'])
             prefix, data = content[0]['image_url']['url'].split(',')
             self.assertEqual(prefix, 'data:image/jpeg;base64')
-            self.assertEqual(Image.open(io.BytesIO(base64.b64decode(data))).size, (200, 300))
+            self.assertEqual(max(Image.open(io.BytesIO(base64.b64decode(data))).size), 1754)
+
+    def test_pdf_with_unreliable_text_is_drawn(self):
+        pdf = Document('a.pdf', 'application/pdf', make_pdf("Invoice"))
+        broken = "ﺷﺮﻛﺔ النور للتجارة " * 5
+        for text in (broken, "தமிழ் காகித நிறுவனம் " * 5, "\ue001\ue002 total " * 10):
+            with patch('odoo.addons.krafikov_ai_model_connector.providers.base.PdfFileReader') as reader:
+                reader.return_value.pages = [Mock(**{'extract_text.return_value': text})]
+                self.assertEqual(self._ask_document(pdf, supports_pdf=False)[0]['type'], 'image_url')
+        for text in ("Счёт №, ООО «Северный Ветер» " * 3, "上海华信纸业有限公司 " * 5, "አዲስ ወረቀት " * 5):
+            with patch('odoo.addons.krafikov_ai_model_connector.providers.base.PdfFileReader') as reader:
+                reader.return_value.pages = [Mock(**{'extract_text.return_value': text})]
+                self.assertIn(text.strip(), self._ask_document(pdf, supports_pdf=False))
 
     def test_unreadable_documents(self):
         def ask(document, **values):
@@ -234,7 +246,7 @@ class TestOpenAICompatibleProvider(BaseCase):
                 'system', [Message(role='user', documents=[document])])
 
         scan = Document('scan.pdf', 'application/pdf', make_pdf())
-        with self.assertRaisesRegex(AIConfigurationError, "scan"):
+        with self.assertRaisesRegex(AIConfigurationError, "no readable text"):
             ask(scan, supports_pdf=False, supports_images=False)
         with self.assertRaisesRegex(AIConfigurationError, "images"):
             ask(Document('a.png', 'image/png', b'x'), supports_images=False)

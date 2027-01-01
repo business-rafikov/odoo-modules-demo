@@ -7,7 +7,7 @@
     'website': 'https://github.com/business-rafikov/odoo-modules-demo',
     'license': 'Other proprietary',
     'depends': ['base_setup'],
-    'external_dependencies': {'python': ['anthropic']},
+    'external_dependencies': {'python': ['anthropic', 'pypdfium2']},
     'data': [
         'security/ir.access.csv',
         'data/krafikov_ai_connection_data.xml',

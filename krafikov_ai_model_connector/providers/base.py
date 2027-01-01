@@ -1,15 +1,25 @@
 import io
+import threading
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-from PIL import Image, UnidentifiedImageError
+import pypdfium2
 
 from odoo.tools.pdf import PdfFileReader
 
 IMAGE_TYPES = ('image/jpeg', 'image/png')
 # Less text than this on a whole document means that it is a scan.
 MIN_TEXT_LENGTH = 40
+MAX_UNKNOWN_SHARE = 0.02
+SHAPED_SCRIPTS = (
+    'ARABIC', 'HEBREW', 'MYANMAR', 'KHMER', 'THAI', 'LAO', 'TAMIL', 'DEVANAGARI', 'BENGALI', 'GURMUKHI', 'GUJARATI',
+    'ORIYA', 'TELUGU', 'KANNADA', 'MALAYALAM', 'SINHALA',
+)
+PAGE_RESOLUTION = 150
+MAX_IMAGE_SIDE = 2000
+PDFIUM_LOCK = threading.Lock()
 
 
 class AIError(Exception):
@@ -151,58 +161,46 @@ class Provider:
             text = '\n\n'.join(page.extract_text() or '' for page in pages).strip()
         except Exception:  # noqa: BLE001 - fall back to the page images
             text = ''
-        if len(text) >= MIN_TEXT_LENGTH:
+        readable = len(text) >= MIN_TEXT_LENGTH and is_readable(text)
+        if readable and not (self.config['supports_images'] and needs_shaping(text)):
             return [f"Text of the document {document.name}:\n\n{text}"]
         if not self.config['supports_images']:
-            raise AIConfigurationError("The PDF is a scan without text, and the selected AI model cannot read images.")
-        images = self._extract_page_images(document, pages)
-        if not images:
-            raise AIResponseError("No text and no readable page image was found in the PDF.")
-        return images
-
-    def _extract_page_images(self, document, pages):
-        """Scanners store each page as one image. Return the largest image of every page."""
-        result = []
-        for number, page in enumerate(pages, start=1):
-            try:
-                image = extract_largest_image(page)
-                if image is None:
-                    continue
-                image.thumbnail((2000, 2000))
-                buffer = io.BytesIO()
-                image.convert('RGB').save(buffer, format='JPEG', quality=85)
-            except Exception:  # noqa: BLE001 - damaged or unusual image, reported below
-                continue
-            result.append(Document(f'{document.name} page {number}', 'image/jpeg', buffer.getvalue()))
-        if result and len(result) != len(pages):
-            raise AIResponseError("Some pages of the scanned PDF cannot be converted to images.")
-        return result
+            raise AIConfigurationError("The PDF has no readable text, and the selected AI model cannot read images.")
+        try:
+            images = render_pages(document.content)
+        except Exception as error:  # noqa: BLE001 - see above
+            raise AIResponseError("The pages of the PDF cannot be converted to images.") from error
+        return [
+            Document(f'{document.name} page {number}', 'image/jpeg', image)
+            for number, image in enumerate(images, start=1)
+        ]
 
 
-def extract_largest_image(page):
-    """Return the largest image of a PDF page as a Pillow image, or None.
+def is_readable(text):
+    """Tell whether the text of a PDF is real text. Fonts without a character table give meaningless signs."""
+    unknown = sum(
+        unicodedata.category(character) in ('Co', 'Cn', 'Cc') or character == '\ufffd'
+        for character in text if not character.isspace()
+    )
+    return unknown <= MAX_UNKNOWN_SHARE * len(text)
 
-    Done here because the ``images`` of the PDF library ignores images whose filters are written as a list.
+
+def needs_shaping(text):
+    """Tell whether the text has a script whose letters are stored in another order or form than they are drawn.
+
+    The text of such a PDF usually comes out with letters reversed, misplaced or lost, which is hard to notice.
     """
-    objects = page['/Resources'].get_object().get('/XObject')
-    images = [
-        image
-        for image in (reference.get_object() for reference in (objects.get_object().values() if objects else ()))
-        if image.get('/Subtype') == '/Image'
-    ]
-    if not images:
-        return None
-    image = max(images, key=lambda candidate: candidate['/Width'] * candidate['/Height'])
-    data = image.get_data()
-    try:
-        # JPEG and fax pages are complete image files.
-        return Image.open(io.BytesIO(data))
-    except UnidentifiedImageError:
-        pass
-    space = image.get('/ColorSpace').get_object()
-    if isinstance(space, list) and space[0] == '/ICCBased':
-        channels = space[1].get_object()['/N']
-    else:
-        channels = {'/DeviceGray': 1, '/DeviceRGB': 3, '/DeviceCMYK': 4}[space]
-    mode = '1' if image['/BitsPerComponent'] == 1 and channels == 1 else {1: 'L', 3: 'RGB', 4: 'CMYK'}[channels]
-    return Image.frombytes(mode, (image['/Width'], image['/Height']), data)
+    return any(unicodedata.name(character, '').startswith(SHAPED_SCRIPTS) for character in set(text))
+
+
+def render_pages(content):
+    """Draw every page of a PDF, as JPEG files."""
+    result = []
+    # PDFium must not be used by several threads at once.
+    with PDFIUM_LOCK, pypdfium2.PdfDocument(content) as pdf:
+        for page in pdf:
+            scale = min(PAGE_RESOLUTION / 72, MAX_IMAGE_SIDE / max(page.get_size()))
+            buffer = io.BytesIO()
+            page.render(scale=scale).to_pil().convert('RGB').save(buffer, format='JPEG', quality=85)
+            result.append(buffer.getvalue())
+    return result

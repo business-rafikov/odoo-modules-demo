@@ -67,7 +67,7 @@ class KrafikovAiConnection(models.Model):
     supports_pdf = fields.Boolean(
         string="Reads PDF",
         default=True,
-        help="If disabled, the text of a PDF is sent instead, or its page images when it is a scan.",
+        help="If disabled, the text of a PDF is sent instead, or images of its pages if it has no reliable text, for example scans and Arabic or Tamil documents.",
     )
     token_limit_parameter = fields.Selection(
         selection=[('max_tokens', "max_tokens"), ('max_completion_tokens', "max_completion_tokens")],
