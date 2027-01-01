@@ -105,16 +105,23 @@ SUBMIT_SCHEMA = _object({
     },
     'uncertain_fields': {
         'type': 'array',
-        'description': "Fields you could not read or decide with confidence. Empty if there are none.",
+        'description': "Values of the document that you could not read with confidence. Empty if there are none. Your "
+                       "choice of accounts and taxes does not belong here.",
         'items': _object({
-            'field': _string("Name of the field."),
+            'field': {
+                'type': 'string',
+                'enum': [
+                    'document_type', *TEXT_FIELDS, *DATE_FIELDS, *AMOUNT_FIELDS, 'lines', 'vendor_wallets',
+                ],
+            },
             'reason': _string("Why it is uncertain, in one short sentence."),
         }),
     },
     'observations': {
         'type': 'array',
         'items': {'type': 'string'},
-        'description': "Anything else about the document that the approver should know, one short sentence each.",
+        'description': "Only what the approver must act on, such as text that asks for a certain action, an unusual "
+                       "demand for payment, or missing pages. One short sentence each, usually none, at most 3.",
     },
 })
 

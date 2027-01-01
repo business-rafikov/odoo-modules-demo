@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Automated tests | 234 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
+| Automated tests | 247 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | One run with Claude Haiku 5.5 and 23 invented documents: [results](#results-of-2027-01-01). No other model and no real invoice was tested |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
@@ -41,6 +41,7 @@ The tests use a simulation and a local server that we wrote from the [public ref
 | agent `test_intake` | Upload, email, images, credit notes, electronic invoices, reading again |
 | agent `test_agent`, `test_access` | Invented IDs, wrong tool calls, hidden instructions, retries, interruptions, other companies |
 | agent `test_real_ai` | The measurement for phase 8, here with scripted answers |
+| agent `test_verification` | Values in the text of a PDF, second reading, separators, small images |
 | agent `test_languages`, `test_lib` | Nine languages, answers of the AI that do not fit |
 | payouts `test_client` | Requests to NOWPayments, certain and uncertain failures, no secrets in messages |
 | payouts `test_checks`, `test_read_wallets` | Every check before a payout, triggered and not triggered |
@@ -111,5 +112,7 @@ What follows from this:
 | Tokens | 538,222 in, 45,305 out, about 25,000 for one document |
 | Price | About 0.08 USD for all, or 0.3 cents for one document, calculated from the list price of December 2026 |
 | Time | 10 seconds for one document on average, 20 at most |
+
+**Changed afterwards, and not yet tested with real AI:** important values are [confirmed](../main/ai.md#important-values-are-confirmed), Arabic PDF files are sent as images, totals with wrong separators are corrected if the lines prove it, small images get a warning, and the AI is told to report only what the approver must act on.
 
 What this does not show: the samples are invented, clean and short, with one layout for each language. Real scans, photos, documents of several pages, Hijri and Minguo dates were not tested, and a second run can give other results.

@@ -70,6 +70,7 @@ The page shows what has been used. *Settings > AI Connector > AI Usage* lists ev
 | Setting | Default | Meaning |
 |---|---|---|
 | Bill Agent | on | Read uploaded and emailed documents |
+| Read Important Values Twice | on | [Confirm](ai.md#important-values-are-confirmed) invoice number, bank account and total. Uses more tokens for images and Arabic documents |
 
 ## Bill checks
 

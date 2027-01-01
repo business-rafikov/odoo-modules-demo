@@ -175,7 +175,9 @@ class Provider:
             raise AIResponseError("The PDF is damaged or protected with a password.") from error
         if len(pages) > self.config['max_pages']:
             raise AIResponseError(f"The PDF has {len(pages)} pages. The limit is {self.config['max_pages']}.")
-        if self.config['supports_pdf']:
+        if self.config['supports_pdf'] and not (
+            self.config['supports_images'] and has_right_to_left_text(read_pdf_text(document.content))
+        ):
             return [document]
         try:
             text = '\n\n'.join(page.extract_text() or '' for page in pages).strip()
@@ -224,6 +226,25 @@ def needs_shaping(text):
     The text of such a PDF usually comes out with letters reversed, misplaced or lost, which is hard to notice.
     """
     return any(unicodedata.name(character, '').startswith(SHAPED_SCRIPTS) for character in set(text))
+
+
+def has_right_to_left_text(text):
+    """Tell whether the text has letters such as Arabic ones.
+
+    A PDF often stores such lines in the order in which they are drawn, and then a number like 2026-0731 comes
+    out as 0731-2026.
+    """
+    return any(unicodedata.bidirectional(character) in ('R', 'AL') for character in set(text))
+
+
+def read_pdf_text(content):
+    """Return the text that a PDF contains, or an empty string if it has none that makes sense."""
+    try:
+        with PDFIUM_LOCK, pypdfium2.PdfDocument(content) as pdf:
+            text = '\n'.join(page.get_textpage().get_text_range() for page in pdf).strip()
+    except Exception:  # noqa: BLE001 - many kinds of damage, and a PDF without text is normal
+        return ''
+    return text if len(text) >= MIN_TEXT_LENGTH and is_readable(text) else ''
 
 
 def render_pages(content):

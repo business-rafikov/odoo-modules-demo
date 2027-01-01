@@ -14,6 +14,8 @@ class BillAgentCommon(BillCheckCommon):
             'name': "Scripted", 'provider': 'scripted', 'script': '{}',
         })
         cls.company.krafikov_ai_connection_id = cls.connection
+        # Most scripts have the answers of one reading only.
+        cls.company.krafikov_read_twice = False
 
     @classmethod
     def call(cls, name, /, **arguments):

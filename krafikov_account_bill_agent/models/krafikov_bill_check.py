@@ -1,6 +1,7 @@
 import json
 import logging
 import time
+from dataclasses import replace
 from datetime import timedelta
 
 from odoo import Command, api, fields, models, modules
@@ -8,6 +9,8 @@ from odoo.exceptions import AccessError, LockError, UserError, ValidationError
 from odoo.fields import Domain
 
 from odoo.addons.krafikov_account_bill_agent.lib.prompt import (
+    CONFIRM_SYSTEM_PROMPT,
+    CONFIRM_USER_PROMPT,
     SYSTEM_PROMPT,
     USER_PROMPT,
 )
@@ -15,6 +18,14 @@ from odoo.addons.krafikov_account_bill_agent.lib.proposal import (
     SUBMIT_SCHEMA,
     ProposalError,
     clean_proposal,
+)
+from odoo.addons.krafikov_account_bill_agent.lib.verification import (
+    CONFIRM_SCHEMA,
+    CONFIRMED_FIELDS,
+    correct_separators,
+    find_unconfirmed,
+    get_small_size,
+    is_same,
 )
 from odoo.addons.krafikov_ai_model_connector.providers import (
     AgentReport,
@@ -25,6 +36,9 @@ from odoo.addons.krafikov_ai_model_connector.providers import (
     Document,
     Message,
     Tool,
+    has_right_to_left_text,
+    read_pdf_text,
+    render_pages,
 )
 from odoo.addons.krafikov_common.lib.calendars import (
     CALENDARS,
@@ -43,6 +57,8 @@ _logger = logging.getLogger(__name__)
 # A job takes further bills only within this time, because the server limits the time of a job.
 SECONDS_PER_JOB = 10
 MAX_RESULTS = 30
+# The important values stand on the first pages or on the last one.
+FIRST_PAGES_TO_CONFIRM = 2
 # Vendors whose names are compared one by one, which finds other spellings that a database search misses.
 MAX_COMPARED_VENDORS = 5000
 EXPENSE_ACCOUNT_TYPES = (
@@ -295,9 +311,9 @@ class KrafikovBillCheck(models.Model):
         )
         session = LookupSession()
         tools = self._get_tools()
-        message = Message(role='user', text=USER_PROMPT, documents=[
-            Document(attachment.name, attachment.mimetype, attachment.raw.content),
-        ])
+        document = Document(attachment.name, attachment.mimetype, attachment.raw.content)
+        message = Message(role='user', text=USER_PROMPT, documents=[document])
+        deadline = time.monotonic() + limits.time_limit
         agent = self.with_env(env)
 
         def call_tool(name, arguments):
@@ -314,7 +330,85 @@ class KrafikovBillCheck(models.Model):
             system, message, [tool for tool, _handler in tools.values()], call_tool, limits, report,
             company=company,
         )
-        return session.proposal
+        proposal = session.proposal
+        if proposal['document_type'] != 'other':
+            self._confirm_proposal(connection, document, proposal, limits, report, deadline)
+        return proposal
+
+    def _confirm_proposal(self, connection, document, proposal, limits, report, deadline):
+        """Correct wrong separators, and name the important values that a second look does not confirm."""
+        def doubt(field, reason):
+            proposal['uncertain_fields'].append({'field': field, 'reason': reason})
+
+        if correct_separators(proposal):
+            doubt('total', self.env._("The dots in the totals were taken as thousands separators, because the lines prove it."))
+        is_pdf = document.mimetype == 'application/pdf'
+        if not is_pdf and (size := get_small_size(document.content)):
+            doubt('document', self.env._(
+                "The image is small (%(width)s × %(height)s pixels), so small print can be misread. Ask for the PDF or a larger image.",
+                width=size[0], height=size[1],
+            ))
+        if not self.company_id.krafikov_read_twice:
+            return
+        text = read_pdf_text(document.content) if is_pdf else ''
+        names = find_unconfirmed(proposal, '' if has_right_to_left_text(text) else text)
+        if not names:
+            return
+        try:
+            second = self._read_again(connection, document, limits, report, deadline)
+        except AIError as error:
+            # The first answer is complete and paid for.
+            _logger.info("Bill agent run %s: the second reading failed: %s", self.id, error)
+            second = None
+        for name in names:
+            if second is None:
+                doubt(name, self.env._("The value could not be confirmed by a second reading. Compare it with the document."))
+            elif not is_same(name, proposal[name], second[name]):
+                doubt(name, self.env._(
+                    "Two readings differ: %(first)s and %(second)s. Compare with the document.",
+                    first=proposal[name], second=second[name] or '-',
+                ))
+
+    def _read_again(self, connection, document, limits, report, deadline):
+        """Ask the model once more for the important values, without telling it the first answer.
+
+        :raise AIError: if there is no usable answer
+        """
+        # Another name, so that a script can tell the two readings apart.
+        documents = [replace(document, name=f'{document.name}, second reading')]
+        if document.mimetype == 'application/pdf' and connection.supports_images:
+            # Another view than the first time, which does not depend on the text in the PDF.
+            pages = render_pages(document.content)
+            documents = [
+                Document(f'{document.name}, page {number}', 'image/jpeg', page)
+                for number, page in enumerate(pages, start=1)
+                if number <= FIRST_PAGES_TO_CONFIRM or number == len(pages)
+            ]
+        values = {}
+
+        def call_tool(name, arguments):
+            if set(arguments) != set(CONFIRMED_FIELDS) or not all(isinstance(value, str) for value in arguments.values()):
+                return "All three values must be strings.", True, False
+            values.update({name: value[:200] for name, value in arguments.items()})
+            return 'ok', False, True
+
+        second = AgentReport()
+        try:
+            connection._run_agent(
+                CONFIRM_SYSTEM_PROMPT, Message(role='user', text=CONFIRM_USER_PROMPT, documents=documents),
+                [Tool('report_values', "Hand in the three values. This ends the task.", CONFIRM_SCHEMA)], call_tool,
+                replace(
+                    limits, max_turns=min(limits.max_turns, 3), time_limit=deadline - time.monotonic(),
+                    max_tokens=limits.max_tokens - report.input_tokens - report.output_tokens,
+                ),
+                second, company=self.company_id,
+            )
+        finally:
+            report.turns += second.turns
+            report.input_tokens += second.input_tokens
+            report.output_tokens += second.output_tokens
+            report.calls += second.calls
+        return values
 
     @api.model
     def _get_tools(self):

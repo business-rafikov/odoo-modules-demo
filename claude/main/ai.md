@@ -31,6 +31,7 @@ The model has no access to the database. It can only ask for one of these tools.
 | `search_accounts` | Expense and asset accounts by name or code | Bill agent |
 | `convert_date` | The Gregorian date for an Ethiopian, Hijri or Minguo one. Official Hijri dates can differ by a day | Bill agent |
 | `submit_bill` | Nothing. It hands in the proposal and ends the task | Bill agent |
+| `report_values` | Nothing. It hands in the three values of the [second reading](#important-values-are-confirmed), in which it is the only tool | Bill agent |
 | `search_purchase_orders` | Up to 10 open orders of a vendor | `krafikov_account_bill_agent_purchase_link` |
 
 - The tools are sent in the standard `tools` field of the AI service, each with name, description and JSON Schema. The instructions name them only to say when to use which.
@@ -53,11 +54,23 @@ The model itself recognises the document. There is no separate OCR program.
 
 | Document | Model that opens PDF files (default) | Model that only sees images | Model that only reads text |
 |---|---|---|---|
-| PDF with text | The PDF itself | Its text. Images of the pages if the text is unreadable, or if its script loses its order in PDF files (Arabic, Myanmar, Tamil) | Its text, if readable |
+| PDF with text | The PDF itself. Images of the pages if it has right-to-left text (Arabic), because the numbers in the text of such files are often turned round | Its text. Images of the pages if the text is unreadable, or if its script loses its order in PDF files (Arabic, Myanmar, Tamil) | Its text, if readable |
 | Scanned PDF | The PDF itself | Images of the pages | Not possible, clear message |
 | JPG, PNG | The image | The image | Not possible, clear message |
 
 Languages, digits and names in other scripts: see [languages](../decisions/languages.md).
+
+## Important values are confirmed
+
+A wrong invoice number can hide a duplicate, so invoice number, bank account and total are confirmed after the reading:
+
+1. Fixed code looks for them in the text of the PDF. This needs no AI.
+2. If that is not possible, for example in images, scans and Arabic documents, or if a value is not there, the AI reads the three values a second time. It is not told its first answer. For a PDF, it gets images of the first two pages and the last one.
+3. If the two readings differ, or the second one fails, the bill gets the warning *Uncertain reading* with both values. The first reading stays in the draft, and the approver decides.
+
+The second reading shares the [limits](installation.md#usage-limits) of the task and counts towards the budgets. It can be [switched off](installation.md#bill-agent). If the AI makes the same mistake twice, it is not found.
+
+Two more rules work without AI. Totals such as 6996.000 become 6996000 if the lines prove that the dot separates thousands, with a warning. Images of less than 1000 pixels on the longer side get a warning, because small print can be misread.
 
 ## Models
 

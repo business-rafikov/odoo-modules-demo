@@ -19,7 +19,7 @@ All checks except the last two are calculations without AI, and work without the
 | Unusual amount | `AMOUNT_UNUSUAL` | More than three times, or less than a third of, the vendor's usual amount (from 3 earlier bills), or Odoo's own check | Warning |
 | Suspicious date | `DATE_SUSPICIOUS` | In the future, more than a year old, or due before the date of the bill | Warning |
 | Purchase order | `PO_MISMATCH` | Other price, more than ordered or received, not ordered, already billed, or unknown order (only with Purchase) | Warning |
-| Uncertain reading | `LOW_CONFIDENCE` | The AI was not sure, a number or total is missing, or a date was converted from another calendar | Warning |
+| Uncertain reading | `LOW_CONFIDENCE` | The AI was not sure, [two readings differ](ai.md#important-values-are-confirmed), the image is small, a number or total is missing, or a date was converted from another calendar | Warning |
 | Remark of the AI | `AI_OBSERVATION` | Anything else the AI noticed. An opinion, not a fact | Information |
 
 A bank account counts as known if somebody marked it as trusted in Odoo, or if it was used on an earlier posted bill of the vendor.

@@ -15,6 +15,10 @@
                                  help="An AI agent reads uploaded and emailed PDF, JPG and PNG bills and fills in the draft. Every bill it reads is checked and needs the approval of a person.">
                             <field name="krafikov_bill_agent_enabled"/>
                         </setting>
+                        <setting id="krafikov_read_twice" company_dependent="1"
+                                 help="Invoice number, bank account and total are looked up in the text of a PDF. If that is not possible, for example in images and Arabic documents, the AI reads them a second time, which uses more tokens. A difference becomes a warning on the bill.">
+                            <field name="krafikov_read_twice"/>
+                        </setting>
                     </block>
                 </app>
             </xpath>

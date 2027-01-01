@@ -6,4 +6,5 @@ from . import (
     test_languages,
     test_lib,
     test_real_ai,
+    test_verification,
 )

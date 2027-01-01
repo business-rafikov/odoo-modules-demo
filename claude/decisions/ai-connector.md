@@ -12,4 +12,6 @@
 | The AI model itself recognises PDF and image invoices; there is no separate OCR program. [Details](../main/ai.md#how-documents-are-read) | developer | Confirmed to the owner on request |
 | The agent loop runs inside Odoo, not on a hosted agent service | plan | A hosted agent would have to be set up in every customer's account |
 | Real AI is called only in the last phase, after the owner has approved all earlier phases. Approved and done on 2027-01-01 | owner | |
+| Important values are confirmed by the text of the PDF or a second reading, clear mistakes with separators are corrected, small images get a warning, and the AI reports only what matters | owner, details proposed by the developer | The test with real AI showed wrong invoice numbers that nobody was warned about |
+| PDF files with right-to-left text are sent as images | developer | Their text had the invoice number turned round |
 | PDF pages are drawn with PDFium (`pypdfium2`, permissive licence) | developer | The text inside Arabic, Myanmar and Tamil PDFs comes out damaged, so models without PDF support must see the page |

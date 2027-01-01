@@ -69,6 +69,7 @@ class MeasureCommon(BillAgentCommon):
         super().setUpClass()
         # The buyer printed on the samples.
         cls.company.name = "Demo Company"
+        cls.company.krafikov_read_twice = True
         cls.results = []
 
     def sample(self, language):

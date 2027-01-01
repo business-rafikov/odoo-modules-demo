@@ -9,6 +9,7 @@ class ResCompany(models.Model):
     _inherit = 'res.company'
 
     krafikov_bill_agent_enabled = fields.Boolean(string="Bill Agent", default=True)
+    krafikov_read_twice = fields.Boolean(string="Read Important Values Twice", default=True)
     # The last notice to the administrators about a budget that is used up.
     krafikov_ai_notice_period = fields.Char(groups='base.group_system')
     krafikov_ai_notice_date = fields.Datetime(groups='base.group_system')

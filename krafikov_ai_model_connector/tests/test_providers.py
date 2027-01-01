@@ -107,6 +107,16 @@ class TestAnthropicProvider(BaseCase):
         self.assertEqual(image['type'], 'image')
         self.assertEqual(text['text'], 'Read it')
 
+    def test_pdf_with_right_to_left_text_is_drawn(self):
+        """The text in such a PDF often has its numbers turned round, and the model would trust it."""
+        pdf = Document('a.pdf', 'application/pdf', make_pdf("Invoice"))
+        message = Message(role='user', documents=[pdf])
+        text = 'odoo.addons.krafikov_ai_model_connector.providers.base.read_pdf_text'
+        for found, images, kind in (("رقم الفاتورة", True, 'image'), ("رقم الفاتورة", False, 'document'), ("Счёт", True, 'document')):
+            with patch(text, return_value=found):
+                self._ask(claude_answer({'type': 'text', 'text': 'Hi'}), messages=[message], supports_images=images)
+                self.assertEqual(self.requests[-1]['body']['messages'][0]['content'][0]['type'], kind)
+
     def test_tool_call_round_trip_keeps_thinking(self):
         thinking = {'type': 'thinking', 'thinking': '', 'signature': 'signed'}
         call = {'type': 'tool_use', 'id': 'toolu_1', 'name': 'lookup', 'input': {'name': 'x'}}
