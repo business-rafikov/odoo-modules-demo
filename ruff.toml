@@ -1,4 +1,4 @@
-# Rules of this project. The workflow also checks the code with the configuration that Odoo publishes for its
+# Rules of this project. Before a commit, the code is also checked with the configuration that Odoo publishes for its
 # own code, which is downloaded for that purpose and not stored here.
 # The oldest version of Python that the code must work with
 target-version = "py312"

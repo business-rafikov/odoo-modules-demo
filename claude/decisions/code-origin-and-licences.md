@@ -6,7 +6,7 @@
 | No library or code with an unknown licence | owner, MUST |
 | Only libraries whose licence allows inclusion in a commercial closed-source Odoo module | owner, MUST |
 | A Software Bill of Materials is created when phases 1-7 are complete | owner |
-| Two scripts check this, here and in the GitHub workflow: `tools/check_licences.py` and `tools/check_originality.py` | developer |
+| Two scripts check this before a commit: `tools/check_licences.py` and `tools/check_originality.py` | developer |
 
 ## Libraries we add to Odoo
 
@@ -24,5 +24,6 @@ Our code also calls some of these. They are listed with their licences in the [S
 ## Development only
 
 - Sample invoices in `krafikov_account_bill_agent/tests/invoices` are our own, with invented companies. They were drawn with Noto fonts under the SIL Open Font License, which allows embedding in documents. The font files are not stored here.
+- `freezegun` (Apache-2.0) sets the clock in tests. Odoo brings it for its own tests.
 - `ruff` (MIT) and Playwright (Apache-2.0) are tools and not part of the product.
 - The first version of `ruff.toml` was a copy of Odoo's file (LGPL-3.0). It was replaced with our own on 2027-01-01. The copy remains in the older git history.

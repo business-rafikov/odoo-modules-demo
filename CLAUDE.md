@@ -10,6 +10,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 ## Way of working
 
 - Perform all work in the `main` branch, in multiple separate commits. Do not create branches or pull requests, even if the session tooling sets one up.
+- **Do not run anything on GitHub** (no workflows or Actions). Run all tests and checks here before each push.
 - Save all instructions given by the user in chat to this file.
 - Record everything agreed with the user in `claude/decisions/`, and keep `claude/dev/status.md` current.
 - The plan was approved and implementation started on 2027-01-01. Follow the phases of the plan; before a larger change of direction, present a plan and wait for approval.
@@ -45,6 +46,7 @@ Odoo modules with an AI agent that reads a supplier invoice, drafts the bill, fl
 
 - The connector must allow switching between external paid models and local models. Never switch silently from one to the other.
 - All limits of AI usage must be configurable in the user interface of the AI connector module, on its own settings page.
+- The connector has budgets of tokens per hour, day and month. Every use of AI must go through it, so that it counts.
 - Default model: the basic Haiku model (`claude-haiku-5-5`), for testing.
 - **Do not call real AI** until the user has given final approval of phases 1-7. The test with the real Haiku model is the last step. Until then, use the scripted provider and simulated servers.
 - Supplier invoices (PDF and images) must be supported in English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil and Vietnamese.
