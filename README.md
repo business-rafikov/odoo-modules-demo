@@ -34,8 +34,13 @@ Each finding shows what was expected and what was found. Serious ones stop the b
 |---|---|
 | **Languages** | English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil, Vietnamese |
 | **Documents** | PDF files, scans, and photos (JPG, PNG), uploaded or sent by email |
+| **Calendars** | Gregorian, **Ethiopian** (13 months, 7 or 8 years behind), Hijri (Islamic) and Minguo (Taiwan) |
 
-No separate text recognition software is needed, and your staff do not have to type foreign scripts. Local digits are read, and Ethiopian and Hijri dates are converted. How well real AI models read each language has not been measured yet.
+No separate text recognition software is needed, and your staff do not have to type foreign scripts. Local digits are read.
+
+**Dates in the Ethiopian and other calendars are converted for you.** The AI reads the date, and fixed rules calculate the Gregorian one: 1 Meskerem 2019 becomes 11 September 2026. Each converted date is marked with the original, so that the approver can compare it. Hijri dates can differ by a day from the official calendar, which follows the moon.
+
+How well real AI models read each language and calendar has not been measured yet.
 
 ## Stablecoin payments under control
 
