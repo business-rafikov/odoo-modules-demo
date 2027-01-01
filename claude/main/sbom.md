@@ -9,10 +9,10 @@ The versions are those of the installation in which the tests ran (Python 3.12).
 | Module | Version | Licence |
 |---|---|---|
 | `krafikov_account_bill_agent` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
-| `krafikov_account_bill_agent_nowpayments` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
-| `krafikov_account_bill_agent_purchase` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
+| `krafikov_account_bill_agent_nowpayments_link` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
+| `krafikov_account_bill_agent_purchase_link` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_account_bill_check` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
-| `krafikov_account_bill_check_purchase` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
+| `krafikov_account_bill_check_purchase_link` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_account_bill_nowpayments` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_account_vendor_wallet` | 20.0.1.0.0 | Proprietary, see `LICENSE` |
 | `krafikov_ai_model_connector` | 20.0.1.0.0 | Proprietary, see `LICENSE` |

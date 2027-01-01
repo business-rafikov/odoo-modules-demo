@@ -70,7 +70,7 @@ Each part works on its own. Parts that are installed together connect by themsel
 | Only a register of verified vendor wallets | `krafikov_account_vendor_wallet` | No |
 | Only a connection to AI models for your own modules | `krafikov_ai_model_connector` | Yes |
 
-Odoo adds what is missing, for example the wallet register for payouts. Three small connecting modules install themselves: `krafikov_account_bill_check_purchase` and `krafikov_account_bill_agent_purchase` if you use Purchase, and `krafikov_account_bill_agent_nowpayments` if you use both the agent and payouts.
+Odoo adds what is missing, for example the wallet register for payouts. Three small connecting modules, whose names end in `_link`, install themselves: `krafikov_account_bill_check_purchase_link` and `krafikov_account_bill_agent_purchase_link` if you use Purchase, and `krafikov_account_bill_agent_nowpayments_link` if you use both the agent and payouts.
 
 Without the agent, nobody reads the invoice for you: the person who prepares a payout enters the wallet printed on it, and the checks of printed totals are not available.
 

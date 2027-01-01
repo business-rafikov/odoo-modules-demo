@@ -26,7 +26,8 @@ Decided on 2027-01-01. Before, everything depended on the bill agent, also the p
 Other choices:
 
 - What two modules can only do together is in a connecting module, which installs itself when both are there and disappears with either of them.
-- The payout module was renamed to `krafikov_account_bill_nowpayments`. The old name now belongs to the small module that connects it with the agent.
+- The payout module was renamed to `krafikov_account_bill_nowpayments`.
+- The names of connecting modules end in `_link` (owner). It means: installs itself, nothing to do. Otherwise, the connection of agent and payouts looks like a second payout module.
 - The right to verify wallets is separate (*Wallet Verifier*). Bill approvers and payout approvers have it too.
 - By default, the person who entered a wallet cannot verify it. This is a setting of the vendor wallets.
 

@@ -1,7 +1,7 @@
 from odoo.tests import tagged
 
 from odoo.addons.krafikov_account_bill_agent.tests.common import BillAgentCommon
-from odoo.addons.krafikov_account_bill_check_purchase.tests.common import PurchaseCommon
+from odoo.addons.krafikov_account_bill_check_purchase_link.tests.common import PurchaseCommon
 
 
 @tagged('post_install', '-at_install')

@@ -36,9 +36,9 @@ krafikov_ai_model_connector     krafikov_account_vendor_wallet
 | `krafikov_account_bill_check` | vendor wallets | Checks, anomalies, flags, approval, interface. Knows nothing about AI |
 | `krafikov_account_bill_agent` | connector, bill checks | Reading of documents. Hands its result to the checks |
 | `krafikov_account_bill_nowpayments` | vendor wallets | Payouts in stablecoins. Installed only on purpose |
-| `krafikov_account_bill_check_purchase` | bill checks, `purchase` | One more check: comparison with purchase orders. Installs itself |
-| `krafikov_account_bill_agent_purchase` | bill agent, the one above | The agent looks up purchase orders. Installs itself |
-| `krafikov_account_bill_agent_nowpayments` | bill agent, payouts | The wallet that the agent read counts before a payout. Installs itself |
+| `krafikov_account_bill_check_purchase_link` | bill checks, `purchase` | One more check: comparison with purchase orders. Installs itself |
+| `krafikov_account_bill_agent_purchase_link` | bill agent, the one above | The agent looks up purchase orders. Installs itself |
+| `krafikov_account_bill_agent_nowpayments_link` | bill agent, payouts | The wallet that the agent read counts before a payout. Installs itself |
 
 If the bill agent is uninstalled, the bills it read keep their anomalies and still need their approval. Documents it had not read yet are marked as failed.
 

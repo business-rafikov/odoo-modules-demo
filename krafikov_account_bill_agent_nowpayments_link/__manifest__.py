@@ -1,5 +1,5 @@
 {
-    'name': 'Krafikov Bill Agent - Stablecoin Payouts',
+    'name': 'Krafikov Link: Bill Agent and Stablecoin Payouts',
     'version': '20.0.1.0.0',
     'category': 'Accounting/Accounting',
     'summary': 'Before a payout, compare the wallet that the AI agent read on the invoice with the saved one',
