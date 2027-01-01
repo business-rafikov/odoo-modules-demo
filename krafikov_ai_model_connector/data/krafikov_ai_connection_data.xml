@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="connection_claude_haiku" model="krafikov.ai.connection">
+        <field name="name">Claude Haiku 5.5</field>
+        <field name="provider">anthropic</field>
+        <field name="model">claude-haiku-5-5</field>
+        <field name="api_key_variable">ANTHROPIC_API_KEY</field>
+    </record>
+</odoo>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="krafikov_ai_connection_view_list" model="ir.ui.view">
+        <field name="name">krafikov.ai.connection.view.list</field>
+        <field name="model">krafikov.ai.connection</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="provider"/>
+                <field name="model"/>
+                <field name="base_url" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="krafikov_ai_connection_view_form" model="ir.ui.view">
+        <field name="name">krafikov.ai.connection.view.form</field>
+        <field name="model">krafikov.ai.connection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            confirm="This sends one short question to the AI model. With an external service, it is a paid call. Continue?"
+                            invisible="not id or provider == 'scripted'"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Local Ollama server"/></h1>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="active" invisible="1"/>
+                            <field name="provider"/>
+                            <field name="model" invisible="provider == 'scripted'" required="provider != 'scripted'"/>
+                            <field name="base_url" invisible="provider == 'scripted'" required="provider == 'openai_compatible'"/>
+                            <field name="api_key" password="True" autocomplete="off" invisible="provider == 'scripted'"/>
+                            <field name="api_key_variable" invisible="provider == 'scripted' or api_key"/>
+                        </group>
+                        <group string="Abilities and Limits" invisible="provider == 'scripted'">
+                            <field name="supports_tools"/>
+                            <field name="supports_images"/>
+                            <field name="supports_pdf"/>
+                            <field name="effort" invisible="provider != 'anthropic'"/>
+                            <field name="token_limit_parameter" invisible="provider != 'openai_compatible'"/>
+                            <field name="max_output_tokens"/>
+                            <field name="timeout"/>
+                        </group>
+                    </group>
+                    <group string="Script" invisible="provider != 'scripted'">
+                        <field name="script" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="krafikov_ai_connection_view_search" model="ir.ui.view">
+        <field name="name">krafikov.ai.connection.view.search</field>
+        <field name="model">krafikov.ai.connection</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="krafikov_ai_connection_action" model="ir.actions.act_window">
+        <field name="name">AI Connections</field>
+        <field name="res_model">krafikov.ai.connection</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.krafikov.ai.model.connector</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI Connector" string="AI Connector" name="krafikov_ai_model_connector"
+                     logo="/krafikov_ai_model_connector/static/description/icon.svg" groups="base.group_system">
+                    <block title="AI Model" name="krafikov_ai_model">
+                        <setting id="krafikov_ai_connection" string="Connection" company_dependent="1"
+                                 help="AI model used by this company. An external service receives the documents it has to read. A local model keeps them on your own servers.">
+                            <field name="krafikov_ai_connection_id" options="{'no_quick_create': True}"/>
+                            <div>
+                                <button name="%(krafikov_ai_connection_action)d" type="action" class="btn-link px-0"
+                                        string="Manage AI connections"/>
+                            </div>
+                        </setting>
+                        <setting id="krafikov_ai_request_limits" string="Limits of One Answer"
+                                 help="These two limits belong to the selected connection and apply to every company that uses it."
+                                 invisible="not krafikov_ai_connection_id">
+                            <div class="row mt8">
+                                <label for="krafikov_ai_max_output_tokens" string="Output tokens" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_max_output_tokens"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_ai_timeout" string="Waiting time (seconds)" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_timeout"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Usage Limits" name="krafikov_ai_limits">
+                        <setting id="krafikov_ai_task_limits" string="One Task" company_dependent="1"
+                                 help="A task is one document that the AI works on, usually in several answers. It stops when any limit is reached.">
+                            <div class="row mt8">
+                                <label for="krafikov_ai_max_turns" string="Answers" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_max_turns"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_ai_max_tokens" string="Tokens" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_max_tokens"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_ai_time_limit" string="Time (seconds)" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_time_limit"/>
+                            </div>
+                        </setting>
+                        <setting id="krafikov_ai_document_limits" string="Documents" company_dependent="1"
+                                 help="Larger documents are not sent to the AI.">
+                            <div class="row mt8">
+                                <label for="krafikov_ai_max_file_size" string="File size (MB)" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_max_file_size"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_ai_max_pages" string="PDF pages" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_max_pages"/>
+                            </div>
+                        </setting>
+                        <setting id="krafikov_ai_retries" string="Temporary Failures" company_dependent="1"
+                                 help="Used when the AI service is overloaded or cannot be reached. The delay doubles with every attempt.">
+                            <div class="row mt8">
+                                <label for="krafikov_ai_max_attempts" string="Attempts" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_max_attempts"/>
+                            </div>
+                            <div class="row">
+                                <label for="krafikov_ai_retry_delay" string="First delay (minutes)" class="col-lg-6 o_light_label"/>
+                                <field name="krafikov_ai_retry_delay"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'krafikov_ai_model_connector'}</field>
+    </record>
+
+    <menuitem id="krafikov_ai_menu" name="AI Connector" parent="base.menu_administration"
+              groups="base.group_system" sequence="50">
+        <menuitem id="krafikov_ai_settings_menu" action="res_config_settings_action" name="Limits and Model" sequence="10"/>
+        <menuitem id="krafikov_ai_connection_menu" action="krafikov_ai_connection_action" sequence="20"/>
+    </menuitem>
+</odoo>

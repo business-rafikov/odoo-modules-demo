@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+krafikov_ai_connection_system,Settings: AI connections,krafikov.ai.connection,base.group_system,crud,
