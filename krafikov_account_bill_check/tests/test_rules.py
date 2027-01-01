@@ -36,6 +36,15 @@ class TestRules(BillCheckCommon):
         bill = self.read_bill(content=self.make_pdf('2'), invoice_number='2')
         self.assertAnomaly(bill, 'BANK_CHANGED', 'warning')
 
+    def test_severity_rises_when_more_is_known(self):
+        self.vendor.bank_ids.allow_out_payment = False
+        bill = self.read_bill(vendor_bank_account=OTHER_IBAN)
+        self.assertAnomaly(bill, 'BANK_CHANGED', 'warning')
+        self.vendor.bank_ids.allow_out_payment = True
+        bill._krafikov_refresh_checks()
+        opened = self.anomalies(bill).filtered(lambda anomaly: anomaly.state == 'open')
+        self.assertEqual([(a.code, a.severity) for a in opened], [('BANK_CHANGED', 'blocking')])
+
     def test_account_used_before_is_known(self):
         self.vendor.bank_ids.allow_out_payment = False
         self.posted_bill(partner_bank_id=self.vendor.bank_ids.id)

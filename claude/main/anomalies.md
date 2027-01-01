@@ -82,7 +82,7 @@ A transfer of stablecoins is final. These checks run when a payout is prepared, 
 |---|---|
 | Open | Needs attention |
 | Corrected | The check no longer finds it |
-| Accepted by an approver | Stays accepted only while the facts are the same. If the amount changes again, a new anomaly appears |
+| Accepted by an approver | Stays accepted only while the facts and the severity are the same. If the amount changes again, a new anomaly appears |
 
 ## What the checks cannot find
 

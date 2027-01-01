@@ -37,8 +37,11 @@ class KrafikovFinding(models.AbstractModel):
 
     @api.model
     def _get_signature(self, finding):
-        """Identify a finding, so that an accepted anomaly stays accepted only while its facts are the same."""
-        content = json.dumps([finding['code'], finding['key']], sort_keys=True, default=str)
+        """Identify a finding, so that an accepted anomaly stays accepted only while its facts are the same.
+
+        The severity belongs to it: the same facts can become more serious when Odoo learns more about the vendor.
+        """
+        content = json.dumps([finding['code'], finding['severity'], finding['key']], sort_keys=True, default=str)
         return hashlib.sha256(content.encode()).hexdigest()
 
     @api.model
