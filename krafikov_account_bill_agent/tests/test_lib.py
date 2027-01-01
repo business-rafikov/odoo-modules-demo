@@ -24,7 +24,7 @@ class TestLib(BaseCase):
                 'description': "x", 'quantity': '1', 'unit_price': '10', 'discount_percent': '', 'tax_ids': [],
                 'account_id': 0,
             }],
-            'uncertain_fields': [], 'observations': [], **values,
+            'vendor_wallets': [], 'uncertain_fields': [], 'observations': [], **values,
         }
 
     def test_same_name(self):

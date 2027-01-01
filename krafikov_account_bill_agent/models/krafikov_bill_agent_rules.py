@@ -11,6 +11,13 @@ from odoo.addons.krafikov_account_bill_agent.lib.matching import (
     same_name,
     same_vat,
 )
+from odoo.addons.krafikov_account_bill_agent.lib.wallets import (
+    NETWORKS,
+    address_key,
+    get_format,
+    looks_alike,
+    parse_network,
+)
 
 MAX_COMPARED_BILLS = 1000
 MIN_HISTORY = 3
@@ -32,6 +39,7 @@ class KrafikovBillAgentRules(models.AbstractModel):
         return [
             self._check_duplicate,
             self._check_bank_account,
+            self._check_wallets,
             self._check_totals,
             self._check_vendor,
             self._check_vat,
@@ -61,12 +69,13 @@ class KrafikovBillAgentRules(models.AbstractModel):
             ],
         }
 
-    def _check_duplicate(self, move, proposal):
+    def _find_same_documents(self, move):
+        """Return the other bills with the same number of the same vendor, or from the same file."""
         Move = self.env['account.move'].sudo()
-        certain = Move
+        same = Move
         if reference := normalize_code(move.ref):
             # Odoo compares references letter by letter, so INV-100 and INV 100 are different ones for it.
-            certain = Move.search([
+            same = Move.search([
                 ('commercial_partner_id', '=', move.commercial_partner_id.id),
                 ('company_id', '=', move.company_id.id),
                 ('move_type', 'in', ('in_refund',) if move.move_type == 'in_refund' else ('in_invoice', 'in_receipt')),
@@ -75,12 +84,25 @@ class KrafikovBillAgentRules(models.AbstractModel):
                 ('id', '!=', move.id),
             ], order='id desc', limit=MAX_COMPARED_BILLS).filtered(lambda bill: normalize_code(bill.ref) == reference)
         if checksums := move.krafikov_run_id.attachment_id.mapped('checksum'):
-            certain |= self.env['krafikov.bill.agent.run'].sudo().search([
+            same |= self.env['krafikov.bill.agent.run'].sudo().search([
                 ('company_id', '=', move.company_id.id),
                 ('move_id', '!=', move.id),
                 ('move_id.state', '!=', 'cancel'),
                 ('attachment_id.checksum', 'in', checksums),
             ]).move_id
+        return same
+
+    def _describe_bill(self, bill):
+        return ' · '.join(filter(None, [
+            bill.name if bill.name and bill.name != '/' else self.env._("Draft %s", bill.id),
+            bill.ref,
+            fields.Date.to_string(bill.invoice_date) if bill.invoice_date else '',
+            bill.currency_id.format(bill.amount_total),
+        ]))
+
+    def _check_duplicate(self, move, proposal):
+        reference = normalize_code(move.ref)
+        certain = self._find_same_documents(move)
         # Without both numbers, the same vendor, date and amount must be taken seriously.
         similar = move.duplicated_ref_ids.sudo() - certain
         certain |= similar.filtered(lambda bill: not reference or not bill.ref)
@@ -91,16 +113,7 @@ class KrafikovBillAgentRules(models.AbstractModel):
             'DUPLICATE', 'blocking' if certain else 'warning', duplicates.ids,
             self.env._("This bill may have been entered before. Compare it with the bills below.") if certain else
             self.env._("A bill with another number has the same vendor, date and amount."),
-            *[(
-                self.env._("Similar bill"),
-                '',
-                ' · '.join(filter(None, [
-                    duplicate.name if duplicate.name and duplicate.name != '/' else self.env._("Draft %s", duplicate.id),
-                    duplicate.ref,
-                    fields.Date.to_string(duplicate.invoice_date) if duplicate.invoice_date else '',
-                    duplicate.currency_id.format(duplicate.amount_total),
-                ])),
-            ) for duplicate in duplicates[:5]],
+            *[(self.env._("Similar bill"), '', self._describe_bill(duplicate)) for duplicate in duplicates[:5]],
         )]
 
     def _get_known_bank_accounts(self, move):
@@ -144,6 +157,78 @@ class KrafikovBillAgentRules(models.AbstractModel):
             self.env._("No verified bank account is known for this vendor yet. Verify the account before the first payment."),
             *evidence,
         )]
+
+    def _check_wallets(self, move, proposal):
+        """Compare the wallets on the document with those that a person verified.
+
+        Transfers of stablecoins cannot be taken back, so this is stricter than the check of bank accounts: a
+        vendor who was paid by bank until now and suddenly asks for a wallet is a blocking anomaly too.
+        """
+        vendor = move.commercial_partner_id
+        if not vendor:
+            return []
+        wallets = self.env['krafikov.partner.wallet'].sudo()
+        known = wallets.search([('partner_id', '=', vendor.id), ('verified', '=', True)])
+        findings = []
+        for printed in proposal.get('vendor_wallets') or []:
+            key = address_key(printed['address'])
+            network = parse_network(printed['network'])
+            evidence = (self.env._("Wallet"), self._describe_wallets(known), ' '.join(filter(None, [
+                printed['address'], printed['token'], printed['network'],
+                printed['memo'] and self.env._("memo %s", printed['memo']),
+            ])))
+            address_format = get_format(printed['address'])
+            if not address_format or (network and NETWORKS[network][1] != address_format):
+                findings.append(self._finding(
+                    'WALLET_INVALID', 'warning', [key, network],
+                    self.env._(
+                        "This is not a valid address of a supported network. It may be misprinted, misread or altered.",
+                    ),
+                    evidence,
+                ))
+            same = known.filtered(lambda wallet, key=key: wallet.address_key == key)
+            if same.filtered(lambda wallet, network=network, memo=printed['memo']: (
+                (not network or wallet.network == network) and (wallet.memo or '') == memo
+            )):
+                continue
+            others = wallets.search([('address_key', '=', key), ('partner_id', '!=', vendor.id)]).partner_id
+            facts = [vendor.id, key, network, printed['memo']]
+            if others:
+                facts.append(others.ids)
+                evidence = (evidence, (self.env._("Saved for another vendor"), '', ', '.join(others.mapped('name'))))
+            else:
+                evidence = (evidence,)
+            if same:
+                message = self.env._("The address is known, but for another network or memo. The money could be lost.")
+            elif any(looks_alike(key, wallet.address_key) for wallet in known):
+                message = self.env._(
+                    "The address begins and ends like a known one, but it is a different one. This is a typical fraud. "
+                    "Do not pay, and ask the vendor on a phone number you already have.",
+                )
+            elif known:
+                message = self.env._(
+                    "The wallet differs from those saved for this vendor. Transfers of stablecoins cannot be taken "
+                    "back. Ask the vendor on a phone number you already have, not one from this document.",
+                )
+            elif others:
+                message = self.env._("This wallet belongs to another vendor.")
+            elif self._get_known_bank_accounts(move):
+                message = self.env._(
+                    "This vendor was paid by bank until now and asks for a wallet. This is a common sign of payment "
+                    "fraud. Ask the vendor on a phone number you already have, not one from this document.",
+                )
+            else:
+                findings.append(self._finding(
+                    'WALLET_CHANGED', 'warning', facts,
+                    self.env._("No verified wallet is known for this vendor yet. Verify it before the first payment."),
+                    *evidence,
+                ))
+                continue
+            findings.append(self._finding('WALLET_CHANGED', 'blocking', facts, message, *evidence))
+        return findings
+
+    def _describe_wallets(self, wallets):
+        return ', '.join(f'{wallet.address} ({wallet._get_network_label()})' for wallet in wallets)
 
     def _check_totals(self, move, proposal):
         currency = move.currency_id

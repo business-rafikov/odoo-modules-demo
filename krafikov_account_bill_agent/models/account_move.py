@@ -6,7 +6,7 @@ from markupsafe import Markup
 from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from odoo.addons.krafikov_account_bill_agent.models.krafikov_bill_agent_anomaly import (
+from odoo.addons.krafikov_account_bill_agent.models.krafikov_bill_agent_finding import (
     SEVERITIES,
     SEVERITY_ORDER,
 )

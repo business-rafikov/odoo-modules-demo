@@ -7,4 +7,5 @@ from . import (
     test_lib,
     test_rules,
     test_tour,
+    test_wallets,
 )

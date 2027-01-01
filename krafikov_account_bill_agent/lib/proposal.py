@@ -7,9 +7,11 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from odoo.addons.krafikov_account_bill_agent.lib.matching import to_ascii_digits
+from odoo.addons.krafikov_account_bill_agent.lib.wallets import clean_address
 
 MAX_LINES = 200
 MAX_NOTES = 10
+MAX_WALLETS = 10
 MAX_AMOUNT = Decimal(10) ** 12
 DOCUMENT_TYPES = ('invoice', 'credit_note', 'other')
 TEXT_FIELDS = {
@@ -21,6 +23,12 @@ TEXT_FIELDS = {
     'currency': (3, "ISO 4217 code, for example EUR."),
     'payment_reference': (140, "Reference the supplier wants to see on the payment, or empty."),
     'purchase_order_reference': (100, "Purchase order number of the buyer as printed, or empty."),
+}
+WALLET_FIELDS = {
+    'address': (200, "Wallet address, character by character as printed. Capital and small letters matter."),
+    'network': (60, "Blockchain as printed, for example TRC-20 or Ethereum, or empty."),
+    'token': (20, "Coin as printed, for example USDT or USDC, or empty."),
+    'memo': (100, "Memo, tag or comment that the supplier asks for with the transfer, or empty."),
 }
 # Compared with other documents and with the database, so the digits of other scripts are replaced.
 CODE_FIELDS = (
@@ -88,6 +96,12 @@ SUBMIT_SCHEMA = _object({
                 'description': "ID from search_accounts or get_vendor_history, or 0 to use the default.",
             },
         }),
+    },
+    'vendor_wallets': {
+        'type': 'array',
+        'description': "Every cryptocurrency or stablecoin wallet on which the supplier wants to be paid. Empty if "
+                       "there is none.",
+        'items': _object({name: _string(description) for name, (_length, description) in WALLET_FIELDS.items()}),
     },
     'uncertain_fields': {
         'type': 'array',
@@ -187,6 +201,7 @@ def clean_proposal(data, vendor_ids=(), tax_ids=(), account_ids=()):
         **{name: _clean_date(data[name], name) for name in DATE_FIELDS},
         **{name: _clean_amount(data[name], name) for name in AMOUNT_FIELDS},
         'lines': [],
+        'vendor_wallets': [],
         'uncertain_fields': [],
         'observations': [
             _clean_text(note, 500, 'observations') for note in _clean_list(data, 'observations', MAX_NOTES)
@@ -195,6 +210,15 @@ def clean_proposal(data, vendor_ids=(), tax_ids=(), account_ids=()):
     result['currency'] = result['currency'].upper()
     for name in CODE_FIELDS:
         result[name] = to_ascii_digits(result[name])
+    for wallet in _clean_list(data, 'vendor_wallets', MAX_WALLETS):
+        if not isinstance(wallet, dict):
+            raise ProposalError("Each entry of vendor_wallets must be an object.")
+        wallet = {
+            name: _clean_text(wallet.get(name, ''), length, name) for name, (length, _description) in WALLET_FIELDS.items()
+        }
+        wallet['address'] = clean_address(wallet['address'])
+        if wallet['address']:
+            result['vendor_wallets'].append(wallet)
     for uncertain in _clean_list(data, 'uncertain_fields', 2 * MAX_NOTES):
         if not isinstance(uncertain, dict):
             raise ProposalError("Each entry of uncertain_fields must be an object.")

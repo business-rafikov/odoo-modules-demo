@@ -57,6 +57,7 @@ class BillAgentCommon(AccountTestInvoicingCommon):
             'total_tax': '63.00',
             'total': '363.00',
             'lines': [cls.line(), cls.line(description="Delivery", quantity='1', unit_price='100.00')],
+            'vendor_wallets': [],
             'uncertain_fields': [],
             'observations': [],
             **values,

@@ -1,13 +1,18 @@
-"""Demo documents: three invoices that the scripted connection reads without any AI."""
+"""Demo documents: four invoices that the scripted connection reads without any AI."""
+import hashlib
 import json
 from datetime import timedelta
 
 from odoo import Command, fields
 
 from .sample_invoices import make_invoice_pdf
+from .wallets import tron_address
 
 VENDOR_ACCOUNT = 'NL91ABNA0417164300'
 OTHER_ACCOUNT = 'DE89370400440532013000'
+# Made from a text. Nobody has the key of these wallets, so money sent there would be lost.
+VENDOR_WALLET = tron_address(hashlib.sha256(b'krafikov demo vendor').digest()[:20])
+OTHER_WALLET = tron_address(hashlib.sha256(b'krafikov demo fraud').digest()[:20])
 
 
 def create_demo(env):
@@ -26,16 +31,24 @@ def create_demo(env):
         'country_id': env.ref('base.be').id,
         'bank_ids': [Command.create({'account_number': VENDOR_ACCOUNT, 'allow_out_payment': True})],
     })
+    wallet = env['krafikov.partner.wallet'].create({
+        'partner_id': vendor.id, 'network': 'tron', 'address': VENDOR_WALLET,
+    })
+    wallet.sudo().write({
+        'verified': True, 'verified_by_id': env.ref('base.user_admin').id, 'verified_on': fields.Datetime.now(),
+        'verification_note': "Invented for the demo",
+    })
     connection = env['krafikov.ai.connection'].create({'name': "Demo (scripted, no AI)", 'provider': 'scripted'})
     scripts = {}
     attachments = env['ir.attachment']
-    for name, number, account, printed_total in (
-        ('demo-clean.pdf', 'DP-1001', VENDOR_ACCOUNT, 480),
-        ('demo-changed-bank-account.pdf', 'DP-1002', OTHER_ACCOUNT, 530),
-        ('demo-wrong-total.pdf', 'DP-1003', VENDOR_ACCOUNT, 850),
+    for name, number, account, printed_total, wallets in (
+        ('demo-clean.pdf', 'DP-1001', VENDOR_ACCOUNT, 480, []),
+        ('demo-changed-bank-account.pdf', 'DP-1002', OTHER_ACCOUNT, 530, []),
+        ('demo-wrong-total.pdf', 'DP-1003', VENDOR_ACCOUNT, 850, []),
+        ('demo-changed-wallet.pdf', 'DP-1004', '', 720, [OTHER_WALLET]),
     ):
-        # Only the last document does not add up.
-        quantity = {'DP-1001': 20, 'DP-1002': 25, 'DP-1003': 30}[number]
+        # Only the third document does not add up.
+        quantity = {'DP-1001': 20, 'DP-1002': 25, 'DP-1003': 30, 'DP-1004': 35}[number]
         invoice_date, due_date = today - timedelta(days=3), today + timedelta(days=27)
         lines = [("Copy paper A4, box", quantity, 19), ("Delivery", 1, 100 if quantity == 20 else 55)]
         untaxed = sum(amount * price for _name, amount, price in lines)
@@ -43,7 +56,9 @@ def create_demo(env):
             'title': "Invoice",
             'vendor': [vendor.name, vendor.street, vendor.city, f"VAT {vendor.vat}"],
             'buyer': ["Bill to:", company.name],
-            'info': [("Invoice number", number), ("Invoice date", invoice_date), ("Due date", due_date), ("IBAN", account)],
+            'info': [("Invoice number", number), ("Invoice date", invoice_date), ("Due date", due_date), *([("IBAN", account)] if account else []),
+                *[("USDT (TRC-20)", address) for address in wallets],
+            ],
             'lines': [(text, amount, f'{price:.2f}', f'{amount * price:.2f}') for text, amount, price in lines],
             'totals': [("Total", f'{printed_total:.2f} {currency}')],
             'footer': ["Invented document for the demo."],
@@ -58,6 +73,9 @@ def create_demo(env):
                 'currency': currency, 'payment_reference': number, 'purchase_order_reference': '',
                 'invoice_date': str(invoice_date), 'due_date': str(due_date), 'total_untaxed': '', 'total_tax': '',
                 'total': f'{printed_total}.00', 'uncertain_fields': [], 'observations': [],
+                'vendor_wallets': [
+                    {'address': address, 'network': 'TRC-20', 'token': 'USDT', 'memo': ''} for address in wallets
+                ],
                 'lines': [{
                     'description': text, 'quantity': str(amount), 'unit_price': str(price), 'discount_percent': '0',
                     'tax_ids': [], 'account_id': 0,

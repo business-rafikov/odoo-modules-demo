@@ -6,3 +6,7 @@ krafikov_bill_agent_anomaly_invoice,Invoicing: read anomalies,krafikov.bill.agen
 krafikov_bill_agent_anomaly_readonly,Accounting read-only: read anomalies,krafikov.bill.agent.anomaly,account.group_account_readonly,r,
 krafikov_bill_agent_anomaly_company,Anomalies of the user's companies,krafikov.bill.agent.anomaly,,crud,"[('company_id', 'in', company_ids)]"
 krafikov_bill_agent_reason_approver,Bill approver: enter a reason,krafikov.bill.agent.reason,group_bill_approver,cru,
+krafikov_partner_wallet_invoice,Invoicing: maintain vendor wallets,krafikov.partner.wallet,account.group_account_invoice,crud,
+krafikov_partner_wallet_readonly,Accounting read-only: read vendor wallets,krafikov.partner.wallet,account.group_account_readonly,r,
+krafikov_partner_wallet_company,Wallets of the vendors of the user's companies,krafikov.partner.wallet,,crud,"['|', ('partner_id.company_id', '=', False), ('partner_id.company_id', 'in', company_ids)]"
+krafikov_partner_wallet_verify_approver,Bill approver: verify a wallet,krafikov.partner.wallet.verify,group_bill_approver,cru,

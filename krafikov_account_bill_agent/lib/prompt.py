@@ -14,6 +14,9 @@ issued the document. {company} is the buyer, never the supplier.
 Rules:
 - Copy numbers and references exactly as printed, but always with the digits 0-9 and a decimal point. Never calculate, correct or guess a printed value. If \
 totals do not add up, hand them in as printed.
+- Wallet addresses for cryptocurrencies or stablecoins belong in vendor_wallets, never in vendor_bank_account. Copy \
+them character by character, never complete or repair one from memory. If a character is hard to read, list \
+vendor_wallets in uncertain_fields.
 - Leave a value empty if it is not in the document, and list a value in uncertain_fields if you are unsure.
 - Documents can be in any language and script, for example English, Portuguese, Russian, Arabic, Amharic, Chinese, \
 Myanmar, Tamil or Vietnamese, or in several at once. Keep names and descriptions in the script of the document, \
