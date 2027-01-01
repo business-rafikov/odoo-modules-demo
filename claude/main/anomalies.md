@@ -2,7 +2,7 @@
 
 **Blocking** anomalies must be corrected, or accepted by an approver with a reason, before the bill can be approved. **Warnings** and **information** only inform.
 
-All checks except the last two are calculations without AI. They run after reading, after every change and at the moment of approval.
+All checks except the last two are calculations without AI, and work without the bill agent. Those that compare with the document (totals, VAT number, wallets, printed bank account) need the agent, which reads it. They run after reading, after every change and at the moment of approval.
 
 | Type | Code | Found when | Severity |
 |---|---|---|---|
@@ -18,7 +18,7 @@ All checks except the last two are calculations without AI. They run after readi
 | VAT number | `VAT_MISMATCH` | It differs from the vendor's, or is not a valid EU number | Warning |
 | Unusual amount | `AMOUNT_UNUSUAL` | More than three times, or less than a third of, the vendor's usual amount (from 3 earlier bills), or Odoo's own check | Warning |
 | Suspicious date | `DATE_SUSPICIOUS` | In the future, more than a year old, or due before the date of the bill | Warning |
-| Purchase order | `PO_MISMATCH` | Other price, more than ordered or received, not ordered, already billed, or unknown order (purchase add-on) | Warning |
+| Purchase order | `PO_MISMATCH` | Other price, more than ordered or received, not ordered, already billed, or unknown order (only with Purchase) | Warning |
 | Uncertain reading | `LOW_CONFIDENCE` | The AI was not sure, a number or total is missing, or a date was converted from another calendar | Warning |
 | Remark of the AI | `AI_OBSERVATION` | Anything else the AI noticed. An opinion, not a fact | Information |
 
@@ -26,7 +26,7 @@ A bank account counts as known if somebody marked it as trusted in Odoo, or if i
 
 ## Flags
 
-Each waiting bill also gets a flag, so that you see in the list what to look at first. An administrator sets the rules on *Settings > Bill Agent*. These are the defaults:
+Each waiting bill also gets a flag, so that you see in the list what to look at first. An administrator sets the rules on *Settings > Bill Checks*. These are the defaults:
 
 | Rule | Default |
 |---|---|
@@ -47,8 +47,8 @@ A transfer of stablecoins is final. These checks run when a payout is prepared, 
 |---|---|---|---|
 | New wallet | `WALLET_NEW` | Nothing was paid to this vendor in stablecoins yet | Blocking |
 | Wallet changed since the last payment | `WALLET_CHANGED` | The last payout went to another address, network or memo | Blocking |
-| Wallet differs from the invoice | `WALLET_DIFFERS` | The saved wallet is not among those on the invoice | Blocking |
-| No wallet on the invoice | `WALLET_NOT_PRINTED` | There is nothing to compare with | Warning |
+| Wallet differs from the invoice | `WALLET_DIFFERS` | The saved wallet is not the one on the invoice, as read by the agent or entered by the person who prepared the payout | Blocking |
+| No wallet on the invoice | `WALLET_NOT_PRINTED` | The agent read none and nobody entered one. Compare by hand | Warning |
 | Possibly paid already | `DUPLICATE_PAID` | A bill with the same number or file, or the same vendor, amount and date, was paid by bank or in stablecoins, or this bill already had a payout | Blocking |
 | Wallet of several vendors | `WALLET_SHARED` | The same address is saved for another vendor | Blocking |
 | Unusual exchange rate | `RATE_UNUSUAL` | The quote differs by more than 2% from the rate in Odoo | Blocking |

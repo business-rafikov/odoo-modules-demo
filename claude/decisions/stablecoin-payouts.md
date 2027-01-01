@@ -4,6 +4,9 @@
 |---|---|---|
 | An additional module pays bills in stablecoins via NOWPayments | owner | |
 | Checked before every payout: the wallet is new or changed since the last payment; the wallet on the invoice differs from the saved one; the bill looks like a duplicate of one already paid | owner | Transfers of stablecoins generally cannot be reversed |
+| The module works without the bill agent and without AI | owner | |
+| Without the agent, the person who prepares a payout enters the wallet printed on the invoice, and Odoo compares it. If it is missing, the approver is warned | developer | The comparison needs somebody who reads the invoice |
+| With the agent, what the AI read and what a person entered are both compared. Neither can hide the other | developer | |
 | **No tests with real payments.** The documentation says so prominently | owner | |
 | A separate settings page describes everything the payment provider needs | owner | |
 | All three checks block. An approver can accept them with a written reason | developer | Same rule as for bills. Also the first payment to a new wallet needs a decision |

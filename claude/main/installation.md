@@ -11,16 +11,23 @@
 
 ## Installation
 
-1. Install the two libraries in the Python environment of Odoo:
+1. Install the two libraries in the Python environment of Odoo. Only the AI connector needs them:
 
    ```bash
    pip install -r requirements.txt
    ```
 
 2. Add this repository to the `addons_path` of Odoo and restart it.
-3. In *Apps*, choose *Update Apps List* and install **Krafikov Bill Agent**. Odoo adds the connector, and the purchase add-on if Purchase is installed.
+3. In *Apps*, choose *Update Apps List* and install what you need. Odoo adds what belongs to it.
 
-A database with demo data shows four ready examples, which need no AI.
+   | To use | Install |
+   |---|---|
+   | The AI agent with checks and approval | **Krafikov Bill Agent** |
+   | Checks, flags and approval without AI | **Krafikov Bill Checks** |
+   | Payouts in stablecoins, without AI | **Krafikov Stablecoin Payouts with NOWPayments** |
+   | Only the register of wallets | **Krafikov Vendor Wallets** |
+
+The bill agent in a database with demo data shows four ready examples, which need no AI.
 
 ## AI connection
 
@@ -45,7 +52,7 @@ All on *Settings > AI Connector*:
 | File size and PDF pages | 15 MB / 50 | One document |
 | Output tokens and waiting time | 16,000 / 60 s | One answer of the connection |
 
-There is no monthly budget. Set a spending limit at the AI provider. *Vendors > Bill Agent Runs* shows the tokens of every document and their sum.
+There is no monthly budget. Set a spending limit at the AI provider. *Vendors > Bill Checks* shows the tokens of every document and their sum.
 
 ## Bill agent
 
@@ -54,16 +61,29 @@ There is no monthly budget. Set a spending limit at the AI provider. *Vendors > 
 | Setting | Default | Meaning |
 |---|---|---|
 | Bill Agent | on | Read uploaded and emailed documents |
+
+## Bill checks
+
+*Settings > Bill Checks*, per company:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Bills to Check | Only bills for which somebody asks | Or also imported electronic invoices, or all new vendor bills. Every checked bill needs an approval. Bills read by the agent are always checked |
 | Default approver | empty | Gets the tasks; if empty, the first user with the right |
-| Separate Bill Approver | off | The person who uploaded a bill cannot approve it |
-| Check Electronic Invoices | off | Checks and approval also for imported electronic invoices, without AI |
+| Separate Bill Approver | off | The person who uploaded or entered a bill cannot approve it |
 | Automatic Flags | see [anomalies](anomalies.md#flags) | Yellow and red flags according to severity, number of anomalies and amount |
+
+**If you use the bill checks without the agent, choose here which bills are checked.** Otherwise somebody has to press *Check* on each one.
+
+## Vendor wallets
+
+*Settings > Vendor Wallets*: *Separate Wallet Verifier* is on by default. The person who entered a wallet then cannot verify it.
 
 ## Stablecoin payouts
 
 > **No real payment was ever made with this module.** It was tested only with a simulation and a simulated server. Before you use it, pay a very small amount to a wallet of your own.
 
-Install **Krafikov Bill Agent - Stablecoin Payouts with NOWPayments** in *Apps*. It starts in simulation: all steps work, nothing is sent, and bills stay unpaid.
+Install **Krafikov Stablecoin Payouts with NOWPayments** in *Apps*. It needs neither the bill agent nor AI. It starts in simulation: all steps work, nothing is sent, and bills stay unpaid.
 
 *Settings > Stablecoin Payouts* describes every step. For live payouts:
 
@@ -94,6 +114,7 @@ Copies of the database for tests must be made with Odoo's *neutralize* option. I
 | Right | Can |
 |---|---|
 | Invoicing | Upload, correct, read again, see anomalies |
-| Bill Approver (*Settings > Users*, section Bill Agent) | Also approve, reject and accept anomalies. The administrator has it from the start |
+| Wallet Verifier (*Settings > Users*, section Vendor Wallets) | Also verify wallets. Included in the next two rights |
+| Bill Approver (section Bill Checks) | Also approve, reject and accept anomalies. The administrator has it from the start |
 | Payout Approver (section Stablecoin Payouts) | Also approve payouts, accept their anomalies and enter the code. The administrator has it from the start |
 | Read-only accounting | See everything, change nothing |

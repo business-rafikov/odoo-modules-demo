@@ -4,7 +4,8 @@
 
 | | |
 |---|---|
-| Automated tests | 124 for the connector and the bill agent, 99 for the bill agent together with Purchase, 52 for stablecoin payouts. All passed |
+| Automated tests | 201 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector, which knows no other module, passed again with everything installed together |
+| Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | **Never called** |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
 | Real company, real invoices | **Never used** |
@@ -22,19 +23,19 @@ The tests use a simulation and a local server that we wrote from the [public ref
 |---|---|
 | connector `test_providers` | Both request formats, errors, limits, scans, scripts with unreliable PDF text |
 | connector `test_agent`, `test_connection` | Loop, limits, key handling, settings |
-| `test_intake` | Upload, email, images, credit notes, electronic invoices, reading again |
-| `test_agent` | Invented IDs, wrong tool calls, hidden instructions, retries, interruptions, other companies |
-| `test_rules` | Every check, triggered and not triggered |
-| `test_approval` | Every way to post, forged approvals, changes after approval, recurring bills |
-| `test_access` | Rights, portal, other companies |
-| `test_languages`, `test_lib` | Nine languages, names, digits, calendars |
-| `test_tour` | In a browser: accept, approve, post |
-| `test_wallets` | Checksums with published examples, register of wallets, wallets on invoices |
-| `test_flags` | Every rule for flags |
-| `test_client` | Requests to NOWPayments, certain and uncertain failures, no secrets in messages |
-| `test_checks` | Every check before a payout, triggered and not triggered |
-| `test_flow`, `test_views` | Rights, limits, lost answers, wrong codes, changed answers, payment of the bill, settings |
-| `test_purchase` | Links to orders and all differences |
+| wallets `test_wallets`, `test_matching` | Checksums with published examples, who can verify, names and numbers in many scripts |
+| checks `test_rules` | Every check, triggered and not triggered |
+| checks `test_approval` | Every way to post, forged approvals, changes after approval, recurring bills |
+| checks `test_scope` | Checks without any agent: on request, for all new bills |
+| checks `test_flags`, `test_wallets`, `test_access` | Rules for flags, wallets on invoices, rights, portal, other companies |
+| checks `test_tour` | In a browser: accept, approve, post |
+| agent `test_intake` | Upload, email, images, credit notes, electronic invoices, reading again |
+| agent `test_agent`, `test_access` | Invented IDs, wrong tool calls, hidden instructions, retries, interruptions, other companies |
+| agent `test_languages`, `test_lib` | Nine languages, calendars |
+| payouts `test_client` | Requests to NOWPayments, certain and uncertain failures, no secrets in messages |
+| payouts `test_checks` | Every check before a payout, triggered and not triggered |
+| payouts `test_flow`, `test_views` | Rights, limits, lost answers, wrong codes, changed answers, payment of the bill, settings |
+| connecting modules | Links to orders and all differences; the wallet read by the agent before a payout |
 
 ## Run them
 
@@ -43,7 +44,7 @@ odoo-bin -d test --addons-path odoo/addons,odoo-modules-demo -i krafikov_account
   --test-tags /krafikov_ai_model_connector,/krafikov_account_bill_agent --stop-after-init
 ```
 
-Add `purchase` to `-i` and `/krafikov_account_bill_agent_purchase` to the tags for the add-on. For payouts, install `krafikov_account_bill_agent_nowpayments` with the tag of the same name. The browser test needs Chrome or Chromium, and is skipped without it. GitHub runs everything on each push (`.github/workflows/tests.yml`).
+Every module has a tag with its own name. To test the connecting modules, install both sides, for example `krafikov_account_bill_agent,krafikov_account_bill_nowpayments,purchase`. The browser test needs Chrome or Chromium, and is skipped without it. GitHub runs everything on each push (`.github/workflows/tests.yml`).
 
 ## Phase 8: test with real AI
 

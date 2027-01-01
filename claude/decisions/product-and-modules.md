@@ -3,14 +3,32 @@
 | Decision | Source | Reason |
 |---|---|---|
 | Latest stable Odoo, 20.0, free Community edition | owner | |
-| Three modules: `krafikov_ai_model_connector`, `krafikov_account_bill_agent`, `krafikov_account_bill_agent_purchase` | owner | The connector is reusable; customers without Purchase are not forced to install it |
+| **All modules are as independent as possible** | owner | Each can be used alone. See [below](#independence-of-the-modules) |
 | Author prefix `krafikov_` for modules, `krafikov.` for own models, `krafikov_` for fields added to Odoo's models | owner for modules, developer for the rest | Odoo identifies a module only by its folder name, and models and fields only by theirs. Two providers using the same name would clash |
-| Fourth module: `krafikov_account_bill_agent_nowpayments`, [stablecoin payouts](stablecoin-payouts.md). It is never installed automatically | owner for the module, developer for the rest | Nobody should get a payment function without asking for it |
-| Each module with settings has its own settings page: AI connector, bill agent, stablecoin payouts | owner | |
-| The purchase add-on installs automatically when Purchase is present. It reports differences and reuses Odoo's own order linking | plan | |
+| The module for [stablecoin payouts](stablecoin-payouts.md) is never installed automatically | developer | Nobody should get a payment function without asking for it |
+| Each module with settings has its own settings page: AI connector, vendor wallets, bill checks, bill agent, stablecoin payouts | owner | |
+| The comparison with purchase orders installs itself when Purchase is present. It reports differences and reuses Odoo's own order linking | plan | |
 | Proprietary licence, with the text supplied by the owner in `LICENSE`; manifests say `Other proprietary` | owner | Compatible with Odoo Community, see below |
 | Business-oriented `README.md` with an index of `/claude` and a warning that nothing was tested in real life or with real AI | owner | |
 | Public official standards for every technology used | owner | Listed in the [plan](../dev/implementation-plan.md#standards) |
+
+## Independence of the modules
+
+Decided on 2027-01-01. Before, everything depended on the bill agent, also the payouts.
+
+| Dependency that remains | Why |
+|---|---|
+| All modules except the AI connector need *Invoicing* of Odoo | They work on vendor bills |
+| Bill checks and payouts need the vendor wallets | One register of verified wallets. Two registers could contradict each other, which is exactly what the checks look for |
+| The bill agent needs the AI connector | It cannot read without a model |
+| The bill agent needs the bill checks | No bill read by AI is posted without the approval of a person |
+
+Other choices:
+
+- What two modules can only do together is in a connecting module, which installs itself when both are there and disappears with either of them.
+- The payout module was renamed to `krafikov_account_bill_nowpayments`. The old name now belongs to the small module that connects it with the agent.
+- The right to verify wallets is separate (*Wallet Verifier*). Bill approvers and payout approvers have it too.
+- By default, the person who entered a wallet cannot verify it. This is a setting of the vendor wallets.
 
 ## Licence and Odoo
 

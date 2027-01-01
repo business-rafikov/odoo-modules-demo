@@ -15,9 +15,9 @@ Check with your data protection officer before you use an external service. The 
 
 | Risk | Protection |
 |---|---|
-| A bill is posted unchecked | Every route is blocked without a valid approval: button, mass action, API, scheduled posting, recurring bills, credit notes made from a bill, automatic posting, code with administrator rights |
+| A checked bill is posted without approval | Every route is blocked without a valid approval: button, mass action, API, scheduled posting, recurring bills, credit notes made from a bill, automatic posting, code with administrator rights |
 | A bill is changed after the approval | The stored fingerprint no longer matches |
-| A user forges an approval | Approval fields cannot be written by users; runs and anomalies are read-only for everybody |
+| A user forges an approval | Approval fields cannot be written by users; checks and anomalies are read-only for everybody |
 | Instructions hidden in an invoice | The AI can only read and propose. Its proposal is validated, checked and approved like any other |
 | The AI invents or finds foreign records | Only IDs found by its own searches are accepted, which use the user's rights and company |
 | A forged bank account | The AI cannot create or trust accounts. A different account blocks the bill, and is not written to it |
@@ -33,6 +33,7 @@ Check with your data protection officer before you use an external service. The 
 | Risk | Protection |
 |---|---|
 | A forged invoice names another wallet | The money goes only to the wallet saved and verified in Odoo. A difference blocks |
+| The person who prepares a payout enters a wrong or convenient "wallet on the invoice" | It can only stop a payout, never choose the recipient. What the bill agent read counts as well. Without the agent, the approver should look at the invoice too |
 | A similar-looking address | The complete address is compared, and similar ones are named as such |
 | Somebody changes a saved wallet | Verified wallets cannot be changed; a new one must be verified, and is blocked as changed since the last payment |
 | One person pays themselves | Preparing and approving are separate, limits cannot be overridden, NOWPayments wants a code and its own whitelist of wallets |
@@ -45,8 +46,9 @@ The balance at NOWPayments is held by that company, not by you. Keep only what y
 
 ## What is not protected
 
-- Bills that a person enters by hand are not covered, and electronic invoices only if the setting is on.
-- A user with invoicing rights can delete a draft read by the agent and enter it by hand. The approval is a control against mistakes of the AI and against fraud from outside. It does not replace the separation of duties among your own staff.
+- Bills that a person enters by hand, and electronic invoices, are checked only on request, unless the setting of the bill checks says otherwise.
+- Payouts without the bill checks: bills then follow Odoo's normal posting, without an approval of the bill. The payout itself always needs its approver.
+- Unless all new bills are checked, a user with invoicing rights can delete a checked draft and enter it again by hand. The approval is a control against mistakes of the AI and against fraud from outside. It does not replace the separation of duties among your own staff.
 - Payments by bank are not checked. They follow Odoo's normal process. Payouts sent in the dashboard of NOWPayments are unknown to Odoo.
 - Whether a wallet belongs to the vendor, to a sanctioned person or to a criminal is not checked.
 - Server administrators and people with access to the database can change anything.

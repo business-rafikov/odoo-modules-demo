@@ -8,15 +8,23 @@
 
 | To add | Extend |
 |---|---|
-| A check | `krafikov.bill.agent.rules._get_checks()`, and the selection `code` of the anomaly |
-| A tool of the agent | `krafikov.bill.agent.run._get_tools()` |
+| A check | `krafikov.bill.rules._get_checks()`, and the selection `code` of the anomaly |
+| A tool of the agent | `krafikov.bill.check._get_tools()` |
+| Another reader of documents | `account.move._krafikov_create_check()` with a `proposal`, as in `krafikov_account_bill_agent` |
+| A source of the wallet on the invoice | `krafikov.stablecoin.payout.rules._get_printed_wallets()` |
 | A value that the approval must cover | `account.move._krafikov_get_fingerprint_values()` and the `depends` of `_compute_krafikov_fingerprint` |
 | A check before a payout | `krafikov.stablecoin.payout.rules._get_checks()`, and the selection `code` of the payout anomaly |
-| A network for wallets | `NETWORKS` in `krafikov_account_bill_agent/lib/wallets.py` |
+| A network for wallets | `NETWORKS` in `krafikov_account_vendor_wallet/lib/wallets.py` |
 | An AI provider | A subclass of `Provider` in the connector, and the selection `provider` |
 | Another use of the connector | `connection._run_agent(...)` or `connection._complete(...)`, with the limits of `company._krafikov_get_ai_limits()` |
 
-The purchase add-on uses the first three and is a good example.
+The connecting modules for Purchase are good examples.
+
+## Keep the modules independent
+
+- A module may use another one only if the manifest names it. What two modules can only do together belongs into a connecting module with `auto_install`.
+- Each module is tested alone, and once together with all others. The tests of a module must not import from modules it does not depend on.
+- Before adding a dependency, record the reason in [product and modules](../decisions/product-and-modules.md#independence-of-the-modules).
 
 ## Before each commit
 

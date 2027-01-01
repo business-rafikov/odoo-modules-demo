@@ -5,7 +5,7 @@
 ```
 Upload or email
    -> Odoo's import framework            electronic invoices win: they are exact and free
-   -> run "waiting" on the draft bill    the upload returns at once
+   -> check "waiting" on the draft bill    the upload returns at once
    -> background job
         -> AI model <-> read-only tools  until the model hands in a proposal
         -> validation of the proposal
@@ -15,14 +15,32 @@ Upload or email
    -> Odoo posts the bill only if the approval is valid
 ```
 
+Without the agent, the flow begins at "checks": for bills for which somebody asks, for imported electronic invoices, or for all new bills.
+
 ## Modules
+
+```
+krafikov_ai_model_connector     krafikov_account_vendor_wallet
+             \                     /                      \
+              \     krafikov_account_bill_check   krafikov_account_bill_nowpayments
+               \         /              :                     :
+          krafikov_account_bill_agent   :                     :
+                        :               :                     :
+                 connecting modules, installed by Odoo when both sides are present
+```
 
 | Module | Depends on | Purpose |
 |---|---|---|
 | `krafikov_ai_model_connector` | `base_setup` | Connections to AI models, usage limits, the loop of an agent. Knows nothing about invoices |
-| `krafikov_account_bill_agent` | connector, `account` | Reading, checks, approval, interface |
-| `krafikov_account_bill_agent_purchase` | bill agent, `purchase` | Comparison with purchase orders. Installs itself when Purchase is present |
-| `krafikov_account_bill_agent_nowpayments` | bill agent | Payouts in stablecoins. Installed only on purpose |
+| `krafikov_account_vendor_wallet` | `account` | Wallets and their verification, formats of addresses, comparison of names and numbers, basis of anomalies, search for duplicates |
+| `krafikov_account_bill_check` | vendor wallets | Checks, anomalies, flags, approval, interface. Knows nothing about AI |
+| `krafikov_account_bill_agent` | connector, bill checks | Reading of documents. Hands its result to the checks |
+| `krafikov_account_bill_nowpayments` | vendor wallets | Payouts in stablecoins. Installed only on purpose |
+| `krafikov_account_bill_check_purchase` | bill checks, `purchase` | One more check: comparison with purchase orders. Installs itself |
+| `krafikov_account_bill_agent_purchase` | bill agent, the one above | The agent looks up purchase orders. Installs itself |
+| `krafikov_account_bill_agent_nowpayments` | bill agent, payouts | The wallet that the agent read counts before a payout. Installs itself |
+
+If the bill agent is uninstalled, the bills it read keep their anomalies and still need their approval. Documents it had not read yet are marked as failed.
 
 ## Who recognises the document?
 
@@ -39,14 +57,14 @@ The AI model itself. There is no separate OCR program.
 | Object | Contents |
 |---|---|
 | `krafikov.ai.connection` | Provider, model, address, key, abilities |
-| `krafikov.bill.agent.run` | One reading of a document: state, proposal, steps, tokens, attempts, message |
-| `krafikov.bill.agent.anomaly` | One finding: type, severity, explanation, evidence, state, reason, person |
+| `krafikov.bill.check` | One check of a bill: state, what was read from the document, message. The agent adds steps, tokens and attempts |
+| `krafikov.bill.anomaly` | One finding: type, severity, explanation, evidence, state, reason, person |
 | `krafikov.partner.wallet` | Wallet of a vendor: network, address, memo, who verified it and how |
-| `account.move` | Approval state, approver, time, fingerprint, latest run, highest severity, flag |
+| `account.move` | Approval state, approver, time, fingerprint, latest check, highest severity, flag |
 | `krafikov.stablecoin.payout` | One payment of one bill: address, coin, amounts, state, people, references |
 | `krafikov.stablecoin.payout.anomaly` | One finding before a payout |
 
-Earlier runs of a bill stay as history. Only the latest one counts for the approval.
+Earlier checks of a bill stay as history. Only the latest one counts for the approval.
 
 ## The agent
 

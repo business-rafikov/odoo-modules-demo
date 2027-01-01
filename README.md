@@ -39,7 +39,7 @@ Paying suppliers in USDT or USDC is fast and works across borders. But a transfe
 ![A stablecoin payout that was stopped because of its wallet](claude/main/images/payout.png)
 
 - **Each finding stops the payout** until an approver has written down why it is acceptable.
-- **Money only goes to wallets your staff have verified**, never to an address the AI read from an invoice.
+- **Money only goes to wallets your staff have verified**, never to an address taken from an invoice.
 - **Two people and a code:** one prepares, another approves and enters the security code of the payment provider.
 - **Limits per payout and per day** that nobody can override while paying.
 - **Simulation first:** the module starts without sending anything.
@@ -54,24 +54,32 @@ Payments run through [NOWPayments](https://nowpayments.io), where you need an ac
 | **Rules check the AI** | Totals, duplicates and bank accounts are verified by calculation, not by the AI |
 | **Your choice of AI** | An external service such as Claude, or a local model that keeps invoices on your own server. Never changed silently |
 | **Costs under control** | Limits on answers, tokens, time and size on one settings page |
-| **Your rules** | Own settings pages for the AI, for flags and approval, and for payouts |
+| **Your rules** | Own settings pages for the AI, for flags and approval, for wallets and for payouts |
+| **Independent parts** | Checks, payouts and AI can each be used without the others |
 | **No Enterprise licence** | Works with the free Community edition |
 
-## The modules
+## Use only what you need
 
-| Module | For |
-|---|---|
-| `krafikov_account_bill_agent` | The agent, the checks and the approval. Install this one |
-| `krafikov_ai_model_connector` | Connection to AI models. Installed automatically, and reusable by other modules |
-| `krafikov_account_bill_agent_purchase` | Comparison with purchase orders. Installed automatically if you use Purchase |
-| `krafikov_account_bill_agent_nowpayments` | Payment in stablecoins. Optional, install it only if you need it |
+Each part works on its own. Parts that are installed together connect by themselves.
+
+| You want | Install | AI needed |
+|---|---|---|
+| Supplier invoices read by AI, checked and approved | `krafikov_account_bill_agent` | Yes |
+| Only the anomaly checks, flags and approval, for bills entered by hand or imported | `krafikov_account_bill_check` | No |
+| Only payments in stablecoins, with all checks before the money leaves | `krafikov_account_bill_nowpayments` | No |
+| Only a register of verified vendor wallets | `krafikov_account_vendor_wallet` | No |
+| Only a connection to AI models for your own modules | `krafikov_ai_model_connector` | Yes |
+
+Odoo adds what is missing, for example the wallet register for payouts. Three small connecting modules install themselves: `krafikov_account_bill_check_purchase` and `krafikov_account_bill_agent_purchase` if you use Purchase, and `krafikov_account_bill_agent_nowpayments` if you use both the agent and payouts.
+
+Without the agent, nobody reads the invoice for you: the person who prepares a payout enters the wallet printed on it, and the checks of printed totals are not available.
 
 ## Good to know
 
 - An external AI service receives the whole invoice and some data about your vendors. See [security and privacy](claude/main/security-and-privacy.md).
 - The usage fee of the AI service is yours. It has not been measured yet.
 - The agent can be wrong, and a bill without warnings can still contain a mistake. Its output is not accounting, tax or legal advice.
-- Bills entered by hand and payments by bank are not checked.
+- Bills entered by hand are checked when somebody asks for it, or always if you switch that on. Payments by bank are not checked.
 - Rules and taxes for payments in stablecoins differ between countries. Ask your advisers first.
 
 ## Documentation

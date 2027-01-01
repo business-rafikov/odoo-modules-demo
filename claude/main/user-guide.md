@@ -2,6 +2,8 @@
 
 ![A bill with a changed bank account](images/bill.png)
 
+This page describes all modules together. Without the bill agent, skip the next section and begin with [Check a bill without the agent](#check-a-bill-without-the-agent). Without the bill checks, go to [Wallets of vendors](#wallets-of-vendors).
+
 ## Send in an invoice
 
 - **Upload:** *Vendors > Bills > Upload*, or drop the file on the list. PDF, JPG and PNG are accepted.
@@ -10,6 +12,12 @@
 The bill appears at once. The panel at the top says that the agent is reading and updates by itself.
 
 Invoices can be in English, Portuguese, Russian, Arabic, Amharic, Chinese, Myanmar, Tamil, Vietnamese and other languages. Names and descriptions stay in the language of the document. Ethiopian and Hijri dates are converted, and the panel tells you so.
+
+## Check a bill without the agent
+
+Enter the bill, save it and choose *Check*. From then on, it needs an approval. An administrator can switch on that all new bills are checked.
+
+Duplicates, the selected bank account, unusual amounts and dates are checked. Printed totals, VAT numbers and wallets can only be compared when the agent has read the document.
 
 ## Check and approve
 
@@ -30,9 +38,9 @@ After a rejection, correct the bill and choose *Ask for Approval Again*.
 
 1. *Vendors > Vendor Wallets*, or the page *Invoicing* of the vendor: enter network and address.
 2. Ask the vendor for the address in another way than the invoice, for example on a phone number you already have.
-3. A bill approver chooses *Verify*, enters the address as received and writes how it was confirmed.
+3. A wallet verifier, normally another person, chooses *Verify*, enters the address as received and writes how it was confirmed.
 
-A verified wallet cannot be changed. For a new address, add a new wallet and archive the old one. An invoice with any other wallet is blocked.
+A verified wallet cannot be changed. For a new address, add a new wallet and archive the old one. With the bill agent, an invoice with any other wallet is blocked.
 
 ## Pay in stablecoins
 
@@ -40,7 +48,7 @@ A verified wallet cannot be changed. For a new address, add a new wallet and arc
 
 ![A payout that was stopped](images/payout.png)
 
-1. On a posted bill, choose *Pay in Stablecoin*, then wallet and coin. Nothing is sent yet.
+1. On a posted bill, choose *Pay in Stablecoin*, then wallet and coin. Enter the wallet printed on the invoice, copied from the invoice and not from Odoo. If the bill agent read one, it is shown there and nothing has to be entered. Nothing is sent yet.
 2. Another person, a *Payout Approver*, compares the **whole** address and reads the [anomalies](anomalies.md#before-a-stablecoin-payout). The first payment to a wallet always needs a reason.
 3. They choose *Approve*. Odoo requests the payout at NOWPayments, which waits for a code.
 4. They choose *Enter Code* and type the code of NOWPayments. **Now the money leaves.**

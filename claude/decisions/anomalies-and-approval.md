@@ -7,7 +7,9 @@
 | Anomalies are separate database records linked to a bill, shown mainly on the bill | plan | |
 | Anomaly logic stays in the main module; it is extracted only if another module needs it | plan | |
 | An approval covers exactly what was seen; any change cancels it | plan | |
-| Bills are flagged automatically according to the amount and the severity of anomalies, with rules on the settings page of the bill agent | owner | |
+| Bills are flagged automatically according to the amount and the severity of anomalies, with rules on the settings page of the bill checks | owner | |
+| Checks, flags and approval work without AI, in a module of their own | owner (independent modules) | They are plain calculations |
+| Without the agent, a person asks for a check with a button. All new bills, or imported electronic invoices, can be checked automatically | developer | Installing a module must not suddenly stop people from posting bills |
 | "Amount" covers both meanings: the number of anomalies and the amount of the bill. Each rule can be switched off | developer | The instruction can be read both ways |
 | A flag (yellow, red) shows what to look at first. It never changes what blocks an approval | developer | Otherwise a change of a setting could weaken the approval |
 | Anomalies also cover wallet addresses on invoices | owner | Needed for [stablecoin payouts](stablecoin-payouts.md) |

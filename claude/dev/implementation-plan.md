@@ -1,5 +1,7 @@
 # Implementation plan
 
+> The modules were later split further, so that each works alone. The present list is in [product and modules](../decisions/product-and-modules.md#independence-of-the-modules) and in the [architecture](../main/architecture.md#modules).
+
 Status: **approved by the owner on 2027-01-01. Phases 1-7 are implemented, phase 8 waits for the owner.** This page is the plan as approved; where it differs from [architecture](../main/architecture.md) or the [anomaly reference](../main/anomalies.md), those are right. Background: [feasibility check](feasibility.md). Agreements: [decisions](../decisions/README.md). Progress: [status](status.md).
 
 ## What the user gets
