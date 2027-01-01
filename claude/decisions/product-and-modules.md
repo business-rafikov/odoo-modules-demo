@@ -31,6 +31,7 @@ Other choices:
 
 - What two modules can only do together is in a connecting module, which installs itself when both are there and disappears with either of them.
 - A function that several modules can use goes into `krafikov_common`. What belongs to one subject, such as the formats of wallet addresses, stays in the module of that subject.
+- The general part of anomalies is in `krafikov_common` too (owner). It was in the vendor wallets, which find no anomalies. The search for duplicate bills stays there, because it needs *Invoicing*.
 - The payout module was renamed to `krafikov_account_bill_nowpayments`.
 - The names of connecting modules end in `_link` (owner). It means: installs itself, nothing to do. Otherwise, the connection of agent and payouts looks like a second payout module.
 - The right to verify wallets is separate (*Wallet Verifier*). Bill approvers and payout approvers have it too.

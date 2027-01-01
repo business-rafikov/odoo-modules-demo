@@ -5,7 +5,7 @@ from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.krafikov_account_bill_check.models.res_company import FLAGS
-from odoo.addons.krafikov_account_vendor_wallet.models.krafikov_finding import (
+from odoo.addons.krafikov_common.models.krafikov_finding import (
     SEVERITIES,
     SEVERITY_ORDER,
 )

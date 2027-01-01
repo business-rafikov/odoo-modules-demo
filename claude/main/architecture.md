@@ -13,11 +13,11 @@ The part with the model is described in [AI](ai.md). Without the agent, the flow
 | Module | Depends on | Purpose |
 |---|---|---|
 | `krafikov_ai_model_connector` | `base_setup` | Connections to AI models, usage limits, the loop of an agent. Knows nothing about invoices |
-| `krafikov_common` | `base` | Functions that several modules need: comparison of names and numbers, digits of other scripts, conversion of calendars. Has no data and no interface. Installed together with the modules that need it |
-| `krafikov_account_vendor_wallet` | `account`, common functions | Wallets and their verification, formats of addresses, basis of anomalies, search for duplicates |
+| `krafikov_common` | `base` | What several modules need: the basis of all anomalies, comparison of names and numbers, digits of other scripts, conversion of calendars. Has no data and no interface. Installed together with the modules that need it |
+| `krafikov_account_vendor_wallet` | `account`, common functions | Wallets and their verification, formats of addresses, search for duplicates |
 | `krafikov_account_bill_check` | common functions, vendor wallets | Checks, anomalies, flags, approval, interface. Knows nothing about AI |
 | `krafikov_account_bill_agent` | common functions, connector, bill checks | Reading of documents. Hands its result to the checks |
-| `krafikov_account_bill_nowpayments` | vendor wallets | Payouts in stablecoins. Needs no AI and no agent. Installed only on purpose |
+| `krafikov_account_bill_nowpayments` | common functions, vendor wallets | Payouts in stablecoins. Needs no AI and no agent. Installed only on purpose |
 | `krafikov_account_bill_check_purchase_link` | common functions, bill checks, `purchase` | One more check: comparison with purchase orders. Installs itself |
 | `krafikov_account_bill_agent_purchase_link` | bill agent, the one above | The agent looks up purchase orders. Installs itself |
 | `krafikov_account_bill_agent_nowpayments_link` | bill agent, payouts | The wallet that the agent read counts before a payout. Installs itself |
@@ -31,6 +31,7 @@ If the bill agent is uninstalled, the bills it read keep their anomalies and sti
 | `krafikov.ai.connection` | Provider, model, address, key, abilities |
 | `krafikov.ai.usage` | Tokens of one task. The budgets are compared with their sum. Deleted after 400 days |
 | `krafikov.bill.check` | One check of a bill: state, what was read from the document, message. The agent adds steps, tokens and attempts |
+| `krafikov.finding` | What both kinds of anomalies below have in common, and how they are opened, closed and reopened. Has no table of its own |
 | `krafikov.bill.anomaly` | One finding: type, severity, explanation, evidence, state, reason, person |
 | `krafikov.partner.wallet` | Wallet of a vendor: network, address, memo, who verified it and how |
 | `account.move` | Approval state, approver, time, fingerprint, latest check, highest severity, flag |

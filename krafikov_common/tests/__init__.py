@@ -1,1 +1,1 @@
-from . import test_calendars, test_matching
+from . import test_calendars, test_findings, test_matching

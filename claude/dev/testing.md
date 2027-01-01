@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Automated tests | 215 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
+| Automated tests | 216 in total. Each module passed alone, without the modules it does not need. All except those of the AI connector and the common functions, which know no other module, passed again with everything installed together |
 | Removing modules | The agent, the checks and the payouts were each uninstalled while the others stayed. No data or tables were left, and bills kept their approval |
 | Real AI | **Never called** |
 | Real payments | **Never made, and not planned.** The real NOWPayments service was never called, not even to log in |
@@ -24,7 +24,7 @@ The tests use a simulation and a local server that we wrote from the [public ref
 | connector `test_providers` | Both request formats, errors, limits, scans, scripts with unreliable PDF text |
 | connector and agent `test_budget` | Hour, day and month in time zones, waiting and continuing, failed tasks count |
 | connector `test_agent`, `test_connection` | Loop, limits, key handling, settings |
-| common `test_matching`, `test_calendars` | Names and numbers in many scripts, Ethiopian, Hijri and Minguo dates |
+| common `test_matching`, `test_calendars`, `test_findings` | When an anomaly counts as the same, names and numbers in many scripts, Ethiopian, Hijri and Minguo dates |
 | wallets `test_wallets` | Checksums with published examples, who can verify |
 | checks `test_rules` | Every check, triggered and not triggered |
 | checks `test_approval` | Every way to post, forged approvals, changes after approval, recurring bills |

@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import fields, models
 
 from odoo.addons.krafikov_common.lib.matching import normalize_code
 
@@ -6,26 +6,8 @@ MAX_COMPARED_BILLS = 1000
 
 
 class KrafikovFindingRules(models.AbstractModel):
-    """What the checks of bills and of payouts have in common."""
-    _name = 'krafikov.finding.rules'
-    _description = "Basis of Checks"
-
-    @api.model
-    def _finding(self, code, severity, key, message, *evidence):
-        """
-        :param key: the facts behind the finding, independent of the language
-        :param evidence: tuples (label, expected value, found value)
-        """
-        return {
-            'code': code,
-            'severity': severity,
-            'key': key,
-            'message': message,
-            'evidence': [
-                {'label': label, 'expected': str(expected or ''), 'found': str(found or '')}
-                for label, expected, found in evidence
-            ],
-        }
+    """What the checks of bills and of payouts need to know about bills."""
+    _inherit = 'krafikov.finding.rules'
 
     def _find_same_documents(self, move):
         """Return the other bills with the same number of the same vendor, or from the same file."""
