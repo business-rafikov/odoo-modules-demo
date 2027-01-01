@@ -4,20 +4,65 @@ target-version = "py312"
 line-length = 120
 
 [lint]
-select = ["B", "BLE", "C4", "DTZ", "E", "F", "G", "I", "PIE", "PL", "RET", "RUF", "S", "SIM", "UP", "W"]
+select = [
+    # flake8-bugbear: likely bugs, such as a list as the default value of an argument
+    "B",
+    # flake8-blind-except: catching every exception without handling or logging it
+    "BLE",
+    # flake8-comprehensions: needlessly complicated ways to build lists, sets and dicts
+    "C4",
+    # flake8-datetimez: dates and times without a time zone
+    "DTZ",
+    # pycodestyle errors: layout of the code according to PEP 8, the public style guide of Python
+    "E",
+    # Pyflakes: names that are undefined, imported but unused, or assigned but unused
+    "F",
+    # flake8-logging-format: log messages that are put together before they are needed
+    "G",
+    # isort: order and grouping of the imports
+    "I",
+    # flake8-pie: unnecessary code, such as a superfluous "pass"
+    "PIE",
+    # Pylint: a selection of its checks for errors, bad habits and overly complex code
+    "PL",
+    # flake8-return: inconsistent or unnecessary "return" statements
+    "RET",
+    # Ruff's own rules, such as misleading characters and unused "noqa" comments
+    "RUF",
+    # flake8-bandit: security, such as SQL injection, passwords in the code and unsafe functions
+    "S",
+    # flake8-simplify: code that can be written in a simpler way
+    "SIM",
+    # pyupgrade: outdated syntax that newer versions of Python replace
+    "UP",
+    # pycodestyle warnings: for example spaces at the end of a line
+    "W",
+]
 ignore = [
-    "E501",    # long texts for the user stay on one line
-    "B904",    # Odoo translates exceptions, the cause is added where it helps
-    "PLC0415", # imports inside functions are judged in review
-    "PLR09",   # size of functions
-    "PLW2901", # reassigned loop variables
+    # Line too long: long texts for the user stay on one line
+    "E501",
+    # "raise" without "from": Odoo translates exceptions, the cause is added where it helps
+    "B904",
+    # Import inside a function: judged in review
+    "PLC0415",
+    # Too many branches, arguments or statements: the size of functions is judged in review
+    "PLR09",
+    # Loop variable assigned again inside the loop: allowed
+    "PLW2901",
+    # "try ... pass" instead of "contextlib.suppress": both are allowed
     "SIM105",
-    "PLR2004", # plain numbers in comparisons
-    "RUF001",  # the texts are in many scripts
+    # Plain numbers in comparisons: allowed
+    "PLR2004",
+    # Unusual characters in texts: the texts are in many scripts
+    "RUF001",
+    # The same in docstrings
     "RUF002",
+    # The same in comments
     "RUF003",
-    "RUF012",  # Odoo models declare attributes as lists and dicts
-    "RUF067",  # code in __init__.py, where Odoo expects the hooks
+    # Lists and dicts as class attributes: Odoo models declare attributes this way
+    "RUF012",
+    # Code in __init__.py: Odoo expects the hooks there
+    "RUF067",
 ]
 
 [lint.per-file-ignores]
